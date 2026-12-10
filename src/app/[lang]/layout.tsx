@@ -1,80 +1,52 @@
-import type { Metadata } from "next";
-import { Inter, Playfair_Display, Cairo } from "next/font/google";
-import Navbar from "@/components/sections/Navbar";
-import Footer from "@/components/sections/Footer";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { getDictionary } from "@/lib/dictionaries";
-import "../../styles/globals.css";
+import type { Metadata, Viewport } from 'next';
+import { notFound } from 'next/navigation';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import JsonLd from '@/components/JsonLd';
+import { getContent } from '@/content';
+import { LOCALE_META, isLocale } from '@/lib/i18n';
+import { langStaticParams } from '@/lib/page';
+import { SITE_URL } from '@/lib/site';
+import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
+import { bodoni, manrope, plexArabic } from '@/lib/fonts';
+import '../../styles/globals.css';
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+export const dynamicParams = false;
+export const generateStaticParams = langStaticParams;
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = {
+  themeColor: '#f5f3ed',
+  width: 'device-width',
+  initialScale: 1,
+};
 
-const cairo = Cairo({
-  variable: "--font-cairo",
-  subsets: ["arabic", "latin"],
-  display: "swap",
-});
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  applicationName: 'Moroccan Black Soap',
+  formatDetection: { telephone: false },
+  robots: { index: true, follow: true, 'max-image-preview': 'large' },
+};
 
-interface LayoutProps {
-  children: React.ReactNode;
-  params: Promise<{ lang: string }>;
-}
-
-export async function generateMetadata({ params }: LayoutProps): Promise<Metadata> {
+export default async function LangLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-
-  return {
-    metadataBase: new URL(SITE_URL),
-    title: {
-      default: "Wholesale Moroccan Black Soap – Organic Beldi Soap Bulk Supplier",
-      template: `%s | ${SITE_NAME}`,
-    },
-    description:
-      "Discover authentic Moroccan black soap wholesale. 100% natural Beldi soap for skincare, hammam rituals, and private label brands. Certified, ethical, and export-ready.",
-    openGraph: {
-      type: "website",
-      siteName: SITE_NAME,
-      locale: lang === "ar" ? "ar_MA" : lang === "fr" ? "fr_MA" : "en_US",
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    icons: {
-      icon: '/icon.png',
-      shortcut: '/icon.png',
-      apple: '/icon.png',
-    },
-  };
-}
-
-export async function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "fr" }, { lang: "ar" }];
-}
-
-export default async function RootLayout({ children, params }: LayoutProps) {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, "common");
-
-  const dir = lang === "ar" ? "rtl" : "ltr";
+  if (!isLocale(lang)) notFound();
+  const content = getContent(lang);
+  const meta = LOCALE_META[lang];
 
   return (
-    <div className={`${inter.variable} ${playfair.variable} ${cairo.variable} antialiased bg-white min-h-screen`}>
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `document.documentElement.lang=${JSON.stringify(lang)};document.documentElement.dir=${JSON.stringify(dir)};`,
-        }}
-      />
-      <Navbar dict={dict} lang={lang} />
-      {children}
-      <Footer dict={dict} lang={lang} />
-    </div>
+    <html lang={meta.htmlLang} dir={meta.dir} className={`${manrope.variable} ${bodoni.variable} ${plexArabic.variable}`}>
+      <body className="min-h-screen antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--color-olive-deep)] focus:px-5 focus:py-3 focus:text-white"
+        >
+          {content.ui.skipToContent}
+        </a>
+        <JsonLd data={graph(organizationSchema(), websiteSchema(lang))} />
+        <Header lang={lang} ui={content.ui} />
+        <main id="main">{children}</main>
+        <Footer lang={lang} content={content} />
+      </body>
+    </html>
   );
 }

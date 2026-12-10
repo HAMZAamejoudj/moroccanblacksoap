@@ -1,135 +1,166 @@
-import type { Metadata } from 'next';
-import BulkOrderContent from '@/components/sections/BulkOrderContent';
-import JsonLd from '@/components/seo/JsonLd';
-import { ORGANIZATION, SITE_NAME, SITE_URL } from '@/lib/site';
-import { getDictionary } from '@/lib/dictionaries';
-import { getLocalizedHref } from '@/lib/utils';
-import { buildPageAlternates } from '@/lib/seo';
+import Link from 'next/link';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import Img from '@/components/Img';
+import JsonLd from '@/components/JsonLd';
+import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
+import { getContent } from '@/content';
+import { CATALOG } from '@/content/catalog';
+import { INDICATIVE_PRICES } from '@/content/business';
+import { href } from '@/lib/i18n';
+import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
+import { pageMetadata } from '@/lib/seo';
+import { ORG_ID, graph, webPageSchema } from '@/lib/schema';
 
-interface PageProps {
-  params: Promise<{ lang: string }>;
+export const generateStaticParams = langStaticParams;
+
+export async function generateMetadata({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const p = getContent(lang).pages.bulk;
+  return pageMetadata({ lang, path: '/bulk-order', title: p.metaTitle, description: p.metaDescription, image: '/image/export-pallet-bulk-soap.webp', imageAlt: p.heroImageAlt });
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'bulk-order');
-  const pageTitle = dict?.meta?.title || 'Bulk Moroccan Black Soap – Wholesale Beldi Soap Supplier';
-  const pageDescription = dict?.meta?.description || 'Order authentic Moroccan black soap in bulk. 100% organic Beldi soap for spas, hammams, skincare brands, and private label businesses. Flexible MOQs and worldwide shipping.';
-  const alternates = buildPageAlternates('/bulk-order', lang);
-  const canonicalUrl = alternates.canonical as string;
+const H2 = 'display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]';
 
-  return {
-    title: { absolute: pageTitle },
-    description: pageDescription,
-    alternates,
-    openGraph: {
-      type: 'website',
-      url: canonicalUrl,
-      title: pageTitle,
-      description: pageDescription,
-      siteName: SITE_NAME,
-      locale: lang === 'ar' ? 'ar_MA' : lang === 'fr' ? 'fr_MA' : 'en_US',
-      images: [
-        {
-          url: `${SITE_URL}/image/bulk-soap-barrel-200l.webp`,
-          width: 1200,
-          height: 1600,
-          alt: 'Bulk Moroccan Black Soap Wholesale Supplier',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: pageTitle,
-      description: pageDescription,
-      images: [`${SITE_URL}/image/bulk-soap-barrel-200l.webp`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-}
-
-export default async function BulkOrderPage({ params }: PageProps) {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'bulk-order');
-  const commonDict = await getDictionary(lang, 'common');
-  const canonicalUrl = `${SITE_URL}${getLocalizedHref('/bulk-order', lang)}`;
-
-  const bulkOrderSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_NAME,
-        description:
-          'Authentic Moroccan black soap wholesale supplier for spas, hammams, beauty brands, and private label businesses.',
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: ORGANIZATION.name,
-        url: SITE_URL,
-        email: ORGANIZATION.email,
-        telephone: ORGANIZATION.phone,
-        description:
-          'Trusted supplier of authentic Moroccan Beldi black soap from Morocco for wholesale, private label, hammam, spa and skincare brands.',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: ORGANIZATION.address.streetAddress,
-          addressLocality: ORGANIZATION.address.addressLocality,
-          addressCountry: ORGANIZATION.address.addressCountry,
-        },
-        sameAs: [...ORGANIZATION.sameAs],
-        areaServed: 'Worldwide',
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${canonicalUrl}/#webpage`,
-        url: canonicalUrl,
-        name: dict?.meta?.title || 'Bulk Moroccan Black Soap',
-        description: dict?.meta?.description || 'Bulk Moroccan Black Soap',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/image/bulk-soap-barrel-200l.webp`,
-          caption: 'Bulk Moroccan Black Soap Barrels',
-        },
-        breadcrumb: { '@id': `${canonicalUrl}/#breadcrumb` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}/#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: commonDict?.nav?.home || 'Home',
-            item: `${SITE_URL}${getLocalizedHref('/', lang)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: commonDict?.nav?.bulkOrder || 'Bulk Order',
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ],
+export default async function BulkPage({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const { ui, pages, products } = getContent(lang);
+  const p = pages.bulk;
+  const f = facts(lang);
+  const service = {
+    '@type': 'Service',
+    name: p.h1,
+    serviceType: 'Wholesale supply of Moroccan black soap',
+    provider: { '@id': ORG_ID },
+    areaServed: 'Worldwide',
+    description: p.metaDescription,
   };
 
   return (
     <>
-      <JsonLd data={bulkOrderSchema} />
-      <main className="min-h-screen bg-white">
-        <BulkOrderContent dict={dict} lang={lang} />
-      </main>
+      <JsonLd data={graph(webPageSchema({ lang, path: '/bulk-order', name: p.metaTitle, description: p.metaDescription }), service)} />
+      <section className="container-site grid gap-12 pt-10 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.bulkOrder, path: '/bulk-order' }]} />
+          <p className="eyebrow mt-10">{p.eyebrow}</p>
+          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
+          <p className="lead mt-6 max-w-2xl">{p.lead}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="#quote" className="btn btn-primary">{ui.cta.wholesaleQuote}</a>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-olive-deep)]">
+              {ui.labels.moq}: {f.bulkMoq}
+            </p>
+          </div>
+        </div>
+        <div className="aspect-[4/5] max-h-[34rem] overflow-hidden rounded-sm lg:col-span-5">
+          <Img src="/image/export-pallet-bulk-soap.webp" alt={p.heroImageAlt} priority sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
+        </div>
+      </section>
+
+      <section className="container-site pt-24" aria-labelledby="who-h">
+        <h2 id="who-h" className={H2}>{p.whoTitle}</h2>
+        <ul className="mt-10 grid border-t border-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-4">
+          {p.who.map((w) => (
+            <li key={w.title} className="border-b border-[var(--color-line)] py-7 sm:pe-8">
+              <h3 className="text-[1.1rem] font-semibold">{w.title}</h3>
+              <p className="mt-2 text-[0.95rem] text-[var(--color-muted)]">{w.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="container-site grid gap-12 pt-24 lg:grid-cols-12" aria-labelledby="formats-h">
+        <div className="lg:col-span-7">
+          <h2 id="formats-h" className={H2}>{p.formatsTitle}</h2>
+          <div className="mt-8 overflow-x-auto" role="region" aria-labelledby="formats-h" tabIndex={0}>
+            <table className="table-soap min-w-[34rem]">
+              <thead>
+                <tr>{p.formatsHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {p.formatsRows.map((r) => (
+                  <tr key={r[0]}>
+                    <th scope="row">{r[0]}</th>
+                    <td>{r[1]}</td>
+                    <td>{r[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="aspect-[4/3] self-center overflow-hidden rounded-sm lg:col-span-5">
+          <Img src="/image/about-bulk-sizes.webp" alt="" sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
+        </div>
+      </section>
+
+      <section className="container-site pt-24" aria-labelledby="bulk-products-h">
+        <h2 id="bulk-products-h" className={H2}>{p.productsTitle}</h2>
+        <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-5">
+          {CATALOG.filter((c) => c.kind === 'product').map((c) => {
+            const pc = products.find((x) => x.slug === c.slug)!;
+            return (
+              <li key={c.slug} className="bg-[var(--color-paper)] p-6">
+                <Link href={href(`/products/${c.slug}`, lang)} className="font-semibold underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">
+                  {pc.name}
+                </Link>
+                <p className="mt-2 text-[0.9rem] text-[var(--color-muted)]">{pc.bulkFormats[0]}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="container-site pt-24" aria-labelledby="process-h">
+        <h2 id="process-h" className={H2}>{p.processTitle}</h2>
+        <div className="mt-12">
+          <ProcessTimeline steps={p.process} />
+        </div>
+      </section>
+
+      <section className="container-site grid gap-12 pt-24 lg:grid-cols-2" aria-labelledby="terms-h">
+        <div>
+          <h2 id="terms-h" className={H2}>{ui.product.commercial}</h2>
+          <div className="mt-8">
+            <DefinitionRows rows={[...p.terms, { label: ui.labels.samples, value: f.samples }, { label: ui.labels.leadTime, value: f.lead }]} lang={lang} />
+          </div>
+          {INDICATIVE_PRICES.show ? (
+            <div className="mt-10">
+              <h3 className="text-lg font-semibold">{p.pricesTitle}</h3>
+              <p className="mt-1 text-sm text-[var(--color-muted)]">{ui.labels.indicative}</p>
+              <table className="table-soap mt-4">
+                <thead>
+                  <tr>{p.pricesHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {INDICATIVE_PRICES.tiers.map((t) => (
+                    <tr key={t.qty}>
+                      <th scope="row">{t.qty}</th>
+                      <td>{t.price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+        <div>
+          <h2 className={H2}>{p.documentsTitle}</h2>
+          <div className="mt-8">
+            <DocumentsList ui={ui} />
+          </div>
+          <p className="mt-5 text-sm text-[var(--color-muted)]">{f.certificationNote}</p>
+        </div>
+      </section>
+
+      <QuoteSection
+        title={p.formTitle}
+        text={p.formText}
+        ui={ui}
+        lang={lang}
+        products={products.filter((x) => x.slug !== 'custom-formulations').map((x) => ({ slug: x.slug, name: x.name }))}
+        defaultType="bulk"
+        source="/bulk-order"
+      />
     </>
   );
 }

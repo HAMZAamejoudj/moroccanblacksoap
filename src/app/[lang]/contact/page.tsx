@@ -1,142 +1,70 @@
-import type { Metadata } from 'next';
-import ContactContent from '@/components/sections/ContactContent';
-import JsonLd from '@/components/seo/JsonLd';
-import { ORGANIZATION, SITE_NAME, SITE_URL } from '@/lib/site';
-import { getDictionary } from '@/lib/dictionaries';
-import { getLocalizedHref } from '@/lib/utils';
-import { buildPageAlternates } from '@/lib/seo';
+import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import InquiryForm from '@/components/InquiryForm';
+import JsonLd from '@/components/JsonLd';
+import { getContent } from '@/content';
+import { COMPANY } from '@/content/business';
+import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
+import { pageMetadata } from '@/lib/seo';
+import { graph, webPageSchema } from '@/lib/schema';
 
-interface PageProps {
-  params: Promise<{ lang: string }>;
+export const generateStaticParams = langStaticParams;
+
+export async function generateMetadata({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const p = getContent(lang).pages.contact;
+  return pageMetadata({ lang, path: '/contact', title: p.metaTitle, description: p.metaDescription });
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'contact');
-  const pageTitle = dict?.meta?.title || 'Contact Moroccan Black Soap Supplier – Wholesale & Private Label';
-  const pageDescription = dict?.meta?.description || 'Get in touch with our team for authentic Moroccan black soap wholesale orders, private label quotes, free sample requests, and global logistics information.';
-  const alternates = buildPageAlternates('/contact', lang);
-  const canonicalUrl = alternates.canonical as string;
-
-  return {
-    title: { absolute: pageTitle },
-    description: pageDescription,
-    alternates,
-    openGraph: {
-      type: 'website',
-      url: canonicalUrl,
-      title: pageTitle,
-      description: pageDescription,
-      siteName: SITE_NAME,
-      locale: lang === 'ar' ? 'ar_MA' : lang === 'fr' ? 'fr_MA' : 'en_US',
-      images: [
-        {
-          url: `${SITE_URL}/image/private-label-jars.webp`,
-          width: 1200,
-          height: 1500,
-          alt: 'Contact Moroccan Black Soap Supplier',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: pageTitle,
-      description: pageDescription,
-      images: [`${SITE_URL}/image/private-label-jars.webp`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-}
-
-export default async function ContactPage({ params }: PageProps) {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'contact');
-  const commonDict = await getDictionary(lang, 'common');
-  const canonicalUrl = `${SITE_URL}${getLocalizedHref('/contact', lang)}`;
-
-  const contactSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_NAME,
-        description:
-          'Authentic Moroccan black soap wholesale supplier for spas, hammams, beauty brands, and private label businesses.',
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: ORGANIZATION.name,
-        url: SITE_URL,
-        email: ORGANIZATION.email,
-        telephone: ORGANIZATION.phone,
-        description:
-          'Trusted supplier of authentic Moroccan Beldi black soap from Morocco for wholesale, private label, hammam, spa and skincare brands.',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: ORGANIZATION.address.streetAddress,
-          addressLocality: ORGANIZATION.address.addressLocality,
-          addressCountry: ORGANIZATION.address.addressCountry,
-        },
-        sameAs: [...ORGANIZATION.sameAs],
-        areaServed: 'Worldwide',
-      },
-      {
-        '@type': 'ContactPage',
-        '@id': `${canonicalUrl}/#contactpage`,
-        url: canonicalUrl,
-        name: dict?.meta?.title || 'Contact Moroccan Black Soap Supplier',
-        description: dict?.meta?.description || 'Get in touch with our team',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        breadcrumb: { '@id': `${canonicalUrl}/#breadcrumb` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-        mainEntity: {
-          '@type': 'Organization',
-          name: ORGANIZATION.name,
-          email: ORGANIZATION.email,
-          telephone: ORGANIZATION.phone,
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: ORGANIZATION.address.streetAddress,
-            addressLocality: ORGANIZATION.address.addressLocality,
-            addressCountry: ORGANIZATION.address.addressCountry,
-          },
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}/#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: commonDict?.nav?.home || 'Home',
-            item: `${SITE_URL}${getLocalizedHref('/', lang)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: commonDict?.nav?.contact || 'Contact',
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ],
-  };
+export default async function ContactPage({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const { ui, pages, products } = getContent(lang);
+  const p = pages.contact;
+  const f = facts(lang);
+  const rows = [
+    { Icon: Mail, label: p.emailLabel, value: <a href={`mailto:${COMPANY.email}`} className="underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">{COMPANY.email}</a> },
+    { Icon: MessageCircle, label: p.whatsappLabel, value: <a href={COMPANY.whatsapp} rel="noopener" dir="ltr" className="underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">{COMPANY.phoneDisplay}</a> },
+    { Icon: MapPin, label: p.addressLabel, value: <span dir="ltr">{COMPANY.address.street}, {COMPANY.address.city}, {COMPANY.address.countryName}</span> },
+    { Icon: Clock, label: p.hoursLabel, value: ui.footer.hours },
+  ];
 
   return (
     <>
-      <JsonLd data={contactSchema} />
-      <main className="min-h-screen bg-white">
-        <ContactContent dict={dict} lang={lang} />
-      </main>
+      <JsonLd data={graph(webPageSchema({ lang, path: '/contact', name: p.metaTitle, description: p.metaDescription, type: 'ContactPage' }))} />
+      <div className="container-site grid gap-14 pt-10 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.contact, path: '/contact' }]} />
+          <p className="eyebrow mt-10">{p.eyebrow}</p>
+          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,3.8rem)]">{p.h1}</h1>
+          <p className="lead mt-6">{p.lead}</p>
+          <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.directTitle}</h2>
+          <dl className="mt-4 border-t border-[var(--color-ink)]">
+            {rows.map(({ Icon, label, value }) => (
+              <div key={label} className="flex gap-4 border-b border-[var(--color-line)] py-4">
+                <Icon aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-olive)]" strokeWidth={1.6} />
+                <div>
+                  <dt className="text-sm font-semibold">{label}</dt>
+                  <dd className="text-[0.98rem] text-[var(--color-muted)]">{value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+          <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.expectTitle}</h2>
+          <ol className="mt-4 space-y-3">
+            {p.expect.map((t, i) => (
+              <li key={t} className="grid grid-cols-[2rem_1fr] text-[0.98rem]">
+                <span className="display text-[1.3rem] text-[var(--color-olive)]">{i + 1}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <section aria-labelledby="form-h" className="rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-6 md:p-10 lg:col-span-7">
+          <h2 id="form-h" className="display text-[2rem]">{ui.form.title}</h2>
+          <p className="mb-6 mt-2 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
+          <InquiryForm form={ui.form} docs={ui.docs} lang={lang} source="/contact" products={products.map((x) => ({ slug: x.slug, name: x.name }))} defaultType="bulk" />
+        </section>
+      </div>
     </>
   );
 }

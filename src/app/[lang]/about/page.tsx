@@ -1,199 +1,102 @@
-import type { Metadata } from 'next';
-import AboutContent from '@/components/sections/AboutContent';
-import AboutBrief from '@/components/sections/AboutBrief';
-import JsonLd from '@/components/seo/JsonLd';
-import { ORGANIZATION, SITE_NAME, SITE_URL } from '@/lib/site';
-import { getDictionary } from '@/lib/dictionaries';
-import { getLocalizedHref } from '@/lib/utils';
-import { buildPageAlternates } from '@/lib/seo';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import CtaBand from '@/components/CtaBand';
+import Img from '@/components/Img';
+import JsonLd from '@/components/JsonLd';
+import { getContent } from '@/content';
+import { COMPANY } from '@/content/business';
+import { href } from '@/lib/i18n';
+import { langStaticParams, resolveLang, type LangParams } from '@/lib/page';
+import { pageMetadata } from '@/lib/seo';
+import { graph, webPageSchema } from '@/lib/schema';
 
-interface PageProps {
-  params: Promise<{ lang: string }>;
+export const generateStaticParams = langStaticParams;
+
+export async function generateMetadata({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const p = getContent(lang).pages.about;
+  return pageMetadata({ lang, path: '/about', title: p.metaTitle, description: p.metaDescription, image: '/image/about-hammam-scene.webp', imageAlt: p.heroImageAlt });
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'about');
-  const pageTitle = dict?.meta?.title || 'About Moroccan Black Soap – Organic Beldi Soap Supplier';
-  const pageDescription = dict?.meta?.description || 'Learn about Moroccan Black Soap, a trusted supplier of authentic Beldi soap from Morocco for wholesale, private label, hammam, spa and skincare brands.';
-  const alternates = buildPageAlternates('/about', lang);
-  const canonicalUrl = alternates.canonical as string;
-  const isEnglishBrief = dict?.brief === true;
+const H2 = 'display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]';
 
-  return {
-    title: { absolute: pageTitle },
-    description: pageDescription,
-    alternates,
-    openGraph: {
-      type: 'website',
-      url: canonicalUrl,
-      title: pageTitle,
-      description: pageDescription,
-      siteName: SITE_NAME,
-      locale: lang === 'ar' ? 'ar_MA' : lang === 'fr' ? 'fr_MA' : 'en_US',
-      images: [
-        {
-          url: isEnglishBrief
-            ? `${SITE_URL}/image/black-soap-argan-enriched.webp`
-            : `${SITE_URL}/image/beldi-black-soap-paste.webp`,
-          alt: isEnglishBrief
-            ? dict.hero.imageAlt
-            : 'Traditional Moroccan black Beldi soap',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: pageTitle,
-      description: pageDescription,
-      images: [`${SITE_URL}/image/beldi-black-soap-paste.webp`],
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-  };
-}
-
-export default async function AboutPage({ params }: PageProps) {
-  const { lang } = await params;
-  const dict = await getDictionary(lang, 'about');
-  const commonDict = await getDictionary(lang, 'common');
-  const canonicalUrl = `${SITE_URL}${getLocalizedHref('/about', lang)}`;
-  const isEnglishBrief = dict?.brief === true;
-
-  const englishSchema = isEnglishBrief
-    ? [
-        {
-          '@context': 'https://schema.org',
-          '@type': 'AboutPage',
-          name: 'About Moroccan Black Soap',
-          url: canonicalUrl,
-          mainEntity: {
-            '@type': 'Organization',
-            name: 'Moroccan Black Soap Wholesale',
-            url: `${SITE_URL}/`,
-            logo: `${SITE_URL}/image/moroccan_black_soap_logo_vector.svg`,
-            description:
-              'Wholesale supplier of authentic Moroccan black soap (Beldi soap) sourced from Moroccan cooperatives.',
-            address: {
-              '@type': 'PostalAddress',
-              streetAddress: ORGANIZATION.address.streetAddress,
-              addressLocality: ORGANIZATION.address.addressLocality,
-              addressCountry: ORGANIZATION.address.addressCountry,
-            },
-            contactPoint: {
-              '@type': 'ContactPoint',
-              telephone: ORGANIZATION.phone,
-              email: ORGANIZATION.email,
-              contactType: 'sales',
-              availableLanguage: ['English', 'French', 'Arabic'],
-            },
-            sameAs: [...ORGANIZATION.sameAs],
-          },
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: dict.faq.items.map((item: { question: string; answer: string }) => ({
-            '@type': 'Question',
-            name: item.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: item.answer,
-            },
-          })),
-        },
-      ]
-    : null;
-
-  const aboutSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: SITE_NAME,
-        description:
-          'Authentic Moroccan black soap wholesale supplier for spas, hammams, beauty brands, and private label businesses.',
-        publisher: { '@id': `${SITE_URL}/#organization` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: ORGANIZATION.name,
-        url: SITE_URL,
-        email: ORGANIZATION.email,
-        telephone: ORGANIZATION.phone,
-        description:
-          'Trusted supplier of authentic Moroccan Beldi black soap from Morocco for wholesale, private label, hammam, spa and skincare brands.',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: ORGANIZATION.address.streetAddress,
-          addressLocality: ORGANIZATION.address.addressLocality,
-          addressCountry: ORGANIZATION.address.addressCountry,
-        },
-        sameAs: [...ORGANIZATION.sameAs],
-        areaServed: 'Worldwide',
-        knowsAbout: [
-          'Moroccan black soap',
-          'Beldi soap',
-          'Wholesale Moroccan black soap',
-          'Private label Moroccan black soap',
-          'Hammam skincare products',
-          'Organic Beldi soap',
-        ],
-      },
-      {
-        '@type': 'AboutPage',
-        '@id': `${canonicalUrl}/#webpage`,
-        url: canonicalUrl,
-        name: dict?.meta?.title || 'About Moroccan Black Soap',
-        description: dict?.meta?.description || 'Learn about Moroccan Black Soap',
-        isPartOf: { '@id': `${SITE_URL}/#website` },
-        about: { '@id': `${SITE_URL}/#organization` },
-        primaryImageOfPage: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/image/beldi-black-soap-paste.webp`,
-          caption: 'Traditional Moroccan black Beldi soap',
-        },
-        breadcrumb: { '@id': `${canonicalUrl}/#breadcrumb` },
-        inLanguage: lang === 'ar' ? 'ar' : lang === 'fr' ? 'fr' : 'en',
-        mainEntity: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${canonicalUrl}/#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: commonDict?.nav?.home || 'Home',
-            item: `${SITE_URL}${getLocalizedHref('/', lang)}`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: commonDict?.nav?.about || 'About',
-            item: canonicalUrl,
-          },
-        ],
-      },
-    ],
-  };
+export default async function AboutPage({ params }: LangParams) {
+  const lang = await resolveLang(params);
+  const { ui, pages } = getContent(lang);
+  const p = pages.about;
 
   return (
     <>
-      <JsonLd data={isEnglishBrief ? englishSchema! : aboutSchema} />
-      <main className="min-h-screen bg-white">
-        {isEnglishBrief ? (
-          <AboutBrief dict={dict} lang={lang} />
-        ) : (
-          <AboutContent dict={dict} lang={lang} />
-        )}
-      </main>
+      <JsonLd data={graph(webPageSchema({ lang, path: '/about', name: p.metaTitle, description: p.metaDescription, type: 'AboutPage' }))} />
+      <section className="container-site pt-10">
+        <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.about, path: '/about' }]} />
+        <div className="mt-10 max-w-4xl">
+          <p className="eyebrow">{p.eyebrow}</p>
+          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
+          <p className="lead mt-6 max-w-2xl">{p.lead}</p>
+        </div>
+        <div className="mt-12 aspect-[21/9] overflow-hidden rounded-sm">
+          <Img src="/image/about-hammam-scene.webp" alt={p.heroImageAlt} priority sizes="100vw" className="img-cover" />
+        </div>
+      </section>
+
+      <section className="container-site grid gap-12 pt-24 lg:grid-cols-12">
+        <h2 className={`${H2} lg:col-span-4`}>{p.storyTitle}</h2>
+        <div className="prose-soap lg:col-span-7 lg:col-start-6">
+          {p.story.map((t) => <p key={t}>{t}</p>)}
+        </div>
+      </section>
+
+      <section className="container-site grid gap-12 pt-24 lg:grid-cols-12 lg:items-center">
+        <div className="aspect-[4/3] overflow-hidden rounded-sm lg:col-span-5">
+          <Img src="/image/home-olive-ingredients.webp" alt="" sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <h2 className={H2}>{p.sourcingTitle}</h2>
+          <div className="prose-soap mt-6">
+            {p.sourcing.map((t) => <p key={t}>{t}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="container-site pt-24" aria-labelledby="qc-h">
+        <h2 id="qc-h" className={H2}>{p.qualityTitle}</h2>
+        <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+          {p.quality.map((q, i) => (
+            <li key={q} className="border-t border-[var(--color-ink)] pt-5">
+              <span className="display text-[2.2rem] leading-none text-[var(--color-olive)]">0{i + 1}</span>
+              <p className="mt-3 text-[0.95rem]">{q}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 font-semibold">{p.qualityOutro}</p>
+      </section>
+
+      <section className="container-site grid gap-12 pt-24 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <h2 className={H2}>{p.shippingTitle}</h2>
+          <p className="prose-soap mt-6">{p.shipping}</p>
+          <h2 className={`${H2} mt-16`}>{p.valuesTitle}</h2>
+          <ul className="mt-8 border-t border-[var(--color-line)]">
+            {p.values.map((v) => (
+              <li key={v.title} className="border-b border-[var(--color-line)] py-5">
+                <p className="font-semibold">{v.title}</p>
+                <p className="mt-1 text-[var(--color-muted)]">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <aside className="self-start rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-8 lg:col-span-5 lg:col-start-8">
+          <h2 className="display text-[1.8rem]">{p.contactTitle}</h2>
+          <dl className="mt-6 space-y-4 text-[0.95rem]">
+            <div><dt className="font-semibold">{ui.siteName}</dt><dd className="text-[var(--color-muted)]">{ui.footer.operatedBy}</dd></div>
+            <div><dt className="font-semibold">{pages.contact.addressLabel}</dt><dd className="text-[var(--color-muted)]" dir="ltr">{COMPANY.address.street}, {COMPANY.address.city}, {COMPANY.address.countryName}</dd></div>
+            <div><dt className="font-semibold">{pages.contact.emailLabel}</dt><dd><a className="underline underline-offset-4" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+            <div><dt className="font-semibold">{pages.contact.whatsappLabel}</dt><dd><a className="underline underline-offset-4" href={COMPANY.whatsapp} rel="noopener" dir="ltr">{COMPANY.phoneDisplay}</a></dd></div>
+          </dl>
+        </aside>
+      </section>
+
+      <CtaBand title={pages.home.finalCta.title} text={pages.home.finalCta.text} primary={{ label: ui.cta.contactTeam, href: href('/contact', lang) }} />
     </>
   );
 }

@@ -1,0 +1,131 @@
+{
+ "/image/about-argan-jar.webp": {
+  "h": 764,
+  "small": "/image/about-argan-jar-640.webp",
+  "w": 1024
+ },
+ "/image/about-bulk-sizes.webp": {
+  "h": 764,
+  "small": "/image/about-bulk-sizes-640.webp",
+  "w": 1024
+ },
+ "/image/about-gift-set.webp": {
+  "h": 764,
+  "small": "/image/about-gift-set-640.webp",
+  "w": 1024
+ },
+ "/image/about-hammam-scene.webp": {
+  "h": 764,
+  "small": "/image/about-hammam-scene-640.webp",
+  "w": 1024
+ },
+ "/image/about-kessa.webp": {
+  "h": 764,
+  "small": "/image/about-kessa-640.webp",
+  "w": 1024
+ },
+ "/image/about-labeling-line.webp": {
+  "h": 764,
+  "small": "/image/about-labeling-line-640.webp",
+  "w": 1024
+ },
+ "/image/about-open-jar.webp": {
+  "h": 764,
+  "small": "/image/about-open-jar-640.webp",
+  "w": 1024
+ },
+ "/image/about-production-fill.webp": {
+  "h": 764,
+  "small": "/image/about-production-fill-640.webp",
+  "w": 1024
+ },
+ "/image/about-range.webp": {
+  "h": 764,
+  "small": "/image/about-range-640.webp",
+  "w": 1024
+ },
+ "/image/black-soap-eucalyptus.webp": {
+  "h": 373,
+  "w": 400
+ },
+ "/image/bulk-soap-barrel-200l.webp": {
+  "h": 960,
+  "small": "/image/bulk-soap-barrel-200l-640.webp",
+  "w": 1280
+ },
+ "/image/export-pallet-bulk-soap.webp": {
+  "h": 1599,
+  "small": "/image/export-pallet-bulk-soap-640.webp",
+  "w": 899
+ },
+ "/image/home-beldi-soap-jar.webp": {
+  "h": 764,
+  "small": "/image/home-beldi-soap-jar-640.webp",
+  "w": 1024
+ },
+ "/image/home-hammam-arm.webp": {
+  "h": 764,
+  "small": "/image/home-hammam-arm-640.webp",
+  "w": 1024
+ },
+ "/image/home-hammam-treatment.webp": {
+  "h": 764,
+  "small": "/image/home-hammam-treatment-640.webp",
+  "w": 1024
+ },
+ "/image/home-kessa-glove.webp": {
+  "h": 764,
+  "small": "/image/home-kessa-glove-640.webp",
+  "w": 1024
+ },
+ "/image/home-olive-ingredients.webp": {
+  "h": 764,
+  "small": "/image/home-olive-ingredients-640.webp",
+  "w": 1024
+ },
+ "/image/private-label-jars-alt-cropped.webp": {
+  "h": 672,
+  "small": "/image/private-label-jars-alt-cropped-640.webp",
+  "w": 1280
+ },
+ "/image/private-label-jars-cropped.webp": {
+  "h": 552,
+  "small": "/image/private-label-jars-cropped-640.webp",
+  "w": 1280
+ },
+ "/image/product-argan-oil.webp": {
+  "h": 1024,
+  "small": "/image/product-argan-oil-640.webp",
+  "w": 1024
+ },
+ "/image/product-custom-formulations.webp": {
+  "h": 1024,
+  "small": "/image/product-custom-formulations-640.webp",
+  "w": 1024
+ },
+ "/image/product-eucalyptus.webp": {
+  "h": 1024,
+  "small": "/image/product-eucalyptus-640.webp",
+  "w": 1024
+ },
+ "/image/product-natural-beldi.webp": {
+  "h": 1024,
+  "small": "/image/product-natural-beldi-640.webp",
+  "w": 1024
+ },
+ "/image/product-rhassoul.webp": {
+  "h": 1024,
+  "small": "/image/product-rhassoul-640.webp",
+  "w": 1024
+ },
+ "/image/product-rose-orange.webp": {
+  "h": 1024,
+  "small": "/image/product-rose-orange-640.webp",
+  "w": 1024
+ },
+ "/image/wholesale-black-soap-display.webp": {
+  "h": 852,
+  "small": "/image/wholesale-black-soap-display-640.webp",
+  "w": 1080
+ }
+}
