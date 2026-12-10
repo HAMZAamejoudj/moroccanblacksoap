@@ -8,6 +8,8 @@
 
 ---
 
+> **Implementation note (2026-12-10):** three article slugs changed during writing to avoid cannibalising the Benefits, Bulk Order and wholesale-guide pages. Map them as follows: `moroccan-black-soap-benefits-evidence` → `black-soap-marketing-claims-guide` (B2B claims/labelling intent; the evidence summary lives on /benefits); `natural-vs-eucalyptus-black-soap` → `black-soap-formulations-compared` (covers all five formulations); `buying-moroccan-black-soap-in-bulk` → `bulk-vs-retail-ready-black-soap` (format choice; bulk buying intent stays on /bulk-order).
+
 ## 1. SERP observations per seed
 
 ### English
