@@ -3,6 +3,9 @@ import { Mail, MessageCircle, MapPin } from 'lucide-react';
 import { href, type Locale } from '@/lib/i18n';
 import { LOGO } from '@/lib/site';
 import { COMPANY } from '@/content/business';
+import { ZelligePattern } from './Zellige';
+import Fact from './Fact';
+import { isTodo, SHOW_TODOS } from '@/lib/todo';
 import type { SiteContent } from '@/content';
 
 export default function Footer({ lang, content }: { lang: Locale; content: SiteContent }) {
@@ -10,11 +13,11 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
   const year = 2026;
   const col = (title: string, links: { label: string; path: string }[]) => (
     <div>
-      <h2 className="eyebrow mb-4 !text-[var(--color-muted)]">{title}</h2>
+      <h2 className="eyebrow mb-4 !text-[var(--color-brass)]">{title}</h2>
       <ul className="space-y-2.5 text-[0.95rem]">
         {links.map((l) => (
           <li key={l.path}>
-            <Link href={href(l.path, lang)} className="text-[var(--color-ink)] hover:text-[var(--color-accent)]">
+            <Link href={href(l.path, lang)} className="text-[#e9e2d3] hover:text-[var(--color-brass)]">
               {l.label}
             </Link>
           </li>
@@ -24,25 +27,31 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
   );
 
   return (
-    <footer className="mt-24 border-t border-[var(--color-line)] bg-[var(--color-surface)]">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-12">
+    <footer className="relative mt-24 overflow-hidden bg-[var(--color-night)] text-[var(--color-bg)]">
+      <div aria-hidden className="pointer-events-none absolute inset-0 text-[var(--color-brass)]">
+        <ZelligePattern opacity={0.07} size={88} />
+      </div>
+      <div className="container-site relative grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt={ui.siteName} width={96} height={80} loading="lazy" className="h-20 w-auto" />
-          <p className="mt-5 max-w-sm text-[0.95rem] text-[var(--color-muted)]">{ui.footer.intro}</p>
+          <div className="inline-flex rounded-sm bg-[var(--color-bg)] p-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- small SVG logo */}
+            <img src={LOGO} alt={COMPANY.brandLine} width={96} height={80} loading="lazy" className="h-16 w-auto" />
+          </div>
+          <p className="mt-5 text-sm font-semibold text-[var(--color-brass)]">{COMPANY.brandLine}</p>
+          <p className="mt-3 max-w-sm text-[0.95rem] text-[#c8c3b4]">{ui.footer.intro}</p>
           <ul className="mt-6 space-y-2 text-[0.95rem]">
             <li className="flex items-center gap-2.5">
-              <Mail aria-hidden className="size-4 text-[var(--color-accent)]" strokeWidth={1.6} />
-              <a href={`mailto:${COMPANY.email}`} className="hover:text-[var(--color-accent)]">{COMPANY.email}</a>
+              <Mail aria-hidden className="size-4 text-[var(--color-brass)]" strokeWidth={1.6} />
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-[var(--color-brass)]">{COMPANY.email}</a>
             </li>
             <li className="flex items-center gap-2.5">
-              <MessageCircle aria-hidden className="size-4 text-[var(--color-accent)]" strokeWidth={1.6} />
-              <a href={COMPANY.whatsapp} rel="noopener" className="hover:text-[var(--color-accent)]" dir="ltr">
+              <MessageCircle aria-hidden className="size-4 text-[var(--color-brass)]" strokeWidth={1.6} />
+              <a href={COMPANY.whatsapp} rel="noopener" className="hover:text-[var(--color-brass)]" dir="ltr">
                 {COMPANY.phoneDisplay}
               </a>
             </li>
-            <li className="flex items-start gap-2.5 text-[var(--color-muted)]">
-              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.6} />
+            <li className="flex items-start gap-2.5 text-[#c8c3b4]">
+              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-brass)]" strokeWidth={1.6} />
               <span dir="ltr">{COMPANY.address.street}, {COMPANY.address.city}, {COMPANY.address.countryName}</span>
             </li>
           </ul>
@@ -63,14 +72,23 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
           ])}
         </div>
       </div>
-      <div className="border-t border-[var(--color-line)]">
-        <div className="container-site flex flex-col gap-3 py-6 text-sm text-[var(--color-muted)] md:flex-row md:items-center md:justify-between">
-          <p>
-            © {year} {ui.siteName}. {ui.footer.operatedBy}
-          </p>
+      <div className="relative border-t border-white/10">
+        <div className="container-site grid gap-4 py-6 text-sm text-[#c8c3b4] md:grid-cols-[1fr_auto] md:items-start">
+          <dl className="grid gap-x-8 gap-y-1 sm:grid-cols-[auto_1fr]">
+            <dt className="font-semibold text-[#e9e2d3]">{ui.footer.legalNameLabel}</dt>
+            <dd><Fact value={COMPANY.legalName} lang={lang} fallback={COMPANY.operator} /></dd>
+            {!isTodo(COMPANY.registration) || SHOW_TODOS ? (
+              <>
+                <dt className="font-semibold text-[#e9e2d3]">{ui.footer.registrationLabel}</dt>
+                <dd><Fact value={COMPANY.registration} lang={lang} fallback="" /></dd>
+              </>
+            ) : null}
+            <dt className="sr-only">©</dt>
+            <dd className="sm:col-span-2 sm:mt-2">© {year} {ui.siteName}. {ui.footer.operatedBy}</dd>
+          </dl>
           <div className="flex gap-6">
-            <Link href={href('/privacy-policy', lang)} className="hover:text-[var(--color-ink)]">{ui.footer.privacy}</Link>
-            <Link href={href('/terms', lang)} className="hover:text-[var(--color-ink)]">{ui.footer.terms}</Link>
+            <Link href={href('/privacy-policy', lang)} className="hover:text-[var(--color-brass)]">{ui.footer.privacy}</Link>
+            <Link href={href('/terms', lang)} className="hover:text-[var(--color-brass)]">{ui.footer.terms}</Link>
           </div>
         </div>
       </div>

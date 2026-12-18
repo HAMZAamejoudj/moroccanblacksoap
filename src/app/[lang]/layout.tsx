@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import JsonLd from '@/components/JsonLd';
 import { getContent } from '@/content';
 import { LOCALE_META, isLocale } from '@/lib/i18n';
@@ -10,6 +11,7 @@ import { SITE_URL } from '@/lib/site';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
 import { cormorant, inter, plexArabic } from '@/lib/fonts';
 import '../../styles/globals.css';
+
 
 export const dynamicParams = false;
 export const generateStaticParams = langStaticParams;
@@ -46,6 +48,7 @@ export default async function LangLayout({ children, params }: { children: React
         <Header lang={lang} ui={content.ui} />
         <main id="main">{children}</main>
         <Footer lang={lang} content={content} />
+        <FloatingWhatsApp label={content.ui.whatsappFloat} />
       </body>
     </html>
   );

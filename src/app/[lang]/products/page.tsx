@@ -3,11 +3,11 @@ import { ArrowRight } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
-import { ProductCard } from '@/components/Cards';
+import RangeGrid from '@/components/RangeGrid';
 import { PageHero } from '@/components/Section';
 import { Inline } from '@/components/RichText';
 import { getContent } from '@/content';
-import { CATALOG } from '@/content/catalog';
+import { LIVE_CATALOG } from '@/content/catalog';
 import { href } from '@/lib/i18n';
 import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
 import { absoluteUrl, pageMetadata } from '@/lib/seo';
@@ -18,7 +18,7 @@ export const generateStaticParams = langStaticParams;
 export async function generateMetadata({ params }: LangParams) {
   const lang = await resolveLang(params);
   const p = getContent(lang).pages.products;
-  return pageMetadata({ lang, path: '/products', title: p.metaTitle, description: p.metaDescription, image: '/image/about-range.webp' });
+  return pageMetadata({ lang, path: '/products', title: p.metaTitle, description: p.metaDescription, image: '/og/products.jpg' });
 }
 
 export default async function ProductsPage({ params }: LangParams) {
@@ -30,7 +30,7 @@ export default async function ProductsPage({ params }: LangParams) {
   const itemList = {
     '@type': 'ItemList',
     name: p.title,
-    itemListElement: CATALOG.map((c, i) => ({
+    itemListElement: LIVE_CATALOG.map((c, i) => ({
       '@type': 'ListItem',
       position: i + 1,
       url: absoluteUrl(`/products/${c.slug}`, lang),
@@ -46,21 +46,17 @@ export default async function ProductsPage({ params }: LangParams) {
       </PageHero>
 
       <section className="container-site pt-6">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-3">
-          {CATALOG.filter((c) => c.kind === 'product').map((c, i) => {
+        <RangeGrid
+          items={LIVE_CATALOG.map((c) => {
             const pc = products.find((x) => x.slug === c.slug)!;
-            return (
-              <ProductCard key={c.slug} lang={lang} slug={c.slug} name={pc.name} tagline={pc.tagline} image={c.image} imageAlt={pc.imageAlt} cta={ui.cta.viewProduct} priority={i < 3} />
-            );
+            return { slug: c.slug, name: pc.name, tagline: pc.tagline, image: c.image, imageAlt: pc.imageAlt, color: c.color, family: c.family };
           })}
-          {(() => {
-            const c = CATALOG.find((x) => x.kind === 'service')!;
-            const pc = products.find((x) => x.slug === c.slug)!;
-            return (
-              <ProductCard lang={lang} slug={c.slug} name={pc.name} tagline={pc.tagline} image={c.image} imageAlt={pc.imageAlt} meta={ui.labels.service} cta={ui.cta.viewProduct} />
-            );
-          })()}
-        </div>
+          lang={lang}
+          labels={ui.families}
+          cta={ui.cta.viewProduct}
+          photoNote={ui.product.photoComing}
+          priorityCount={4}
+        />
       </section>
 
       <section className="container-site pt-28" aria-labelledby="compare-title">
@@ -75,18 +71,24 @@ export default async function ProductsPage({ params }: LangParams) {
               </tr>
             </thead>
             <tbody>
-              {p.compareRows.map((row, i) => (
-                <tr key={row[0]}>
-                  <th scope="row">
-                    <Link href={href(`/products/${CATALOG[i].slug}`, lang)} className="underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">
-                      {row[0]}
-                    </Link>
-                  </th>
-                  {row.slice(1).map((cell, j) => (
-                    <td key={j}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
+              {LIVE_CATALOG.filter((c) => c.kind === 'product').map((c) => {
+                const pc = products.find((x) => x.slug === c.slug)!;
+                return (
+                  <tr key={c.slug}>
+                    <th scope="row">
+                      <span className="flex items-center gap-2">
+                        <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: c.color }} />
+                        <Link href={href(`/products/${c.slug}`, lang)} className="underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">
+                          {pc.name}
+                        </Link>
+                      </span>
+                    </th>
+                    <td>{ui.families[c.family]}</td>
+                    <td>{pc.keyPoints[0]}</td>
+                    <td>{pc.idealFor[0]}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

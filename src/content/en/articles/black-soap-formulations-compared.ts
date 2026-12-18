@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'black-soap-formulations-compared',
   category: 'knowledge',
+  "metaTitle": "Which Moroccan Black Soap Fits Your Business?",
   title: 'Natural, Eucalyptus, Argan, Floral or Rhassoul: Which Black Soap Fits Your Business?',
   description:
     'Compare five Moroccan black soap formulations — natural, eucalyptus, argan oil, rose & orange blossom, rhassoul — by aroma, texture, use and positioning.',

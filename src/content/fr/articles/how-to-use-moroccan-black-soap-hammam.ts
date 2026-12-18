@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'how-to-use-moroccan-black-soap-hammam',
   category: 'ritual',
+  "metaTitle": "Comment utiliser le savon noir marocain au hammam",
   title: 'Comment utiliser le savon noir marocain lors du rituel traditionnel du hammam',
   description:
-    "Comment utiliser le savon noir marocain et le gant kessa, étape par étape : au hammam, en spa ou à la maison, avec temps de pose, soins après et précautions.",
+    "Comment utiliser le savon noir marocain et le gant kessa, étape par étape : au hammam, en spa ou chez vous, avec temps de pose, soins et précautions.",
   excerpt:
     "Chauffer, nettoyer, rincer, exfolier, nourrir : les cinq temps du hammam marocain, le rôle du savon noir et du gant kessa, et comment adapter le rituel.",
   image: '/image/home-hammam-treatment.webp',

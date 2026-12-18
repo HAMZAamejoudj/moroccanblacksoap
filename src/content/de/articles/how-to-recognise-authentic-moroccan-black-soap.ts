@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "how-to-recognise-authentic-moroccan-black-soap",
   "status": "draft",
   "category": "knowledge",
+  "metaTitle": "Echte marokkanische schwarze Seife erkennen",
   "title": "Wie Sie authentische marokkanische schwarze Seife erkennen",
   "description": "Checkliste für authentische marokkanische schwarze Seife: Öle, Textur, Farbe, Geruch, Etikett und Unterlagen – und woran Sie ein gestrecktes Produkt erkennen.",
   "excerpt": "Entwurf – wie authentische Beldi-Seife aussieht, sich anfühlt und riecht und woran Sie gestreckte oder falsch etikettierte Produkte erkennen.",

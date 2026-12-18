@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'how-to-use-moroccan-black-soap-hammam',
   category: 'ritual',
+  "metaTitle": "طريقة استعمال الصابون المغربي في طقس الحمام",
   title: "طريقة استعمال الصابون المغربي في طقس الحمام التقليدي",
   description:
     "طريقة استعمال الصابون المغربي خطوة بخطوة في طقس الحمام مع قفاز الكيس — في الحمام أو السبا أو المنزل — مع المدة والعناية بعده والاحتياطات اللازمة.",

@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "hammam-ritual-step-by-step-for-spas",
   "status": "draft",
   "category": "ritual",
+  "metaTitle": "Hamam-Ritual Schritt für Schritt für Spas",
   "title": "Das Hamam-Ritual Schritt für Schritt für Spas",
   "description": "Das Hamam-Ritual Schritt für Schritt für Spas und Hotels, mit schwarzer Seife und Kessa-Handschuh: Vorbereitung, Zeiten, Hygiene, Nachsorge, Teameinweisung.",
   "excerpt": "Entwurf – ein Behandlungsprotokoll, dem Ihre Therapeuten folgen können, vom Dampfbad bis zur Nachsorge.",

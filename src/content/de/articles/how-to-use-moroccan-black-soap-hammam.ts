@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "how-to-use-moroccan-black-soap-hammam",
   category: "ritual",
+  "metaTitle": "Schwarze Seife im Hamam-Ritual richtig anwenden",
   title: "Marokkanische schwarze Seife im traditionellen Hamam-Ritual richtig anwenden",
   description:
-    "Anwendung Schritt für Schritt: das marokkanische Hamam-Ritual mit schwarzer Seife und Kessa-Handschuh – im Hamam, Spa oder zu Hause, mit Zeiten und Pflegetipps.",
+    "Schritt für Schritt: das marokkanische Hamam-Ritual mit schwarzer Seife und Kessa-Handschuh – im Hamam, Spa oder zu Hause, mit Zeiten und Pflegetipps.",
   excerpt:
     "Aufwärmen, reinigen, abspülen, peelen, pflegen: die fünf Phasen des marokkanischen Hamams, was schwarze Seife und Kessa-Handschuh jeweils leisten und wie Sie das Ritual anpassen.",
   image: "/image/home-hammam-treatment.webp",

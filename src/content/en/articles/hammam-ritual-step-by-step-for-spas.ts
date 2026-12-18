@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "hammam-ritual-step-by-step-for-spas",
   "status": "draft",
   "category": "ritual",
+  "metaTitle": "Hammam Ritual Step by Step for Spas",
   "title": "Hammam Ritual Step by Step for Spas",
   "description": "A step-by-step hammam ritual for spas and hotels using Moroccan black soap and the kessa glove: preparation, timings, hygiene, aftercare and staff briefing.",
   "excerpt": "Draft — a treatment protocol your therapists can follow, from steam room to aftercare.",

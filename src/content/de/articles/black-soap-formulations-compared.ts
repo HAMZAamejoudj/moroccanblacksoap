@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "black-soap-formulations-compared",
   category: "knowledge",
+  "metaTitle": "Welche marokkanische schwarze Seife passt zu Ihnen?",
   title: "Natur, Eukalyptus, Argan, Blüten oder Rhassoul: Welche schwarze Seife passt zu Ihrem Unternehmen?",
   description:
     "Marokkanische schwarze Seife im Vergleich: Natur, Eukalyptus, Arganöl, Rose & Orangenblüte, Rhassoul – nach Duft, Textur, Anwendung und Zielgruppe.",

@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "black-soap-marketing-claims-guide",
   category: "quality",
+  "metaTitle": "Werbeaussagen für schwarze Seife: Was erlaubt ist",
   title: "Werbeaussagen für marokkanische schwarze Seife: Was Ihre Marke sagen darf – und was nicht",
   description:
-    "Welche Aussagen zu marokkanischer schwarzer Seife kosmetisch sind, welche sie zum Arzneimittel machen – sichere Etikettentexte für Private Label in EU, UK, USA.",
+    "Welche Aussagen zu marokkanischer schwarzer Seife kosmetisch sind, welche sie zum Arzneimittel machen – sichere Etiketten für Private Label (EU, UK, USA).",
   excerpt:
     "Ein Praxisleitfaden für Marken, die Etiketten und Produktseiten für marokkanische schwarze Seife texten: zulässige kosmetische Aussagen, riskante medizinische Versprechen und sicherere Alternativen.",
   image: "/image/about-labeling-line.webp",

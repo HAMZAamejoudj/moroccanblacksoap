@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "hammam-products-for-professional-spas",
   category: "ritual",
+  "metaTitle": "منتجات الحمام المغربي للسبا والفنادق",
   title: "منتجات الحمام المغربي الأساسية لمراكز السبا والفنادق الاحترافية",
   description:
     "ابنِ قائمة حمام حول الصابون البلدي المغربي: الطقم الأساسي، وتكامل الصابون مع قفاز الكيس، وتسلسل العلاج، والنظافة في المقصورة، وتخطيط المخزون بالجملة.",

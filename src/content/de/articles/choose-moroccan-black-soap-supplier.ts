@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "choose-moroccan-black-soap-supplier",
   category: "sourcing",
+  "metaTitle": "Lieferanten für schwarze Seife richtig auswählen",
   title: "So wählen Sie einen zuverlässigen Großhandelslieferanten für marokkanische schwarze Seife",
   description:
     "Checkliste zur Wahl Ihres Lieferanten für marokkanische schwarze Seife im Großhandel: Muster, Chargendokumente, prüfbare Zertifikate, MOQ und Warnsignale.",

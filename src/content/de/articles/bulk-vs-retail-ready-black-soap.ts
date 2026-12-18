@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "bulk-vs-retail-ready-black-soap",
   category: "sourcing",
+  "metaTitle": "Schwarze Seife: Großgebinde oder verkaufsfertig?",
   title: "Marokkanische schwarze Seife im Großgebinde oder verkaufsfertig: Welches Format passt?",
   description:
     "Großgebinde, Verkaufstiegel oder Private Label? Marokkanische schwarze Seife im Großhandel: Formate nach Unternehmensart, Handhabung, Umfüllen und Versand.",

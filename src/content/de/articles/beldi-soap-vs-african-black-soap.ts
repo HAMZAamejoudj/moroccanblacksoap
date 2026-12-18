@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "beldi-soap-vs-african-black-soap",
   category: "knowledge",
+  "metaTitle": "Beldi-Seife vs. afrikanische schwarze Seife",
   title: "Marokkanische Beldi-Seife vs. afrikanische schwarze Seife: die Unterschiede",
   description:
-    "Beldi-Seife und westafrikanische schwarze Seife teilen den Namen, nicht Öle, Lauge, Textur und Anwendung. Ein klarer Vergleich für Einkäufer, Spas und Marken.",
+    "Beldi-Seife und westafrikanische schwarze Seife teilen den Namen, nicht Öle, Lauge, Textur und Anwendung. Ein Vergleich für Einkäufer, Spas und Marken.",
   excerpt:
     "Gleicher Name, verschiedene Seifen. Wie sich marokkanische Beldi-Paste und westafrikanische schwarze Seife in Inhaltsstoffen, Form, Anwendung und Kennzeichnung unterscheiden – und warum das für Einkäufer wichtig ist.",
   image: "/image/home-beldi-soap-jar.webp",

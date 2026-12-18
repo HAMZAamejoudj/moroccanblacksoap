@@ -4,8 +4,8 @@ import Img from '@/components/Img';
 import JsonLd from '@/components/JsonLd';
 import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
 import { getContent } from '@/content';
-import { CATALOG } from '@/content/catalog';
-import { INDICATIVE_PRICES } from '@/content/business';
+import { LIVE_CATALOG } from '@/content/catalog';
+import { PRICE_TABLE } from '@/content/business';
 import { href } from '@/lib/i18n';
 import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
 import { pageMetadata } from '@/lib/seo';
@@ -16,7 +16,7 @@ export const generateStaticParams = langStaticParams;
 export async function generateMetadata({ params }: LangParams) {
   const lang = await resolveLang(params);
   const p = getContent(lang).pages.bulk;
-  return pageMetadata({ lang, path: '/bulk-order', title: p.metaTitle, description: p.metaDescription, image: '/image/export-pallet-bulk-soap.webp', imageAlt: p.heroImageAlt });
+  return pageMetadata({ lang, path: '/bulk-order', title: p.metaTitle, description: p.metaDescription, image: '/og/bulk-order.jpg', imageAlt: p.heroImageAlt });
 }
 
 const H2 = 'display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]';
@@ -96,7 +96,7 @@ export default async function BulkPage({ params }: LangParams) {
       <section className="container-site pt-24" aria-labelledby="bulk-products-h">
         <h2 id="bulk-products-h" className={H2}>{p.productsTitle}</h2>
         <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-5">
-          {CATALOG.filter((c) => c.kind === 'product').map((c) => {
+          {LIVE_CATALOG.filter((c) => c.kind === 'product').map((c) => {
             const pc = products.find((x) => x.slug === c.slug)!;
             return (
               <li key={c.slug} className="bg-[var(--color-surface)] p-6">
@@ -123,25 +123,28 @@ export default async function BulkPage({ params }: LangParams) {
           <div className="mt-8">
             <DefinitionRows rows={[...p.terms, { label: ui.labels.samples, value: f.samples }, { label: ui.labels.leadTime, value: f.lead }]} lang={lang} />
           </div>
-          {INDICATIVE_PRICES.show ? (
-            <div className="mt-10">
-              <h3 className="text-lg font-semibold">{p.pricesTitle}</h3>
-              <p className="mt-1 text-sm text-[var(--color-muted)]">{ui.labels.indicative}</p>
-              <table className="table-soap mt-4">
-                <thead>
-                  <tr>{p.pricesHead.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
-                </thead>
-                <tbody>
-                  {INDICATIVE_PRICES.tiers.map((t) => (
-                    <tr key={t.qty}>
-                      <th scope="row">{t.qty}</th>
-                      <td>{t.price}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ) : null}
+          <div className="mt-10">
+            <h3 className="text-lg font-semibold">{p.pricesTitle}</h3>
+            <table className="table-soap mt-4 bg-[var(--color-surface)]">
+              <thead>
+                <tr>
+                  <th scope="col">{pages.home.pricing.headers.quantity}</th>
+                  <th scope="col">{pages.home.pricing.headers.price}</th>
+                  <th scope="col">{pages.home.pricing.headers.packaging}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICE_TABLE.rows.map((t, i) => (
+                  <tr key={t.quantity}>
+                    <th scope="row"><bdi>{t.quantity}</bdi></th>
+                    <td className="font-semibold text-[var(--color-accent)]">{t.price ? <bdi>{t.price}</bdi> : pages.home.pricing.customQuote}</td>
+                    <td>{pages.home.pricing.packaging[i]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="mt-3 text-sm text-[var(--color-muted)]">{pages.home.pricing.text} {pages.home.pricing.note}</p>
+          </div>
         </div>
         <div>
           <h2 className={H2}>{p.documentsTitle}</h2>

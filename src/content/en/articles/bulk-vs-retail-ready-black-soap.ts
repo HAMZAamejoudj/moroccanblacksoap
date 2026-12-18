@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'bulk-vs-retail-ready-black-soap',
   category: 'sourcing',
+  "metaTitle": "Bulk vs Retail-Ready Moroccan Black Soap",
   title: 'Bulk vs Retail-Ready Moroccan Black Soap: Which Format Fits Your Business?',
   description:
-    'Bulk tubs, retail jars or private-label jars? Compare Moroccan black soap formats by business type, handling, repacking duties, quantity planning and shipping.',
+    'Bulk tubs, retail jars or private-label jars? Compare Moroccan black soap formats by business type, handling, repacking, quantity planning and shipping.',
   excerpt:
     'Kilogram tubs suit treatment rooms and repackers; jars suit shelves and e-commerce. Here is how to choose, plan quantities and avoid repacking pitfalls.',
   image: '/image/about-bulk-sizes.webp',

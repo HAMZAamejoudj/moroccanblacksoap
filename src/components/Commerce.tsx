@@ -1,7 +1,7 @@
 import { Inline } from './RichText';
 import type { Locale } from '@/lib/i18n';
 import type { UI } from '@/content/en/ui';
-import InquiryForm from './InquiryForm';
+import QuoteForm from './QuoteForm';
 
 export function ProcessTimeline({ steps }: { steps: { title: string; text: string }[] }) {
   return (
@@ -76,7 +76,7 @@ export function QuoteSection({
           {aside}
         </div>
         <div className="lg:col-span-8">
-          <InquiryForm form={ui.form} docs={ui.docs} lang={lang} source={source} products={products} defaultType={defaultType} />
+          <QuoteForm form={ui.form} docs={ui.docs} lang={lang} source={source} products={products} defaultType={defaultType} />
         </div>
       </div>
     </section>

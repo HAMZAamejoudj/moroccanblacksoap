@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "black-soap-quality-documentation-guide",
   category: "quality",
+  "metaTitle": "Qualität und Unterlagen: Leitfaden für Einkäufer",
   title: "Qualität und Dokumentation marokkanischer schwarzer Seife richtig bewerten",
   description:
     "Prüfprotokoll für Einkäufer marokkanischer schwarzer Seife: Muster, Analysenzertifikat, SDB, technisches Datenblatt mit INCI, Ursprung, Rückverfolgbarkeit.",

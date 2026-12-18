@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "hammam-products-for-professional-spas",
   category: "ritual",
+  "metaTitle": "Moroccan Hammam Products for Spas and Hotels",
   title: "Essential Moroccan Hammam Products for Professional Spas and Hotels",
   description:
     "Build a hammam menu around Moroccan black soap: the core kit, how soap and kessa glove work together, treatment flow, back-bar hygiene and stock planning.",

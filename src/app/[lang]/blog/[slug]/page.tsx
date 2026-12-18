@@ -18,6 +18,7 @@ import { SITE_URL } from '@/lib/site';
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -29,10 +30,10 @@ export async function generateMetadata({ params }: Params) {
   const lang = asLocale(l);
   const a = getArticle(lang, slug);
   if (!a) return {};
-  return pageMetadata({
+  const meta = pageMetadata({
     lang,
     path: `/blog/${slug}`,
-    title: a.title,
+    title: a.metaTitle ?? a.title,
     description: a.description,
     image: a.image,
     imageAlt: a.imageAlt,
@@ -40,6 +41,7 @@ export async function generateMetadata({ params }: Params) {
     publishedTime: a.date,
     modifiedTime: a.updated ?? a.date,
   });
+  return a.status === 'draft' ? { ...meta, robots: { index: false, follow: false } } : meta;
 }
 
 export default async function ArticlePage({ params }: Params) {
@@ -54,7 +56,7 @@ export default async function ArticlePage({ params }: Params) {
   const minutes = ui.labels.minRead.replace('{n}', String(readingMinutes(a)));
 
   const posting = {
-    '@type': 'BlogPosting',
+    '@type': ['Article', 'BlogPosting'],
     '@id': `${absoluteUrl(path, lang)}#article`,
     headline: a.title,
     description: a.description,
@@ -64,14 +66,14 @@ export default async function ArticlePage({ params }: Params) {
     inLanguage: lang,
     wordCount: wordCount(a),
     articleSection: pages.blog.categories[a.category],
-    author: { '@type': 'Organization', '@id': ORG_ID, name: EDITORIAL.author },
+    author: { '@type': 'Organization', '@id': ORG_ID, name: EDITORIAL.author, url: absoluteUrl('/about', lang) },
     publisher: { '@id': ORG_ID },
     mainEntityOfPage: absoluteUrl(path, lang),
     ...(a.sources?.length ? { citation: a.sources.map((s) => s.url) } : {}),
   };
 
-  const relatedProducts = a.relatedProducts.map((s) => ({ c: getCatalogItem(s), p: products.find((x) => x.slug === s) })).filter((x) => x.c && x.p);
-  const relatedArticles = a.relatedArticles.map((s) => articles.find((x) => x.slug === s)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+  const relatedProducts = a.relatedProducts.map((s) => ({ c: getCatalogItem(s), p: products.find((x) => x.slug === s) })).filter((x) => x.c && x.p && x.c.status === 'live');
+  const relatedArticles = a.relatedArticles.map((s) => articles.find((x) => x.slug === s && x.status !== 'draft')).filter((x): x is NonNullable<typeof x> => Boolean(x));
 
   return (
     <>
@@ -113,7 +115,7 @@ export default async function ArticlePage({ params }: Params) {
           ) : null}
           <div className={toc.length > 2 ? 'lg:col-span-8 lg:col-start-5' : 'lg:col-span-8 lg:col-start-3'}>
             <div className="prose-soap [&_h2]:scroll-mt-28">
-              <Blocks blocks={a.body} lang={lang} />
+              <Blocks blocks={a.body} lang={lang} todoFallback={a.status === 'draft' ? '' : ui.todoPublic} />
             </div>
 
             {a.faq?.length ? (
@@ -155,7 +157,7 @@ export default async function ArticlePage({ params }: Params) {
           <h2 id="rp-h" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">{ui.labels.relatedProducts}</h2>
           <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {relatedProducts.map(({ c, p }) => (
-              <ProductCard key={c!.slug} lang={lang} slug={c!.slug} name={p!.name} tagline={p!.tagline} image={c!.image} imageAlt={p!.imageAlt} cta={ui.cta.viewProduct} />
+              <ProductCard key={c!.slug} lang={lang} slug={c!.slug} name={p!.name} tagline={p!.tagline} image={c!.image} imageAlt={p!.imageAlt} color={c!.color} family={ui.families[c!.family]} photoNote={ui.product.photoComing} cta={ui.cta.viewProduct} />
             ))}
           </div>
         </section>

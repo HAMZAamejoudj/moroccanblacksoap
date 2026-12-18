@@ -27,7 +27,7 @@ export function pageMetadata(opts: {
   modifiedTime?: string;
   absoluteTitle?: boolean;
 }): Metadata {
-  const { lang, path, title, description, image = '/image/home-beldi-soap-jar.webp', imageAlt, type = 'website' } = opts;
+  const { lang, path, title, description, image = '/og/home.jpg', imageAlt, type = 'website' } = opts;
   const url = absoluteUrl(path, lang);
   return {
     title: opts.absoluteTitle === false ? title : { absolute: title },

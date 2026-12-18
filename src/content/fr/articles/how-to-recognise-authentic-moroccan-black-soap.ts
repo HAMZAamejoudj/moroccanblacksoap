@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "how-to-recognise-authentic-moroccan-black-soap",
   "status": "draft",
   "category": "knowledge",
+  "metaTitle": "Reconnaître un vrai savon noir marocain",
   "title": "Comment reconnaître un savon noir marocain authentique",
   "description": "Liste de contrôle pour reconnaître un savon noir marocain authentique : huiles, texture, couleur, odeur, étiquette, documents — et signes de dilution.",
   "excerpt": "Brouillon — l’aspect, la texture et l’odeur d’un savon beldi authentique, et comment repérer un produit dilué ou mal étiqueté.",

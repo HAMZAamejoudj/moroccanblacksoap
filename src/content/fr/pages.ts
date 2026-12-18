@@ -274,7 +274,7 @@ const pages: Pages = {
   },
   "benefits": {
     "metaTitle": "Savon noir marocain : bienfaits, utilisation et hammam",
-    "metaDescription": "Ce que fait vraiment le savon noir marocain : lavage, préparation de la peau au gant kessa, mode d’emploi, précautions et allégations répandues sans preuves.",
+    "metaDescription": "Ce que fait vraiment le savon noir marocain : lavage, préparation de la peau au gant kessa, mode d’emploi, précautions et allégations non prouvées.",
     "eyebrow": "Bienfaits et usages",
     "h1": "Savon noir marocain : bienfaits, utilisation et rituel traditionnel du hammam",
     "lead": "Un guide honnête sur ce que fait le savon beldi, sur son utilisation et sur la frontière entre tradition et preuves — écrit pour les professionnels du spa, les marques et les acheteurs curieux.",
@@ -678,7 +678,7 @@ const pages: Pages = {
   },
   "wholesaleGuide": {
     "metaTitle": "Savon noir marocain en gros : guide pour acheteurs B2B",
-    "metaDescription": "Guide B2B pour acheter du savon noir marocain en gros : types de produits, formats, marque blanche, vérification du fournisseur et commande depuis le Maroc.",
+    "metaDescription": "Guide B2B pour acheter du savon noir marocain en gros : types de produits, formats, marque blanche, choix du fournisseur et commande depuis le Maroc.",
     "eyebrow": "Guide d’approvisionnement B2B",
     "h1": "Savon noir marocain en gros : le guide complet pour les acheteurs B2B",
     "lead": "Tout ce qu’un spa, une marque, un revendeur ou un distributeur doit savoir avant d’acheter du savon beldi en volume — de la nature du produit au déroulement d’une commande à l’export.",
@@ -761,7 +761,7 @@ const pages: Pages = {
   },
   "about": {
     "metaTitle": "À propos | Fournisseur de savon noir à Marrakech",
-    "metaDescription": "Une équipe à Marrakech spécialisée dans un seul produit : le savon noir marocain authentique pour hammams, spas et marques. Sourcing, contrôle et expédition.",
+    "metaDescription": "Une équipe à Marrakech spécialisée dans un seul produit : le savon noir marocain pour hammams, spas et marques. Approvisionnement, contrôle, expédition.",
     "eyebrow": "À propos",
     "h1": "Une équipe marrakchie dédiée au savon noir marocain",
     "lead": "Nous sommes spécialisés dans un produit traditionnel — le savon beldi — que nous fournissons aux hammams, spas, marques de cosmétiques, revendeurs et distributeurs à l’étranger. Moroccan Black Soap est une marque de Moroccan Organica.",
@@ -929,7 +929,7 @@ const pages: Pages = {
   },
   "blog": {
     "metaTitle": "Journal | Guides savon noir marocain et hammam",
-    "metaDescription": "Guides sur le savon noir marocain, le rituel du hammam, l’approvisionnement, la marque blanche et la documentation qualité, pour spas, marques et acheteurs.",
+    "metaDescription": "Guides sur le savon noir marocain, le rituel du hammam, l’approvisionnement, la marque blanche et la qualité, pour spas, marques et acheteurs pro.",
     "eyebrow": "Journal",
     "h1": "Le journal du savon noir",
     "lead": "Des guides pratiques sur le savon beldi, le rituel du hammam, l’approvisionnement, la marque blanche et la qualité — rédigés par notre équipe à Marrakech.",
@@ -945,7 +945,7 @@ const pages: Pages = {
   },
   "privacy": {
     "metaTitle": "Politique de confidentialité",
-    "metaDescription": "Comment Moroccan Black Soap (exploité par Moroccan Organica) traite les données personnelles transmises via ce site : données collectées, finalités, vos droits.",
+    "metaDescription": "Comment Moroccan Black Soap (Moroccan Organica) traite les données personnelles transmises via ce site : données collectées, finalités et vos droits.",
     "h1": "Politique de confidentialité",
     "updated": "Dernière mise à jour : 10 décembre 2026",
     "sections": [
@@ -977,7 +977,7 @@ const pages: Pages = {
   },
   "terms": {
     "metaTitle": "Conditions d’utilisation",
-    "metaDescription": "Conditions d’utilisation du site Moroccan Black Soap, exploité par Moroccan Organica : informations produits, usage cosmétique, propriété intellectuelle, liens.",
+    "metaDescription": "Conditions d’utilisation du site Moroccan Black Soap (Moroccan Organica) : informations produits, usage cosmétique, propriété intellectuelle, liens.",
     "h1": "Conditions d’utilisation",
     "updated": "Dernière mise à jour : 10 décembre 2026",
     "sections": [

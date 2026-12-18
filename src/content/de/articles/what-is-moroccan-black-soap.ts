@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "what-is-moroccan-black-soap",
   category: "knowledge",
+  "metaTitle": "Was ist marokkanische schwarze Seife? Herkunft & Nutzung",
   title: "Was ist marokkanische schwarze Seife? Herkunft, Inhaltsstoffe und traditionelle Anwendung",
   description:
-    "Marokkanische schwarze Seife (Beldi-Seife) erklärt: Herstellung aus Olivenöl und Olivenmus, pastöse Textur, Anwendung im Hamam und woran Sie Qualität erkennen.",
+    "Marokkanische schwarze Seife (Beldi-Seife) erklärt: Herstellung aus Olivenöl und Olivenmus, pastöse Textur, Anwendung im Hamam und Qualitätsmerkmale.",
   excerpt:
     "Eine weiche Olivenöl-Seifenpaste im Mittelpunkt des marokkanischen Hamams. Hier erfahren Sie, woraus sie besteht, warum sie so aussieht und wie sie traditionell angewendet wird.",
   image: "/image/home-olive-ingredients.webp",

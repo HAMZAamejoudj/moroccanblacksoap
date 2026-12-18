@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "hammam-ritual-step-by-step-for-spas",
   "status": "draft",
   "category": "ritual",
+  "metaTitle": "Le rituel du hammam pas à pas pour les spas",
   "title": "Le rituel du hammam pas à pas pour les spas",
   "description": "Rituel de hammam pas à pas pour spas et hôtels, avec savon noir marocain et gant kessa : préparation, durées, hygiène, soins après et briefing des équipes.",
   "excerpt": "Brouillon — un protocole de soin que vos praticiens peuvent suivre, de la salle de vapeur aux soins après le hammam.",

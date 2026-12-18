@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'choose-moroccan-black-soap-supplier',
   category: 'sourcing',
+  "metaTitle": "كيف تختار مورد الصابون البلدي المغربي",
   title: "كيف تختار مورد الصابون الأسود المغربي بالجملة الموثوق",
   description:
     "قائمة عملية لتقييم مورد الصابون المغربي بالجملة: العينات ووثائق الدفعات والشهادات القابلة للتحقق والتغليف والحد الأدنى للطلب وشروط Incoterms وعلامات الخطر.",

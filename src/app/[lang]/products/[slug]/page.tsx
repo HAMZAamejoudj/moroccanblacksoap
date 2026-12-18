@@ -1,23 +1,27 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check, MessageCircle, Plus } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import DocumentsSection from '@/components/DocumentsSection';
+import Fact from '@/components/Fact';
 import Faq from '@/components/Faq';
 import Img from '@/components/Img';
-import InquiryForm from '@/components/InquiryForm';
 import JsonLd from '@/components/JsonLd';
+import PhotoPlaceholder from '@/components/PhotoPlaceholder';
+import QuoteForm from '@/components/QuoteForm';
 import { ArticleCard, ProductCard } from '@/components/Cards';
 import { Inline } from '@/components/RichText';
 import { getContent, getProductContent } from '@/content';
 import { COMPANY } from '@/content/business';
-import { CATALOG, getCatalogItem } from '@/content/catalog';
-import { LOCALES, asLocale, href } from '@/lib/i18n';
+import { CATALOG, LIVE_CATALOG, getCatalogItem } from '@/content/catalog';
+import { LOCALES, asLocale, href, type Locale } from '@/lib/i18n';
 import { facts, readingMinutes } from '@/lib/page';
 import { absoluteUrl, pageMetadata } from '@/lib/seo';
 import { ORG_ID, graph, webPageSchema } from '@/lib/schema';
 import { SITE_URL } from '@/lib/site';
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
+
 
 export const dynamicParams = false;
 
@@ -31,43 +35,34 @@ export async function generateMetadata({ params }: Params) {
   const pc = getProductContent(lang, slug);
   const c = getCatalogItem(slug);
   if (!pc || !c) return {};
-  return pageMetadata({ lang, path: `/products/${slug}`, title: pc.metaTitle, description: pc.metaDescription, image: c.image, imageAlt: pc.imageAlt });
+  const meta = pageMetadata({ lang, path: `/products/${slug}`, title: pc.metaTitle, description: pc.metaDescription, image: `/og/products-${slug}.jpg`, imageAlt: pc.imageAlt });
+  return c.status === 'draft' ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section id={id} aria-labelledby={`${id}-h`} className="grid gap-6 border-t border-[var(--color-line)] py-12 lg:grid-cols-12">
-      <h2 id={`${id}-h`} className="display text-[1.75rem] lg:col-span-4">{title}</h2>
-      <div className="text-[1.02rem] text-[#3b3f34] lg:col-span-8">{children}</div>
-    </section>
-  );
-}
-
-function Rows({ rows }: { rows: { label: string; value: string }[] }) {
-  return (
-    <dl className="border-t border-[var(--color-ink)]">
-      {rows.map((r) => (
-        <div key={r.label} className="grid gap-1 border-b border-[var(--color-line)] py-3.5 sm:grid-cols-[12rem_1fr] sm:gap-6">
-          <dt className="text-sm font-semibold text-[var(--color-ink)]">{r.label}</dt>
-          <dd className="text-[0.98rem]">{r.value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-function Dashes({ items, lang }: { items: string[]; lang: ReturnType<typeof asLocale> }) {
+function Dashes({ items, lang }: { items: string[]; lang: Locale }) {
   return (
     <ul className="space-y-2.5">
       {items.map((it) => (
         <li key={it} className="flex gap-3">
-          <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
+          <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
           <span>
             <Inline text={it} lang={lang} />
           </span>
         </li>
       ))}
     </ul>
+  );
+}
+
+function Accordion({ title, children, open = false }: { title: string; children: React.ReactNode; open?: boolean }) {
+  return (
+    <details className="group border-b border-[var(--color-line)]" open={open}>
+      <summary className="flex items-center justify-between gap-6 py-5 text-[1.1rem] font-semibold">
+        {title}
+        <Plus aria-hidden className="summary-icon size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.75} />
+      </summary>
+      <div className="pb-6 text-[1rem] text-[#2f382d]">{children}</div>
+    </details>
   );
 }
 
@@ -82,6 +77,7 @@ export default async function ProductPage({ params }: Params) {
   const isService = c.kind === 'service';
   const path = `/products/${slug}`;
   const url = absoluteUrl(path, lang);
+  const images = [c.image, ...c.gallery];
 
   const entity = isService
     ? {
@@ -92,42 +88,35 @@ export default async function ProductPage({ params }: Params) {
         serviceType: 'Private label cosmetic formulation',
         provider: { '@id': ORG_ID },
         areaServed: 'Worldwide',
-        image: `${SITE_URL}${c.image}`,
+        ...(c.image ? { image: `${SITE_URL}${c.image}` } : {}),
       }
     : {
         '@type': 'Product',
         '@id': `${url}#product`,
         name: pc.name,
-        description: pc.overview.join(' '),
-        image: [c.image, ...c.gallery].map((i) => `${SITE_URL}${i}`),
+        description: pc.intro,
+        image: images.filter((x): x is string => Boolean(x)).map((i) => `${SITE_URL}${i}`),
         brand: { '@type': 'Brand', name: COMPANY.brand },
         manufacturer: { '@id': ORG_ID },
+        ...(c.sku ? { sku: c.sku } : {}),
         category: 'Moroccan black soap',
         countryOfOrigin: { '@type': 'Country', name: 'Morocco' },
         material: c.addition ? `Olive oil soap paste, ${c.addition}` : 'Olive oil soap paste',
         url,
       };
 
-  const quick = isService
-    ? [
-        { k: ui.labels.moq, v: pc.character[0].value },
-        { k: ui.labels.samples, v: pc.character[1].value },
-        { k: ui.labels.documents, v: pc.character[3].value },
-      ]
-    : [
-        { k: ui.nav.bulkOrder, v: f.bulkMoq },
-        { k: ui.nav.privateLabel, v: f.plMoq },
-        { k: ui.labels.formats, v: `${pc.bulkFormats[0]}; ${pc.retailFormats[0]}` },
-        { k: ui.labels.samples, v: f.samples },
-      ];
-
-  const related = c.related.map((s) => ({ c: getCatalogItem(s)!, p: products.find((x) => x.slug === s)! }));
-  const relatedArticles = c.articles.map((s) => articles.find((a) => a.slug === s)).filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const related = c.related
+    .map((s) => ({ c: getCatalogItem(s), p: products.find((x) => x.slug === s) }))
+    .filter((x): x is { c: NonNullable<typeof x.c>; p: NonNullable<typeof x.p> } => Boolean(x.c && x.p && x.c.status === 'live'));
+  const relatedArticles = c.articles
+    .map((s) => articles.find((a) => a.slug === s && a.status !== 'draft'))
+    .filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const formProducts = LIVE_CATALOG.map((x) => ({ slug: x.slug, name: products.find((p) => p.slug === x.slug)!.name }));
 
   return (
     <>
       <JsonLd data={graph(webPageSchema({ lang, path, name: pc.metaTitle, description: pc.metaDescription, type: 'ItemPage' }), entity)} />
-      <div className="container-site pt-10">
+      <div className="container-site pt-8">
         <Breadcrumbs
           lang={lang}
           items={[
@@ -138,130 +127,188 @@ export default async function ProductPage({ params }: Params) {
         />
       </div>
 
-      {/* Two-column presentation: gallery / commercial summary */}
-      <section className="container-site grid gap-10 pt-8 lg:grid-cols-12 lg:gap-14">
-        <div className="lg:col-span-7">
+      {/* Split: gallery left, coloured info panel right */}
+      <section className="container-site mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-4 lg:col-span-7">
           <div className="aspect-square overflow-hidden rounded-sm bg-[var(--color-surface)]">
-            <Img src={c.image} alt={pc.imageAlt} priority sizes="(min-width: 1024px) 55vw, 100vw" className="img-cover" />
+            {c.image ? (
+              <Img src={c.image} alt={pc.imageAlt} priority sizes="(min-width: 1024px) 55vw, 100vw" className="img-cover" />
+            ) : (
+              <PhotoPlaceholder name={pc.name} note={ui.product.photoComing} color={c.color} className="h-full w-full" />
+            )}
           </div>
-          <div className="mt-4 grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4">
             {c.gallery.map((g, i) => (
-              <div key={g} className="aspect-[4/3] overflow-hidden rounded-sm">
-                <Img src={g} alt={pc.galleryAlts[i]} sizes="(min-width: 1024px) 27vw, 50vw" className="img-cover" />
+              <div key={i} className="aspect-[4/3] overflow-hidden rounded-sm">
+                {g ? (
+                  <Img src={g} alt={pc.galleryAlts[i] ?? pc.name} sizes="(min-width: 1024px) 27vw, 50vw" className="img-cover" />
+                ) : (
+                  <PhotoPlaceholder name={pc.galleryAlts[i] ?? pc.name} note={ui.product.photoComing} color={c.color} className="h-full w-full [&_p.display]:text-[1.1rem]" />
+                )}
               </div>
             ))}
           </div>
         </div>
+
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-28">
-            <p className="eyebrow">{isService ? ui.labels.service : ui.nav.products}</p>
-            <h1 className="display mt-4 text-[clamp(2.3rem,1.6rem+2.4vw,3.6rem)]">{pc.name}</h1>
-            <p className="lead mt-5">{pc.intro}</p>
-            <h2 className="mt-9 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.quickFacts}</h2>
-            <dl className="mt-3 border-t border-[var(--color-ink)]">
-              {quick.map((q) => (
-                <div key={q.k} className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-[var(--color-line)] py-3 text-[0.95rem]">
-                  <dt className="font-semibold">{q.k}</dt>
-                  <dd className="text-[var(--color-muted)]">{q.v}</dd>
-                </div>
+          <div className="rounded-sm bg-[var(--color-tint)] p-7 md:p-9 lg:sticky lg:top-24">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="chip">
+                <span aria-hidden className="size-2.5 rounded-full ring-1 ring-black/10" style={{ background: c.color }} />
+                {ui.product.variant}: {ui.families[c.family]}
+              </span>
+              {pc.tags.map((t) => (
+                <span key={t} className="chip !bg-transparent">
+                  {t}
+                </span>
               ))}
+            </div>
+            <h1 className="display mt-5 text-[clamp(2.2rem,1.6rem+2.2vw,3.4rem)]">{pc.name}</h1>
+            <p className="mt-4 text-[1.05rem] text-[#3a4236]">{pc.intro}</p>
+            <h2 className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.keyPoints}</h2>
+            <ul className="mt-3 space-y-2">
+              {pc.keyPoints.map((k) => (
+                <li key={k} className="flex gap-2.5 text-[0.98rem]">
+                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={2} />
+                  {k}
+                </li>
+              ))}
+            </ul>
+            <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-[var(--color-ink)]/20 pt-5 text-[0.9rem]">
+              <div>
+                <dt className="font-semibold">{ui.labels.moq}</dt>
+                <dd className="text-[var(--color-muted)]">{isService ? pc.specs[2]?.value : f.bulkMoq}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold">{ui.nav.privateLabel}</dt>
+                <dd className="text-[var(--color-muted)]">{pages.home.trust[2].title}</dd>
+              </div>
             </dl>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <a href="#quote" className="btn btn-primary">
-                {ui.cta.quote}
+                {ui.product.stickyQuote}
               </a>
               <a href={COMPANY.whatsapp} rel="noopener" className="btn btn-secondary">
                 <MessageCircle aria-hidden className="size-4" strokeWidth={1.75} />
                 {ui.cta.whatsapp}
               </a>
             </div>
-            <p className="mt-5 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
+            <p className="mt-4 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
           </div>
         </div>
       </section>
 
-      {/* Structured editorial sections — all content in the HTML */}
-      <div className="container-site mt-20">
-        <Section id="overview" title={pc.name}>
-          <div className="max-w-2xl space-y-4">
-            {pc.overview.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
+      {/* Specifications */}
+      <section className="container-site mt-20 grid gap-10 lg:grid-cols-12" aria-labelledby="specs-h">
+        <div className="lg:col-span-4">
+          <h2 id="specs-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+            {ui.product.specs}
+          </h2>
+          <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.idealFor}</h3>
+          <div className="mt-4">
+            <Dashes items={pc.idealFor} lang={lang} />
           </div>
-        </Section>
-        <Section id="composition" title={isService ? ui.product.service : ui.product.composition}>
-          <Rows rows={pc.identity} />
-        </Section>
-        <Section id="character" title={isService ? ui.product.commercial : ui.product.character}>
-          <Rows rows={pc.character} />
-        </Section>
-        <Section id="difference" title={ui.product.difference}>
-          <p className="max-w-2xl">{pc.difference}</p>
-        </Section>
-        <Section id="traditional" title={ui.product.traditional}>
-          <p className="max-w-2xl">{pc.traditional}</p>
-        </Section>
-        <Section id="applications" title={ui.product.applications}>
-          <Dashes items={pc.applications} lang={lang} />
-        </Section>
-        <Section id="usage" title={ui.product.howToUse}>
-          <ol className="space-y-4">
-            {pc.usage.map((s, i) => (
-              <li key={s} className="grid grid-cols-[2.5rem_1fr] gap-2">
-                <span className="display text-[1.5rem] leading-none text-[var(--color-accent)]">{i + 1}</span>
-                <span>{s}</span>
-              </li>
-            ))}
-          </ol>
-        </Section>
-        <Section id="precautions" title={ui.product.precautions}>
-          <Dashes items={pc.precautions} lang={lang} />
-        </Section>
-        <Section id="supply" title={ui.product.commercial}>
-          <div className="grid gap-8 sm:grid-cols-2">
-            <div>
-              <h3 className="mb-3 font-semibold">{ui.product.bulkFormats}</h3>
-              <Dashes items={pc.bulkFormats} lang={lang} />
+        </div>
+        <div className="lg:col-span-8">
+          <table className="table-soap bg-[var(--color-surface)]">
+            <tbody>
+              {pc.specs.map((s) => (
+                <tr key={s.label}>
+                  <th scope="row" className="w-[38%]">
+                    {s.label}
+                  </th>
+                  <td>
+                    <Fact value={s.value} lang={lang} fallback={ui.todoPublic} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* How to use */}
+      <section className="container-site mt-20" aria-labelledby="usage-h">
+        <h2 id="usage-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+          {ui.product.howToUse}
+        </h2>
+        <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {pc.usage.map((s, i) => (
+            <li key={s} className="border-t border-[var(--color-ink)] pt-5">
+              <span className="display text-[1.8rem] text-[var(--color-accent)]">0{i + 1}</span>
+              <p className="mt-2 text-[0.98rem]">{s}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Documents with the order */}
+      <section className="container-site mt-20" aria-label={ui.product.documentsWithOrder}>
+        <DocumentsSection ui={ui} lang={lang} title={ui.product.documentsWithOrder} product={slug} compact />
+        <p className="mt-4 text-sm text-[var(--color-muted)]">{f.certificationNote}</p>
+      </section>
+
+      {/* Details in accordions */}
+      <section className="container-site mt-20 grid gap-10 lg:grid-cols-12">
+        <h2 className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] lg:col-span-4">{ui.product.aboutSoap}</h2>
+        <div className="border-t border-[var(--color-line)] lg:col-span-8">
+          <Accordion title={pc.name} open>
+            <div className="max-w-2xl space-y-4">
+              {pc.overview.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
             </div>
-            <div>
-              <h3 className="mb-3 font-semibold">{ui.product.retailFormats}</h3>
-              <Dashes items={pc.retailFormats} lang={lang} />
-            </div>
-            <div className="sm:col-span-2">
-              <h3 className="mb-2 font-semibold">{ui.product.privateLabel}</h3>
-              <p>
-                <Inline text={pc.privateLabel} lang={lang} />
-              </p>
-            </div>
-          </div>
-          <dl className="mt-8 border-t border-[var(--color-ink)] text-[0.98rem]">
-            {[
-              [ui.labels.moq, isService ? pc.character[0].value : `${f.bulkMoqLong} ${f.plMoqLong}`],
-              [ui.labels.samples, f.samples],
-              [ui.labels.leadTime, isService ? pc.character[2].value : f.lead],
-              [ui.product.documentation, f.docs],
-            ].map(([k, v]) => (
-              <div key={k} className="grid gap-1 border-b border-[var(--color-line)] py-3.5 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                <dt className="text-sm font-semibold">{k}</dt>
-                <dd>{v}</dd>
+          </Accordion>
+          <Accordion title={ui.product.difference}>
+            <p className="max-w-2xl">{pc.difference}</p>
+          </Accordion>
+          <Accordion title={ui.product.traditional}>
+            <p className="max-w-2xl">{pc.traditional}</p>
+          </Accordion>
+          <Accordion title={ui.product.commercial}>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <div>
+                <h3 className="mb-3 font-semibold">{ui.product.bulkFormats}</h3>
+                <Dashes items={pc.bulkFormats} lang={lang} />
               </div>
-            ))}
-          </dl>
-          <p className="mt-4 text-sm text-[var(--color-muted)]">{f.certificationNote}</p>
-        </Section>
-        <Section id="storage" title={ui.product.storage}>
-          <p className="max-w-2xl">{pc.storage}</p>
-        </Section>
-        <Section id="faq" title={ui.labels.faqTitle}>
+              <div>
+                <h3 className="mb-3 font-semibold">{ui.product.retailFormats}</h3>
+                <Dashes items={pc.retailFormats} lang={lang} />
+              </div>
+              <div className="sm:col-span-2">
+                <h3 className="mb-2 font-semibold">{ui.product.privateLabel}</h3>
+                <p>{pc.privateLabel}</p>
+                <p className="mt-3 text-[var(--color-muted)]">
+                  {ui.labels.samples}: {f.samples}. {ui.labels.leadTime}: {f.lead}.
+                </p>
+              </div>
+            </div>
+          </Accordion>
+          <Accordion title={ui.product.precautions}>
+            <Dashes items={pc.precautions} lang={lang} />
+          </Accordion>
+          <Accordion title={ui.product.storage}>
+            <p className="max-w-2xl">{pc.storage}</p>
+          </Accordion>
+        </div>
+      </section>
+
+      <section className="container-site mt-20 grid gap-10 lg:grid-cols-12" aria-labelledby="pfaq-h">
+        <h2 id="pfaq-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] lg:col-span-4">
+          {ui.labels.faqTitle}
+        </h2>
+        <div className="lg:col-span-8">
           <Faq items={pc.faq} lang={lang} />
-        </Section>
-      </div>
+        </div>
+      </section>
 
       {/* Quotation */}
-      <section id="quote" className="container-site mt-16 scroll-mt-28" aria-labelledby="quote-h">
+      <section id="quote" className="container-site mt-20 scroll-mt-24" aria-labelledby="quote-h">
         <div className="grid gap-10 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <h2 id="quote-h" className="display text-[2rem]">{ui.product.askQuote}</h2>
+            <h2 id="quote-h" className="display text-[2rem]">
+              {ui.product.askQuote}
+            </h2>
             <p className="mt-4 text-[var(--color-muted)]">{ui.product.askQuoteText}</p>
             <Link href={href('/benefits', lang)} className="link-arrow mt-6">
               {ui.nav.benefits}
@@ -269,31 +316,40 @@ export default async function ProductPage({ params }: Params) {
             </Link>
           </div>
           <div className="lg:col-span-8">
-            <InquiryForm
-              form={ui.form}
-              docs={ui.docs}
-              lang={lang}
-              source={path}
-              products={products.map((x) => ({ slug: x.slug, name: x.name }))}
-              defaultProduct={slug}
-              defaultType={isService ? 'privateLabel' : 'bulk'}
-            />
+            <QuoteForm form={ui.form} docs={ui.docs} lang={lang} source={path} products={formProducts} defaultProduct={slug} defaultType={isService ? 'privateLabel' : 'bulk'} />
           </div>
         </div>
       </section>
 
-      {/* Related */}
-      <section className="container-site pt-24" aria-labelledby="related-h">
-        <h2 id="related-h" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">{ui.labels.relatedProducts}</h2>
-        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map(({ c: rc, p: rp }) => (
-            <ProductCard key={rc.slug} lang={lang} slug={rc.slug} name={rp.name} tagline={rp.tagline} image={rc.image} imageAlt={rp.imageAlt} cta={ui.cta.viewProduct} />
-          ))}
-        </div>
-      </section>
+      {related.length ? (
+        <section className="container-site pt-24" aria-labelledby="related-h">
+          <h2 id="related-h" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">
+            {ui.labels.relatedProducts}
+          </h2>
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 lg:grid-cols-3">
+            {related.map(({ c: rc, p: rp }) => (
+              <ProductCard
+                key={rc.slug}
+                lang={lang}
+                slug={rc.slug}
+                name={rp.name}
+                tagline={rp.tagline}
+                image={rc.image}
+                imageAlt={rp.imageAlt}
+                color={rc.color}
+                family={ui.families[rc.family]}
+                photoNote={ui.product.photoComing}
+                cta={ui.cta.viewProduct}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
       {relatedArticles.length ? (
         <section className="container-site pt-24" aria-labelledby="reading-h">
-          <h2 id="reading-h" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">{ui.labels.relatedArticles}</h2>
+          <h2 id="reading-h" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">
+            {ui.labels.relatedArticles}
+          </h2>
           <div className="mt-10 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             {relatedArticles.map((a) => (
               <ArticleCard
@@ -312,6 +368,13 @@ export default async function ProductPage({ params }: Params) {
           </div>
         </section>
       ) : null}
+
+      {/* Sticky quote bar — mobile only */}
+      <div className="sticky-quote-bar fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-bg)_94%,transparent)] p-3 backdrop-blur md:hidden">
+        <a href="#quote" className="btn btn-primary w-full">
+          {ui.product.stickyQuote}
+        </a>
+      </div>
     </>
   );
 }

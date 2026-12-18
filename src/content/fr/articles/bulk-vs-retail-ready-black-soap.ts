@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'bulk-vs-retail-ready-black-soap',
   category: 'sourcing',
+  "metaTitle": "Savon noir marocain en vrac ou prêt à la vente ?",
   title: 'Savon noir marocain en vrac ou prêt à la vente : quel format pour votre activité ?',
   description:
-    "Seaux en vrac, pots prêts à la vente ou marque blanche ? Comparez les formats de savon noir marocain en gros : usage, reconditionnement, quantités, transport.",
+    "Seaux en vrac, pots prêts à la vente ou marque blanche ? Comparez les formats de savon noir marocain : usage, reconditionnement, quantités, transport.",
   excerpt:
     "Les seaux au kilo conviennent aux cabines de soin et aux reconditionneurs ; les pots, aux rayons et à l'e-commerce. Voici comment choisir, prévoir les quantités et éviter les pièges du reconditionnement.",
   image: '/image/about-bulk-sizes.webp',

@@ -256,7 +256,7 @@ const pages = {
   },
   "products": {
     "metaTitle": "Moroccan Black Soap Products | Wholesale Beldi Soap Range",
-    "metaDescription": "Eight Moroccan black soaps — natural, green, eucalyptus, rose, argan, rhassoul, aker fassi, nila — plus custom formulas. Bulk from 5 kg.",
+    "metaDescription": "Eight Moroccan black soaps — natural, green, eucalyptus, rose, argan, rhassoul, aker fassi and nila — plus custom formulas. Bulk from 5 kg, private label.",
     "eyebrow": "Products",
     "title": "The Moroccan black soap collection",
     "lead": "Every soap starts from the same traditional olive Beldi paste. They differ by one addition — a scent, an oil, a clay or a traditional colour — so you can choose by use, positioning and market.",
@@ -909,8 +909,8 @@ const pages = {
     ]
   },
   "contact": {
-    "metaTitle": "Contact | Moroccan Black Soap Wholesale & Private Label Quotes",
-    "metaDescription": "Request a quote for bulk Moroccan black soap, private label or samples. Email, WhatsApp or our inquiry form — our Marrakesh team replies in 1–2 business days.",
+    "metaTitle": "Contact | Moroccan Black Soap Wholesale & Private Label",
+    "metaDescription": "Request a quote for bulk Moroccan black soap, private label or samples by email, WhatsApp or our form. Our Marrakesh team replies in 1–2 business days.",
     "eyebrow": "Contact",
     "h1": "Request a quote or ask our team",
     "lead": "Write to us about bulk supply, private label, samples or documents. We answer in English, French and Arabic.",
@@ -944,7 +944,7 @@ const pages = {
   },
   "privacy": {
     "metaTitle": "Privacy Policy",
-    "metaDescription": "How Moroccan Black Soap (operated by Moroccan Organica) handles personal data sent through this website.",
+    "metaDescription": "How Moroccan Black Soap, operated by Moroccan Organica, handles the personal data you send through this website: what we collect, why, and your rights.",
     "h1": "Privacy policy",
     "updated": "Last updated: 10 December 2026",
     "sections": [
@@ -976,7 +976,7 @@ const pages = {
   },
   "terms": {
     "metaTitle": "Terms of Use",
-    "metaDescription": "Terms of use of the Moroccan Black Soap website, operated by Moroccan Organica.",
+    "metaDescription": "Terms of use of the Moroccan Black Soap website, operated by Moroccan Organica: product information, cosmetic use, intellectual property and links.",
     "h1": "Terms of use",
     "updated": "Last updated: 10 December 2026",
     "sections": [

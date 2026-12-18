@@ -1,9 +1,10 @@
 import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
-import InquiryForm from '@/components/InquiryForm';
+import QuoteForm from '@/components/QuoteForm';
 import JsonLd from '@/components/JsonLd';
 import { getContent } from '@/content';
 import { COMPANY } from '@/content/business';
+import { LIVE_CATALOG } from '@/content/catalog';
 import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
 import { pageMetadata } from '@/lib/seo';
 import { graph, webPageSchema } from '@/lib/schema';
@@ -59,10 +60,10 @@ export default async function ContactPage({ params }: LangParams) {
             ))}
           </ol>
         </div>
-        <section aria-labelledby="form-h" className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-10 lg:col-span-7">
+        <section id="quote" aria-labelledby="form-h" className="scroll-mt-24 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-10 lg:col-span-7">
           <h2 id="form-h" className="display text-[2rem]">{ui.form.title}</h2>
           <p className="mb-6 mt-2 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
-          <InquiryForm form={ui.form} docs={ui.docs} lang={lang} source="/contact" products={products.map((x) => ({ slug: x.slug, name: x.name }))} defaultType="bulk" />
+          <QuoteForm form={ui.form} docs={ui.docs} lang={lang} source="/contact" products={LIVE_CATALOG.map((c) => ({ slug: c.slug, name: products.find((x) => x.slug === c.slug)!.name }))} defaultType="bulk" />
         </section>
       </div>
     </>

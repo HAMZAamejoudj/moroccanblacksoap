@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'beldi-soap-vs-african-black-soap',
   category: 'knowledge',
+  "metaTitle": "الصابون البلدي مقابل الصابون الأسود الأفريقي",
   title: "الصابون البلدي المغربي مقابل الصابون الأسود الأفريقي: فهم الفروق",
   description:
     "الصابون البلدي المغربي والصابون الأسود الأفريقي يشتركان في الاسم ويختلفان في الزيوت والقلوي والقوام والاستعمال. مقارنة واضحة للمشترين والسبا والعلامات.",

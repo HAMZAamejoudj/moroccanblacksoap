@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "hammam-products-for-professional-spas",
   category: "ritual",
+  "metaTitle": "Produits de hammam marocain pour spas et hôtels",
   title: "Les produits de hammam marocain indispensables pour les spas et hôtels professionnels",
   description:
-    "Construire une carte hammam autour du savon noir marocain : kit de base, savon et gant kessa, déroulé du soin, hygiène en cabine et gestion du stock en gros.",
+    "Construire une carte hammam autour du savon noir marocain : kit de base, savon et gant kessa, déroulé du soin, hygiène en cabine et stock en gros.",
   excerpt:
     "Le kit de base, le déroulé du soin, les règles d'hygiène et la gestion du stock d'une carte hammam professionnelle construite autour du savon noir marocain.",
   image: "/image/about-hammam-scene.webp",

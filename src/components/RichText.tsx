@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 import { href, type Locale } from '@/lib/i18n';
 import type { Block } from '@/content/types';
 import Img from './Img';
+import { isTodo, SHOW_TODOS } from '@/lib/todo';
 
 /** Inline markup: **bold** and [text](/path). Internal paths get the locale prefix. */
 export function Inline({ text, lang }: { text: string; lang: Locale }) {
@@ -35,12 +36,13 @@ export function Inline({ text, lang }: { text: string; lang: Locale }) {
   return <>{out}</>;
 }
 
-export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Locale }) {
+export function Blocks({ blocks, lang, todoFallback = '' }: { blocks: Block[]; lang: Locale; todoFallback?: string }) {
   return (
     <>
       {blocks.map((b, i) => {
         switch (b.t) {
           case 'p':
+            if (isTodo(b.text)) return SHOW_TODOS ? <p key={i}><span className="todo-chip">{b.text}</span></p> : todoFallback ? <p key={i} className="italic text-[var(--color-muted)]">{todoFallback}</p> : null;
             return (
               <p key={i}>
                 <Inline text={b.text} lang={lang} />
@@ -102,6 +104,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Locale }) {
               </div>
             );
           case 'note':
+            if (isTodo(b.text) && !SHOW_TODOS) return null;
             return (
               <aside key={i} className="border-s-2 border-[var(--color-accent)] bg-[var(--color-surface)] px-5 py-4 text-[0.98rem]">
                 {b.title ? <p className="mb-1 font-bold text-[var(--color-ink)]">{b.title}</p> : null}

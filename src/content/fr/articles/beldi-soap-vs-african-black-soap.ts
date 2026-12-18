@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'beldi-soap-vs-african-black-soap',
   category: 'knowledge',
+  "metaTitle": "Savon beldi ou savon noir africain : les différences",
   title: 'Savon beldi marocain ou savon noir africain : comprendre les différences',
   description:
-    "Savon noir marocain (beldi) ou savon noir africain : même nom, mais huiles, alcali, texture et usage différents. Comparatif pour acheteurs, spas et marques.",
+    "Savon noir marocain (beldi) ou savon noir africain : même nom, mais huiles, alcali, texture et usage différents. Comparatif pour acheteurs, spas, marques.",
   excerpt:
     "Même nom, savons différents. Ce qui distingue la pâte beldi marocaine du savon noir d'Afrique de l'Ouest en matière d'ingrédients, de forme, d'usage et d'étiquetage — et pourquoi c'est important pour les acheteurs.",
   image: '/image/home-beldi-soap-jar.webp',

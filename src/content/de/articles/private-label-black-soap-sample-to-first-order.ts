@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "private-label-black-soap-sample-to-first-order",
   "status": "draft",
   "category": "private-label",
+  "metaTitle": "Private Label: vom Muster zur ersten Bestellung",
   "title": "Schwarze Seife als Private Label: vom Muster zur ersten Bestellung",
   "description": "So läuft ein Private-Label-Projekt für schwarze Seife bei uns ab, vom Muster bis zur ersten Bestellung: Briefing, Etikett, Unterlagen, Produktion, Versand.",
   "excerpt": "Entwurf – der tatsächliche Zeitplan eines Private-Label-Projekts bei uns, Schritt für Schritt.",

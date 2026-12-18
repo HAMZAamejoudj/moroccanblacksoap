@@ -151,7 +151,7 @@ const products: ProductContent[] = [
       "Savon noir traditionnel à l’huile essentielle d’eucalyptus, au parfum frais et camphré qui s’épanouit dans la chaleur du hammam. Le second soin très apprécié des spas qui proposent déjà la version naturelle.",
     metaTitle: "Savon noir à l’eucalyptus en gros | Savon de hammam",
     metaDescription:
-      "Savon noir marocain à l’huile essentielle d’eucalyptus pour salles de vapeur, spas et revendeurs. Seaux dès 5 kg, marque blanche dès 50–100 pièces, COA, FDS.",
+      "Savon noir marocain à l’huile essentielle d’eucalyptus pour hammams, spas et revendeurs. Seaux dès 5 kg, marque blanche dès 50–100 pièces, COA, FDS.",
     imageAlt: "Pot de savon noir à l’eucalyptus de Moroccan Black Soap, avec des feuilles d’eucalyptus fraîches",
     galleryAlts: [
       "Gros plan sur une pâte de savon noir à l’eucalyptus, brun brillant aux reflets dorés",
@@ -371,7 +371,7 @@ const products: ProductContent[] = [
       "Savon noir à l’aker fassi, la poudre de beauté rouge de Fès que les fournisseurs décrivent comme composée de pétales de coquelicot et d’écorce de grenade. Une pâte rosée porteuse d’une histoire de rituel, pensée pour les gammes cadeaux et la vente au détail.",
     metaTitle: "Savon noir à l’aker fassi en gros | Savon beldi",
     metaDescription:
-      "Savon noir marocain à l’aker fassi, poudre rouge traditionnelle de Fès : pâte rosée pour coffrets et vente au détail. En gros dès 5 kg, marque blanche 50–100.",
+      "Savon noir marocain à l’aker fassi, poudre rouge traditionnelle de Fès : pâte rosée pour coffrets et boutiques. En gros dès 5 kg, marque blanche 50–100.",
     imageAlt: "Gros plan sur une pâte de savon noir rouge à l’aker fassi de Moroccan Black Soap",
     galleryAlts: ["Pot de savon noir à l’aker fassi", "Savon noir à l’aker fassi dans une mise en scène cadeau"],
     tags: ["Nettoyant", "Couleur rosée", "Histoire de rituel"],
@@ -486,7 +486,7 @@ const products: ProductContent[] = [
       "Un service et non un produit en stock : nous adaptons la base beldi à l’olive à votre cahier des charges — huiles essentielles, ajouts botaniques, intensité du parfum, couleur, emballage — et la produisons sous votre marque après validation des échantillons.",
     metaTitle: "Savon noir sur mesure | Formulation en marque blanche",
     metaDescription:
-      "Créez votre savon noir marocain : parfums, ajouts, couleurs et emballages sur mesure sur une base beldi authentique. Échantillons d’abord, devis par projet.",
+      "Créez votre savon noir marocain : parfums, ajouts, couleurs et emballages sur mesure sur une base beldi authentique. Échantillons, puis devis par projet.",
     imageAlt: "Huit pots de formulations de savon noir sur mesure de différentes couleurs, par Moroccan Black Soap",
     galleryAlts: [
       "Mains gantées remplissant un pot de savon noir sur une balance de précision",

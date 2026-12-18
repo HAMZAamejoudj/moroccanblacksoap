@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "black-soap-quality-documentation-guide",
   category: "quality",
+  "metaTitle": "Black Soap Quality and Documents: Buyer Guide",
   title: "How to Evaluate the Quality and Documentation of Moroccan Black Soap",
   description:
     "A buyer's protocol for judging Moroccan black soap samples and documents: COA, SDS, TDS with INCI, origin, certifications, traceability and storage.",

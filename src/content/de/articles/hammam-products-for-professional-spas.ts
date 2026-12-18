@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "hammam-products-for-professional-spas",
   category: "ritual",
+  "metaTitle": "Marokkanische Hamam-Produkte für Spas und Hotels",
   title: "Unverzichtbare marokkanische Hamam-Produkte für professionelle Spas und Hotels",
   description:
     "Hamam-Menü rund um marokkanische schwarze Seife: Grundausstattung, Seife und Kessa-Handschuh, Behandlungsablauf, Hygiene in der Kabine und Bestandsplanung.",

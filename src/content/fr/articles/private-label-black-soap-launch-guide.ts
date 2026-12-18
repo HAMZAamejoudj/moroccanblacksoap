@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "private-label-black-soap-launch-guide",
   category: "private-label",
+  "metaTitle": "Savon noir marocain en marque blanche : le guide",
   title: "Savon noir marocain en marque blanche : comment lancer votre propre collection",
   description:
     "Lancer un savon noir marocain en marque blanche : positionnement, formulations, pots, étiquetage UE, évaluation de la sécurité, échantillons et délais.",

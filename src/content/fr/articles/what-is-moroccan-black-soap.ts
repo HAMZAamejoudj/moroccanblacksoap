@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'what-is-moroccan-black-soap',
   category: 'knowledge',
+  "metaTitle": "Savon noir marocain : origine, composition, usages",
   title: "Qu'est-ce que le savon noir marocain ? Origine, composition et usages traditionnels",
   description:
     "Le savon noir marocain (savon beldi) expliqué : fabrication à base d'huile et de pulpe d'olive, texture de pâte, usage au hammam et critères de qualité.",

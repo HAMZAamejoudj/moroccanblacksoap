@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'what-is-moroccan-black-soap',
   category: 'knowledge',
+  "metaTitle": "What Is Moroccan Black Soap? Origin and Uses",
   title: 'What Is Moroccan Black Soap? Origin, Ingredients and Traditional Uses',
   description:
-    'Moroccan black soap (savon beldi) explained: how it is made from olive oil and olive pulp, why it is a soft paste, how it is used in the hammam and how to judge it.',
+    'Moroccan black soap (savon beldi) explained: made from olive oil and olive pulp, why it is a soft paste, how it is used in the hammam and how to judge it.',
   excerpt:
     'A soft olive-oil soap paste at the heart of the Moroccan hammam. Here is what it is made of, why it looks the way it does, and how it is traditionally used.',
   image: '/image/home-olive-ingredients.webp',

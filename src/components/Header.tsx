@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { href, type Locale } from '@/lib/i18n';
 import { LOGO } from '@/lib/site';
 import type { UI } from '@/content/en/ui';
+import { COMPANY } from '@/content/business';
 import LanguageSwitcher from './LanguageSwitcher';
 import MobileMenu from './MobileMenu';
 import NavLink from './NavLink';
@@ -23,11 +24,11 @@ export default function Header({ lang, ui }: { lang: Locale; ui: UI }) {
   const cta = { label: ui.cta.quote, href: href('/contact', lang) };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-bg)_88%,transparent)] backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--color-line)] bg-[color-mix(in_srgb,var(--color-bg)_90%,transparent)] backdrop-blur-md">
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
         <Link href={href('/', lang)} className="flex shrink-0 items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt={ui.siteName} width={64} height={53} className="h-[3.1rem] w-auto" />
+          <img src={LOGO} alt={COMPANY.brandLine} width={64} height={53} className="h-[3.1rem] w-auto" />
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-7 xl:flex">
           {items.map((it) => (

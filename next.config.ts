@@ -4,6 +4,8 @@ const CANONICAL_HOST = 'www.moroccanblacksoap.com';
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  // global-not-found.tsx handles URLs outside the four locales; /<locale>/… 404s use src/app/[lang]/not-found.tsx
+  experimental: { globalNotFound: true },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [390, 640, 828, 1080, 1280, 1600, 2048],

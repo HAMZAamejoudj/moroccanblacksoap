@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'beldi-soap-vs-african-black-soap',
   category: 'knowledge',
+  "metaTitle": "Beldi Soap vs African Black Soap: The Differences",
   title: 'Moroccan Beldi Soap vs African Black Soap: Understanding the Differences',
   description:
     'Moroccan Beldi soap and West African black soap share a name but differ in oils, alkali, texture and use. A clear comparison for buyers, spas and brands.',

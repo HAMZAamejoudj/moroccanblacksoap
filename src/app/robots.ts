@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 
-export const dynamic = 'force-static';
 
 /**
  * All crawlers allowed, including AI search crawlers (OAI-SearchBot, PerplexityBot, Google-Extended…),

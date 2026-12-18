@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'black-soap-marketing-claims-guide',
   category: 'quality',
+  "metaTitle": "Black Soap Claims: What Your Brand Can Say",
   title: 'Moroccan Black Soap Claims: What Your Brand Can and Cannot Say',
   description:
-    'Which Moroccan black soap claims are cosmetic, which turn your product into a drug, and safer label wording for private-label brands under EU, UK and US rules.',
+    'Which Moroccan black soap claims are cosmetic, which turn a product into a drug, and safer label wording for private-label brands under EU, UK, US rules.',
   excerpt:
     'A practical guide for brands writing labels and product pages for Moroccan black soap: compliant cosmetic claims, risky medical claims and safer alternatives.',
   image: '/image/about-labeling-line.webp',

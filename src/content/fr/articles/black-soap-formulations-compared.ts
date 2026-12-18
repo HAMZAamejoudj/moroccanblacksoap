@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'black-soap-formulations-compared',
   category: 'knowledge',
+  "metaTitle": "Quel savon noir marocain pour votre activité ?",
   title: 'Nature, eucalyptus, argan, floral ou rhassoul : quel savon noir pour votre activité ?',
   description:
-    "Comparez cinq savons noirs marocains — nature, eucalyptus, argan, rose et fleur d'oranger, rhassoul — selon l'arôme, la texture, l'usage et le positionnement.",
+    "Comparez cinq savons noirs marocains — nature, eucalyptus, argan, rose et fleur d’oranger, rhassoul — par arôme, texture, usage et positionnement.",
   excerpt:
     "Cinq savons noirs, une même base d'olive. Comment la qualité nature se compare aux versions eucalyptus, argan, florale et rhassoul — et laquelle choisir pour un spa, une boutique ou une marque.",
   image: '/image/about-range.webp',

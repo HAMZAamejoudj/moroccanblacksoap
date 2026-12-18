@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'what-is-moroccan-black-soap',
   category: 'knowledge',
+  "metaTitle": "ما هو الصابون البلدي المغربي؟ أصله واستعمالاته",
   title: "ما هو الصابون البلدي المغربي؟ أصله ومكوناته واستعمالاته التقليدية",
   description:
     "الصابون البلدي المغربي (الصابون الأسود): كيف يُصنع من زيت الزيتون ولب الزيتون، ولماذا هو عجينة لينة، وطريقة استعماله في الحمام وكيف تحكم على جودته.",

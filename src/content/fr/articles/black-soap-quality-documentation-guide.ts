@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "black-soap-quality-documentation-guide",
   category: "quality",
+  "metaTitle": "Qualité et documents du savon noir : guide acheteur",
   title: "Comment évaluer la qualité et la documentation d'un savon noir marocain",
   description:
     "Protocole acheteur pour évaluer échantillons et documents de savon noir marocain : COA, FDS, fiche technique et INCI, origine, certifications, traçabilité.",

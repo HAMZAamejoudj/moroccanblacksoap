@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "private-label-black-soap-sample-to-first-order",
   "status": "draft",
   "category": "private-label",
+  "metaTitle": "Private Label Black Soap: Sample to First Order",
   "title": "Private Label Black Soap: From Sample to First Order",
   "description": "How a private label black soap project runs with us, from the first sample to the first order: brief, samples, artwork, documents, production and shipping.",
   "excerpt": "Draft — the real timeline of a private-label project with us, step by step.",

@@ -8,7 +8,7 @@ import JsonLd from '@/components/JsonLd';
 import { ArticleCard, ProductCard } from '@/components/Cards';
 import { Inline } from '@/components/RichText';
 import { getContent } from '@/content';
-import { CATALOG } from '@/content/catalog';
+import { LIVE_CATALOG } from '@/content/catalog';
 import { EDITORIAL } from '@/content/business';
 import { href } from '@/lib/i18n';
 import { langStaticParams, readingMinutes, resolveLang, type LangParams } from '@/lib/page';
@@ -21,7 +21,7 @@ export const generateStaticParams = langStaticParams;
 export async function generateMetadata({ params }: LangParams) {
   const lang = await resolveLang(params);
   const p = getContent(lang).pages.benefits;
-  return pageMetadata({ lang, path: '/benefits', title: p.metaTitle, description: p.metaDescription, image: '/image/home-hammam-arm.webp', imageAlt: p.heroImageAlt });
+  return pageMetadata({ lang, path: '/benefits', title: p.metaTitle, description: p.metaDescription, image: '/og/benefits.jpg', imageAlt: p.heroImageAlt });
 }
 
 const H2 = 'display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]';
@@ -180,10 +180,10 @@ export default async function BenefitsPage({ params }: LangParams) {
           <section id={p.formulations.id} aria-labelledby="form-h" className="scroll-mt-28">
             <h2 id="form-h" className={H2}>{p.formulations.title}</h2>
             <p className="prose-soap mt-6">{p.formulations.text}</p>
-            <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
-              {CATALOG.filter((c) => c.kind === 'product').map((c) => {
+            <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 xl:grid-cols-4">
+              {LIVE_CATALOG.filter((c) => c.kind === 'product').map((c) => {
                 const pc = products.find((x) => x.slug === c.slug)!;
-                return <ProductCard key={c.slug} lang={lang} slug={c.slug} name={pc.name} tagline={pc.tagline} image={c.image} imageAlt={pc.imageAlt} cta={ui.cta.viewProduct} />;
+                return <ProductCard key={c.slug} lang={lang} slug={c.slug} name={pc.name} tagline={pc.tagline} image={c.image} imageAlt={pc.imageAlt} color={c.color} family={ui.families[c.family]} photoNote={ui.product.photoComing} cta={ui.cta.viewProduct} />;
               })}
             </div>
           </section>

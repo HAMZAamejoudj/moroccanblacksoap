@@ -274,7 +274,7 @@ const pages: Pages = {
   },
   "benefits": {
     "metaTitle": "Marokkanische schwarze Seife: Anwendung & Hamam-Ritual",
-    "metaDescription": "Was marokkanische schwarze Seife tatsächlich leistet: Reinigung, Vorbereitung auf den Kessa-Handschuh, Anwendung, Hinweise und welche Versprechen unbelegt sind.",
+    "metaDescription": "Was marokkanische schwarze Seife leistet: Reinigung, Vorbereitung auf den Kessa-Handschuh, Anwendung, Hinweise und welche Versprechen unbelegt sind.",
     "eyebrow": "Eigenschaften und Anwendung",
     "h1": "Marokkanische schwarze Seife: Eigenschaften, Anwendung und das traditionelle Hamam-Ritual",
     "lead": "Ein ehrlicher Leitfaden dazu, was Beldi-Seife leistet, wie sie angewendet wird und wo die Tradition endet und die Belege beginnen – für Spa-Profis, Marken und interessierte Einkäufer.",
@@ -476,7 +476,7 @@ const pages: Pages = {
   },
   "bulk": {
     "metaTitle": "Marokkanische schwarze Seife Großhandel ab 5 kg | Lieferant",
-    "metaDescription": "Marokkanische schwarze Seife als lose Ware für Hamams, Spas, Hersteller, Distributoren: Eimer mit 2–25 kg, Fässer für Container, CoA je Charge, Exportdokumente.",
+    "metaDescription": "Marokkanische schwarze Seife als lose Ware für Hamams, Spas, Hersteller und Händler: Eimer mit 2–25 kg, Fässer, CoA je Charge und Exportdokumente.",
     "eyebrow": "Großhandel",
     "h1": "Marokkanische schwarze Seife im Großhandel für gewerbliche Einkäufer",
     "lead": "Unetikettierte Beldi-Seifenpaste nach Kilogramm – für den Behandlungsbedarf im Hamam, Spa-Ketten, Hersteller, Umfüller und Distributoren. Von 5 kg bis zur Containerladung.",
@@ -585,7 +585,7 @@ const pages: Pages = {
   },
   "privateLabel": {
     "metaTitle": "Private Label: marokkanische schwarze Seife ab 50 Stück",
-    "metaDescription": "Ihre eigene marokkanische schwarze Seife: Tiegel zum Etikettieren ab 50 Stück, individuelle Verpackung ab 100, eigene Rezepturen projektbezogen. Erst Muster.",
+    "metaDescription": "Ihre eigene marokkanische schwarze Seife: Tiegel zum Etikettieren ab 50 Stück, eigene Verpackung ab 100, Rezepturen projektbezogen. Erst Muster.",
     "eyebrow": "Private Label",
     "h1": "Marokkanische schwarze Seife als Private Label – ab 50 Stück",
     "lead": "Authentische Beldi-Seife in Tiegeln mit Ihrer Marke. Starten Sie klein mit einer sofort etikettierbaren Rezeptur und wachsen Sie in Ihre eigene Verpackung oder Ihre eigene Rezeptur hinein.",
@@ -678,7 +678,7 @@ const pages: Pages = {
   },
   "wholesaleGuide": {
     "metaTitle": "Marokkanische schwarze Seife im Großhandel: B2B-Leitfaden",
-    "metaDescription": "B2B-Leitfaden zum Einkauf marokkanischer schwarzer Seife im Großhandel: Produktarten, Gebinde, Private Label, Lieferantenprüfung und Bestellablauf aus Marokko.",
+    "metaDescription": "B2B-Leitfaden für marokkanische schwarze Seife im Großhandel: Produktarten, Gebinde, Private Label, Lieferantenprüfung und Bestellung aus Marokko.",
     "eyebrow": "B2B-Einkaufsleitfaden",
     "h1": "Marokkanische schwarze Seife im Großhandel: der vollständige Leitfaden für B2B-Einkäufer",
     "lead": "Alles, was ein Spa, eine Marke, ein Händler oder ein Distributor vor dem Einkauf größerer Mengen Beldi-Seife wissen sollte – vom Produkt selbst bis zum Ablauf einer Exportbestellung.",
@@ -761,7 +761,7 @@ const pages: Pages = {
   },
   "about": {
     "metaTitle": "Über uns | Lieferant marokkanischer Seife aus Marrakesch",
-    "metaDescription": "Unser Team in Marrakesch ist auf ein Produkt spezialisiert: marokkanische schwarze Seife für Hamams, Spas und Marken. So beziehen, prüfen und versenden wir.",
+    "metaDescription": "Unser Team in Marrakesch ist auf ein Produkt spezialisiert: marokkanische schwarze Seife für Hamams, Spas und Marken. So prüfen und versenden wir.",
     "eyebrow": "Über uns",
     "h1": "Ein Team in Marrakesch, das sich der marokkanischen schwarzen Seife widmet",
     "lead": "Wir sind auf ein traditionelles Produkt spezialisiert – Beldi-Seife – und beliefern damit Hamams, Spas, Kosmetikmarken, Händler und Distributoren im Ausland. Moroccan Black Soap ist eine Marke von Moroccan Organica.",
@@ -806,7 +806,7 @@ const pages: Pages = {
   },
   "faq": {
     "metaTitle": "FAQ | Schwarze Seife: Großhandel und Private Label",
-    "metaDescription": "Antworten rund um marokkanische schwarze Seife: Produkte, Mindestmengen, Verpackung, Private Label, Muster, Unterlagen, Versand und Zahlung – von unserem Team.",
+    "metaDescription": "Antworten zu marokkanischer schwarzer Seife: Produkte, Mindestmengen, Verpackung, Private Label, Muster, Unterlagen, Versand und Zahlung – aus Marrakesch.",
     "eyebrow": "FAQ",
     "h1": "Häufig gestellte Fragen",
     "lead": "Kurze Antworten auf die Fragen, die gewerbliche Einkäufer am häufigsten stellen. Ist Ihre nicht dabei, schreiben Sie uns.",
@@ -929,7 +929,7 @@ const pages: Pages = {
   },
   "blog": {
     "metaTitle": "Journal | Ratgeber zu schwarzer Seife & Hamam",
-    "metaDescription": "Leitfäden zu marokkanischer schwarzer Seife, zum Hamam-Ritual, zu Einkauf, Private Label und Qualitätsunterlagen – für Spas, Marken und Großhandelseinkäufer.",
+    "metaDescription": "Leitfäden zu marokkanischer schwarzer Seife, zum Hamam-Ritual, zu Einkauf, Private Label und Qualitätsunterlagen – für Spas, Marken und Einkäufer.",
     "eyebrow": "Journal",
     "h1": "Das Journal der schwarzen Seife",
     "lead": "Praxisnahe Leitfäden zu Beldi-Seife, dem Hamam-Ritual, Einkauf, Private Label und Qualität – verfasst von unserem Team in Marrakesch.",

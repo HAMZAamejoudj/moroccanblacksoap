@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'how-to-use-moroccan-black-soap-hammam',
   category: 'ritual',
+  "metaTitle": "How to Use Moroccan Black Soap in a Hammam Ritual",
   title: 'How to Use Moroccan Black Soap in a Traditional Hammam Ritual',
   description:
-    'Step-by-step guide to the Moroccan hammam ritual with black soap and kessa glove — at the hammam, in a spa or at home — with timings, aftercare and precautions.',
+    'Step-by-step guide to the Moroccan hammam ritual with black soap and a kessa glove — at the hammam, in a spa or at home — with timings and aftercare.',
   excerpt:
     'Warm, cleanse, rinse, exfoliate, care: the five stages of the Moroccan hammam, what black soap and the kessa glove each do, and how to adapt the ritual.',
   image: '/image/home-hammam-treatment.webp',

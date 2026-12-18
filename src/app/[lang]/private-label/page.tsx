@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
 import { ProductCard } from '@/components/Cards';
 import { getContent } from '@/content';
-import { CATALOG } from '@/content/catalog';
+import { LIVE_CATALOG } from '@/content/catalog';
 import { href } from '@/lib/i18n';
 import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
 import { pageMetadata } from '@/lib/seo';
@@ -17,7 +17,7 @@ export const generateStaticParams = langStaticParams;
 export async function generateMetadata({ params }: LangParams) {
   const lang = await resolveLang(params);
   const p = getContent(lang).pages.privateLabel;
-  return pageMetadata({ lang, path: '/private-label', title: p.metaTitle, description: p.metaDescription, image: '/image/private-label-jars-cropped.webp', imageAlt: p.heroImageAlt });
+  return pageMetadata({ lang, path: '/private-label', title: p.metaTitle, description: p.metaDescription, image: '/og/private-label.jpg', imageAlt: p.heroImageAlt });
 }
 
 const H2 = 'display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]';
@@ -87,10 +87,10 @@ export default async function PrivateLabelPage({ params }: LangParams) {
       <section className="container-site pt-24" aria-labelledby="pl-form-h">
         <h2 id="pl-form-h" className={H2}>{p.formulationsTitle}</h2>
         <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {CATALOG.map((c) => {
+          {LIVE_CATALOG.map((c) => {
             const pc = products.find((x) => x.slug === c.slug)!;
             return (
-              <ProductCard key={c.slug} lang={lang} slug={c.slug} name={pc.name} tagline={pc.privateLabel} image={c.image} imageAlt={pc.imageAlt} meta={c.kind === 'service' ? ui.labels.service : undefined} cta={ui.cta.viewProduct} />
+              <ProductCard key={c.slug} lang={lang} slug={c.slug} name={pc.name} tagline={pc.privateLabel} image={c.image} imageAlt={pc.imageAlt} color={c.color} family={ui.families[c.family]} photoNote={ui.product.photoComing} cta={ui.cta.viewProduct} />
             );
           })}
         </div>

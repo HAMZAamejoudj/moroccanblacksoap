@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'black-soap-marketing-claims-guide',
   category: 'quality',
+  "metaTitle": "Allégations savon noir : ce que votre marque peut dire",
   title: 'Allégations sur le savon noir marocain : ce que votre marque peut dire, ou non',
   description:
-    "Savon noir marocain : quelles allégations sont cosmétiques, lesquelles en font un médicament, et quelles mentions retenir en marque blanche (UE, R.-U., É.-U.).",
+    "Savon noir marocain : allégations cosmétiques ou médicales, et quelles mentions choisir sur vos étiquettes en marque blanche (UE, Royaume-Uni, États-Unis).",
   excerpt:
     "Un guide pratique pour les marques qui rédigent étiquettes et fiches produit de savon noir marocain : allégations cosmétiques conformes, allégations médicales risquées et alternatives plus sûres.",
   image: '/image/about-labeling-line.webp',

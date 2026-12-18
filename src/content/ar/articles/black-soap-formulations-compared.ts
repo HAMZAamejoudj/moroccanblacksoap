@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'black-soap-formulations-compared',
   category: 'knowledge',
+  "metaTitle": "أي صابون أسود مغربي يناسب نشاطك؟",
   title: "طبيعي أم بالأوكالبتوس أم بالأركان أم زهري أم بالغاسول: أي صابون أسود يناسب نشاطك؟",
   description:
     "قارن خمس تركيبات من الصابون البلدي المغربي — طبيعي، أوكالبتوس، زيت الأركان، الورد وماء الزهر، الغاسول — من حيث الرائحة والقوام والاستعمال والتموضع.",

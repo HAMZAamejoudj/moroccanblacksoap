@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'choose-moroccan-black-soap-supplier',
   category: 'sourcing',
+  "metaTitle": "How to Choose a Moroccan Black Soap Supplier",
   title: 'How to Choose a Reliable Moroccan Black Soap Wholesale Supplier',
   description:
-    'A practical checklist to evaluate Moroccan black soap suppliers: samples, batch documents, verifiable certificates, packaging, MOQs, Incoterms and red flags.',
+    'A practical checklist to evaluate Moroccan black soap suppliers: samples, batch documents, verifiable certificates, packaging, MOQs and red flags.',
   excerpt:
     'A step-by-step method for comparing Moroccan black soap suppliers, with a scoring table, the documents to request and the warning signs to walk away from.',
   image: '/image/about-open-jar.webp',

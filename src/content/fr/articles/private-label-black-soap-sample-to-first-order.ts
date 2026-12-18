@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "private-label-black-soap-sample-to-first-order",
   "status": "draft",
   "category": "private-label",
+  "metaTitle": "Marque blanche : de l’échantillon à la commande",
   "title": "Savon noir en marque blanche : de l’échantillon à la première commande",
   "description": "Un projet de savon noir en marque blanche avec nous, du premier échantillon à la première commande : brief, maquette, documents, production et envoi.",
   "excerpt": "Brouillon — le calendrier réel d’un projet en marque blanche avec nous, étape par étape.",

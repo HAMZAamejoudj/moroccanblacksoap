@@ -945,7 +945,7 @@ const pages: Pages = {
   },
   "privacy": {
     "metaTitle": "سياسة الخصوصية",
-    "metaDescription": "كيف يتعامل موقع Moroccan Black Soap (الذي تديره Moroccan Organica) مع البيانات الشخصية المرسلة عبر هذا الموقع الإلكتروني.",
+    "metaDescription": "كيف يتعامل موقع Moroccan Black Soap، الذي تديره Moroccan Organica، مع البيانات الشخصية المرسلة عبر هذا الموقع: ما نجمعه ولماذا، وما هي حقوقكم.",
     "h1": "سياسة الخصوصية",
     "updated": "آخر تحديث: 10 ديسمبر 2026",
     "sections": [

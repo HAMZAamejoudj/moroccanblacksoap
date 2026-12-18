@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "private-label-black-soap-launch-guide",
   category: "private-label",
+  "metaTitle": "Schwarze Seife als Private Label: Leitfaden",
   title: "Marokkanische schwarze Seife als Private Label: So starten Sie Ihre eigene Kollektion",
   description:
-    "Marokkanische schwarze Seife als Private Label (Eigenmarke): Positionierung, Rezepturen, Tiegel, EU-Kennzeichnung, Sicherheitsbericht und Muster im Überblick.",
+    "Marokkanische schwarze Seife als Private Label (Eigenmarke): Positionierung, Rezepturen, Tiegel, EU-Kennzeichnung, Sicherheitsbericht und Muster.",
   excerpt:
     "Von der Wahl der Rezeptur bis zur Freigabe des bedruckten Tiegels: die praktischen Schritte, Dokumente und Entscheidungen hinter einer Beldi-Seifen-Kollektion als Eigenmarke.",
   image: "/image/private-label-jars-alt-cropped.webp",

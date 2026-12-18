@@ -5,6 +5,7 @@ const article: ArticleContent = {
   "slug": "how-to-recognise-authentic-moroccan-black-soap",
   "status": "draft",
   "category": "knowledge",
+  "metaTitle": "How to Recognise Authentic Moroccan Black Soap",
   "title": "How to Recognise Authentic Moroccan Black Soap",
   "description": "A practical checklist to recognise authentic Moroccan black soap: base oils, texture, colour, odour, label and documents — and the signs of a diluted product.",
   "excerpt": "Draft — what authentic Beldi soap looks, feels and smells like, and how to spot diluted or mislabelled products.",

@@ -3,9 +3,10 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: "private-label-black-soap-launch-guide",
   category: "private-label",
+  "metaTitle": "Private Label Moroccan Black Soap: Launch Guide",
   title: "Private Label Moroccan Black Soap: How to Launch Your Own Collection",
   description:
-    "A step-by-step guide to launching private label Moroccan black soap: positioning, formulations, jars, EU label rules, safety assessment, samples and timeline.",
+    "A step-by-step guide to launching private label Moroccan black soap: positioning, formulations, jars, EU label rules, safety assessment and samples.",
   excerpt:
     "From choosing a formulation to approving the printed jar: the practical steps, documents and decisions behind a private label Beldi soap collection.",
   image: "/image/private-label-jars-alt-cropped.webp",

@@ -29,7 +29,9 @@ export interface ArticleContent {
   status?: 'live' | 'draft';
   category: ArticleCategory;
   title: string;
-  /** Meta description, 140–160 characters. */
+  /** SEO <title>, ≤ 60 characters (the H1 keeps the full `title`). */
+  metaTitle?: string;
+  /** Meta description, 140–155 characters. */
   description: string;
   /** One or two sentences for cards. */
   excerpt: string;

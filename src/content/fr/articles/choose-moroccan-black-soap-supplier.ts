@@ -3,6 +3,7 @@ import type { ArticleContent } from '../../types';
 const article: ArticleContent = {
   slug: 'choose-moroccan-black-soap-supplier',
   category: 'sourcing',
+  "metaTitle": "Choisir un fournisseur de savon noir marocain en gros",
   title: 'Comment choisir un fournisseur fiable de savon noir marocain en gros',
   description:
     "Check-list pour évaluer un fournisseur de savon noir marocain en gros : échantillons, documents de lot, certificats vérifiables, emballage, MOQ, Incoterms.",
