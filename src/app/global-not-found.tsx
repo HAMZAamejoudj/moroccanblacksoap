@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { manrope, bodoni } from '@/lib/fonts';
+import { inter, cormorant } from '@/lib/fonts';
 import './../styles/globals.css';
 
 export const metadata: Metadata = { title: 'Page not found | Moroccan Black Soap', robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${manrope.variable} ${bodoni.variable}`}>
+    <html lang="en" className={`${inter.variable} ${cormorant.variable}`}>
       <body className="min-h-screen">
         <main className="container-site py-28">
           <p className="eyebrow">404</p>

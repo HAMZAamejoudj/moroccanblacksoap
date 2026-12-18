@@ -29,8 +29,8 @@ export default function ArticleFilter({
             onClick={() => setActive(c.key)}
             className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
               active === c.key
-                ? 'border-[var(--color-olive-deep)] bg-[var(--color-olive-deep)] text-white'
-                : 'border-[var(--color-line)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:border-[var(--color-ink)]'
+                ? 'border-[var(--color-night)] bg-[var(--color-night)] text-white'
+                : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]'
             }`}
           >
             {c.label}

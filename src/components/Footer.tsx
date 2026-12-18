@@ -14,7 +14,7 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
       <ul className="space-y-2.5 text-[0.95rem]">
         {links.map((l) => (
           <li key={l.path}>
-            <Link href={href(l.path, lang)} className="text-[var(--color-ink)] hover:text-[var(--color-olive)]">
+            <Link href={href(l.path, lang)} className="text-[var(--color-ink)] hover:text-[var(--color-accent)]">
               {l.label}
             </Link>
           </li>
@@ -24,7 +24,7 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
   );
 
   return (
-    <footer className="mt-24 border-t border-[var(--color-line)] bg-[var(--color-paper)]">
+    <footer className="mt-24 border-t border-[var(--color-line)] bg-[var(--color-surface)]">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -32,17 +32,17 @@ export default function Footer({ lang, content }: { lang: Locale; content: SiteC
           <p className="mt-5 max-w-sm text-[0.95rem] text-[var(--color-muted)]">{ui.footer.intro}</p>
           <ul className="mt-6 space-y-2 text-[0.95rem]">
             <li className="flex items-center gap-2.5">
-              <Mail aria-hidden className="size-4 text-[var(--color-olive)]" strokeWidth={1.6} />
-              <a href={`mailto:${COMPANY.email}`} className="hover:text-[var(--color-olive)]">{COMPANY.email}</a>
+              <Mail aria-hidden className="size-4 text-[var(--color-accent)]" strokeWidth={1.6} />
+              <a href={`mailto:${COMPANY.email}`} className="hover:text-[var(--color-accent)]">{COMPANY.email}</a>
             </li>
             <li className="flex items-center gap-2.5">
-              <MessageCircle aria-hidden className="size-4 text-[var(--color-olive)]" strokeWidth={1.6} />
-              <a href={COMPANY.whatsapp} rel="noopener" className="hover:text-[var(--color-olive)]" dir="ltr">
+              <MessageCircle aria-hidden className="size-4 text-[var(--color-accent)]" strokeWidth={1.6} />
+              <a href={COMPANY.whatsapp} rel="noopener" className="hover:text-[var(--color-accent)]" dir="ltr">
                 {COMPANY.phoneDisplay}
               </a>
             </li>
             <li className="flex items-start gap-2.5 text-[var(--color-muted)]">
-              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-olive)]" strokeWidth={1.6} />
+              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.6} />
               <span dir="ltr">{COMPANY.address.street}, {COMPANY.address.city}, {COMPANY.address.countryName}</span>
             </li>
           </ul>

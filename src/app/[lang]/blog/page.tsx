@@ -82,7 +82,7 @@ export default async function BlogPage({ params }: LangParams) {
                 />
               </div>
             ))}
-            <div data-cat="sourcing" className="flex flex-col justify-end rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-8">
+            <div data-cat="sourcing" className="flex flex-col justify-end rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-8">
               <p className="eyebrow">{ui.labels.featured}</p>
               <h3 className="display mt-4 text-[1.7rem] leading-[1.15]">
                 <Link href={href('/moroccan-black-soap-wholesale', lang)}>{p.guideTitle}</Link>

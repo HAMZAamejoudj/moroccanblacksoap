@@ -1,252 +1,142 @@
 @import "tailwindcss";
 
 /*
- * Moroccan Black Soap — design tokens.
- * Olive oil, black soap, warm stone. One coherent cream background on every page;
- * hierarchy comes from typography, photography, spacing and hairline dividers.
+ * Moroccan Black Soap — 2027 design tokens.
+ * Premium hammam brand + dependable B2B supplier: olive-black, warm sand, terracotta clay, soft brass.
+ * Contrast (WCAG AA) checked: ink/bg 12.9, muted/bg 5.7, accent/bg 5.5, ink on brass 6.3, sand on night 12.9.
  */
 @theme {
-  --color-stone: #f5f3ed;      /* main background */
-  --color-paper: #ffffff;      /* secondary surface */
-  --color-sand: #ece8dd;       /* tinted surface, used sparingly */
-  --color-olive: #626c4a;      /* accent */
-  --color-olive-deep: #333c29; /* primary CTA */
-  --color-ink: #272b22;        /* main text */
-  --color-muted: #62665c;      /* secondary text */
-  --color-line: #e3e1d8;       /* borders */
-  --color-soap: #2b211a;       /* black soap brown — one closing band only */
-  --color-amber: #a8763e;      /* warm detail from the soap paste, small accents */
+  --color-bg: #f4eee3;
+  --color-surface: #fffcf6;
+  --color-tint: #ebe1cf;
+  --color-ink: #1f2a1f;
+  --color-muted: #5a5f52;
+  --color-line: #ddd2bf;
+  --color-accent: #9e4329;
+  --color-accent-soft: #e08a6b;
+  --color-brass: #c9a35f;
+  --color-brass-deep: #b08b47;
+  --color-night: #1f2a1f;
+  --color-night-soft: #2b382b;
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
   --font-arabic: var(--font-plex-arabic), "Noto Sans Arabic", Tahoma, sans-serif;
 
-  --text-body: 1.0625rem;
-  --container-site: 84rem; /* 1344px */
+  --container-site: 84rem;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    scroll-padding-top: 6rem;
-  }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
   body {
-    background: var(--color-stone);
+    background: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-size: var(--text-body);
+    font-size: 1.0625rem;
     line-height: 1.65;
-    font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
   }
-  [lang="ar"] body {
-    font-family: var(--font-arabic);
-    line-height: 1.85;
-  }
-  h1, h2, h3, h4 {
-    color: var(--color-ink);
-    text-wrap: balance;
-  }
-  ::selection {
-    background: #d9d3bd;
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-olive);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-  img {
-    max-width: 100%;
-    height: auto;
-  }
+  [lang="ar"] body { font-family: var(--font-arabic); line-height: 1.85; }
+  h1, h2, h3, h4 { color: var(--color-ink); text-wrap: balance; }
+  ::selection { background: #e7d3ae; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+  img { max-width: 100%; height: auto; }
 }
 
 @layer components {
-  .container-site {
-    width: 100%;
-    max-width: var(--container-site);
-    margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-  @media (min-width: 768px) {
-    .container-site { padding-inline: 2.5rem; }
-  }
+  .container-site { width: 100%; max-width: var(--container-site); margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .container-site { padding-inline: 2.5rem; } }
 
-  /* Editorial display type: Bodoni used sparingly, at regular weight. */
-  .display {
-    font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 1.06;
-    font-optical-sizing: auto;
-  }
-  .display em {
-    font-style: italic;
-    color: var(--color-olive);
-  }
-  [lang="ar"] .display {
-    font-family: var(--font-arabic);
-    font-weight: 300;
-    letter-spacing: 0;
-    line-height: 1.35;
-  }
-  .eyebrow {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--color-olive);
-  }
-  [lang="ar"] .eyebrow {
-    letter-spacing: 0;
-    font-size: 0.875rem;
-  }
-  .lead {
-    font-size: 1.1875rem;
-    line-height: 1.6;
-    color: var(--color-muted);
-  }
-  .hairline {
-    border-color: var(--color-line);
-  }
+  .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; }
+  .display em { font-style: italic; color: var(--color-accent); }
+  [lang="ar"] .display { font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.35; }
+  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); }
+  [lang="ar"] .eyebrow { letter-spacing: 0; font-size: 0.875rem; }
+  .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--color-muted); }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 3rem;
-    padding: 0.8rem 1.5rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    line-height: 1.2;
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3rem; padding: 0.8rem 1.5rem; border-radius: 999px;
+    font-weight: 600; font-size: 0.95rem; line-height: 1.2; text-align: center;
     transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
-    text-align: center;
   }
-  .btn-primary {
-    background: var(--color-olive-deep);
-    color: #fff;
-  }
-  .btn-primary:hover { background: #222a1b; }
-  .btn-secondary {
-    border: 1px solid var(--color-ink);
-    color: var(--color-ink);
-  }
-  .btn-secondary:hover { background: var(--color-ink); color: #fff; }
-  .btn-light {
-    background: #f5f3ed;
-    color: var(--color-ink);
-  }
-  .btn-light:hover { background: #fff; }
-  .btn-ghost-light {
-    border: 1px solid rgb(255 255 255 / 0.4);
-    color: #fff;
-  }
-  .btn-ghost-light:hover { background: rgb(255 255 255 / 0.1); }
+  .btn-primary { background: var(--color-brass); color: var(--color-ink); }
+  .btn-primary:hover { background: #d8b675; }
+  .btn-dark { background: var(--color-night); color: var(--color-bg); }
+  .btn-dark:hover { background: var(--color-night-soft); }
+  .btn-secondary { border: 1px solid var(--color-ink); color: var(--color-ink); }
+  .btn-secondary:hover { background: var(--color-ink); color: var(--color-bg); }
+  .btn-light { background: var(--color-brass); color: var(--color-ink); }
+  .btn-light:hover { background: #d8b675; }
+  .btn-ghost-light { border: 1px solid rgb(244 238 227 / 0.45); color: var(--color-bg); }
+  .btn-ghost-light:hover { background: rgb(244 238 227 / 0.1); }
 
   .link-arrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-weight: 600;
-    color: var(--color-olive-deep);
-    text-decoration: underline;
-    text-decoration-color: var(--color-line);
-    text-underline-offset: 0.35em;
-    text-decoration-thickness: 1px;
-    transition: text-decoration-color 0.2s;
+    display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--color-ink);
+    text-decoration: underline; text-decoration-color: var(--color-brass); text-underline-offset: 0.35em; text-decoration-thickness: 1px;
   }
-  .link-arrow:hover { text-decoration-color: currentColor; }
+  .link-arrow:hover { color: var(--color-accent); }
 
-  /* Long-form text */
-  .prose-soap {
-    max-width: 42rem;
-    font-size: 1.0625rem;
-    color: #34382e;
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 999px;
+    border: 1px solid var(--color-line); background: var(--color-surface);
+    padding: 0.3rem 0.8rem; font-size: 0.8rem; font-weight: 600; color: var(--color-ink);
   }
+
+  .prose-soap { max-width: 42rem; font-size: 1.0625rem; color: #2f382d; }
   .prose-soap > * + * { margin-top: 1.15em; }
   .prose-soap h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.1rem);
-    line-height: 1.15;
-    margin-top: 2.4em;
-    color: var(--color-ink);
+    font-family: var(--font-display); font-weight: 500;
+    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.3rem); line-height: 1.12; margin-top: 2.2em; color: var(--color-ink);
   }
-  [lang="ar"] .prose-soap h2 { font-family: var(--font-arabic); font-weight: 500; }
-  .prose-soap h3 {
-    font-weight: 700;
-    font-size: 1.15rem;
-    margin-top: 1.8em;
-    color: var(--color-ink);
-  }
-  .prose-soap a {
-    color: var(--color-olive-deep);
-    text-decoration: underline;
-    text-decoration-color: #b8bca5;
-    text-underline-offset: 0.25em;
-  }
+  [lang="ar"] .prose-soap h2 { font-family: var(--font-arabic); }
+  .prose-soap h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.8em; color: var(--color-ink); }
+  .prose-soap a { color: var(--color-accent); text-decoration: underline; text-decoration-color: rgb(158 67 41 / 0.35); text-underline-offset: 0.25em; }
   .prose-soap a:hover { text-decoration-color: currentColor; }
   .prose-soap ul, .prose-soap ol { padding-inline-start: 1.25rem; }
   .prose-soap ul { list-style: disc; }
   .prose-soap ol { list-style: decimal; }
   .prose-soap li + li { margin-top: 0.45em; }
-  .prose-soap li::marker { color: var(--color-olive); }
+  .prose-soap li::marker { color: var(--color-accent); }
   .prose-soap strong { color: var(--color-ink); font-weight: 700; }
 
-  .table-soap {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-  }
-  .table-soap th, .table-soap td {
-    text-align: start;
-    vertical-align: top;
-    padding: 0.85rem 1rem;
-    border-bottom: 1px solid var(--color-line);
-  }
+  .table-soap { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .table-soap th, .table-soap td { text-align: start; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--color-line); }
   .table-soap thead th {
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--color-muted);
-    font-weight: 700;
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); font-weight: 700;
     border-bottom-color: var(--color-ink);
   }
   [lang="ar"] .table-soap thead th { letter-spacing: 0; font-size: 0.85rem; }
-  .table-soap tbody th { font-weight: 700; color: var(--color-ink); }
+  .table-soap tbody th { font-weight: 600; color: var(--color-ink); }
 
   .field {
-    width: 100%;
-    background: #fff;
-    border: 1px solid var(--color-line);
-    border-radius: 0.5rem;
-    padding: 0.8rem 0.95rem;
-    font-size: 1rem;
-    color: var(--color-ink);
-    transition: border-color 0.2s;
+    width: 100%; background: #fff; border: 1px solid var(--color-line); border-radius: 0.5rem;
+    padding: 0.8rem 0.95rem; font-size: 1rem; color: var(--color-ink); transition: border-color 0.2s;
   }
-  .field:focus { outline: none; border-color: var(--color-olive); box-shadow: 0 0 0 3px rgb(98 108 74 / 0.18); }
-  .field[aria-invalid="true"] { border-color: #9b3b2a; }
+  .field:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(158 67 41 / 0.15); }
+  .field[aria-invalid="true"] { border-color: #9b2c1f; }
+
+  /* TODO(HAMZA) chips — visible only on preview builds (NEXT_PUBLIC_SHOW_TODOS=1) */
+  .todo-chip { background: #fff1c2; color: #6b4b00; border: 1px dashed #c89b1f; border-radius: 4px; padding: 0 0.3rem; font-size: 0.85em; }
 }
 
-/* Native <details> accordions: smooth marker rotation */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .summary-icon { transform: rotate(45deg); }
 .summary-icon { transition: transform 0.25s var(--ease-soft); }
 
 .img-cover { width: 100%; height: 100%; object-fit: cover; }
+.grid > * { min-width: 0; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Subtle reveal on scroll — progressive: visible without JS, without support, and with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+    @keyframes reveal-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
   }
 }
 
-/* Grid children may shrink below their content's min width (tables scroll inside their own region). */
-.grid > * { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

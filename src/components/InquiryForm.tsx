@@ -113,7 +113,7 @@ export default function InquiryForm({
 
   if (status === 'success') {
     return (
-      <div role="status" className="rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] p-8">
+      <div role="status" className="rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] p-8">
         <p className="display text-2xl">{form.successTitle}</p>
         <p className="mt-3 text-[var(--color-muted)]">{form.successText}</p>
       </div>
@@ -201,7 +201,7 @@ export default function InquiryForm({
         <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
           {[docs.coa, docs.sds, docs.spec, docs.origin].map((d) => (
             <label key={d} className="inline-flex items-center gap-2">
-              <input type="checkbox" name="documents" value={d} className="size-4 accent-[var(--color-olive-deep)]" />
+              <input type="checkbox" name="documents" value={d} className="size-4 accent-[var(--color-night)]" />
               <span>{d}</span>
             </label>
           ))}
@@ -218,7 +218,7 @@ export default function InquiryForm({
             type="checkbox"
             name="consent"
             aria-invalid={errors.consent ? 'true' : undefined}
-            className="mt-1 size-4 shrink-0 accent-[var(--color-olive-deep)]"
+            className="mt-1 size-4 shrink-0 accent-[var(--color-night)]"
           />
           <span>{form.consent}</span>
         </label>

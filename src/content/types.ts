@@ -25,6 +25,8 @@ export type ArticleCategory = 'ritual' | 'knowledge' | 'sourcing' | 'private-lab
 export interface ArticleContent {
   /** Same slug in every locale. */
   slug: string;
+  /** 'draft' = outline only: noindex, not listed, not in the sitemap. Default 'live'. */
+  status?: 'live' | 'draft';
   category: ArticleCategory;
   title: string;
   /** Meta description, 140–160 characters. */
@@ -44,27 +46,34 @@ export interface ArticleContent {
   cta: { title: string; text: string; label: string; href: string };
 }
 
+/**
+ * Per-locale product content. Any value may start with "TODO(HAMZA):" — it is listed in TODO_HAMZA.md,
+ * shown as a yellow chip on preview builds and as neutral "on request" text in production.
+ */
 export interface ProductContent {
   slug: string;
   name: string;
   /** Card line, max ~90 characters. */
   tagline: string;
-  /** Commercial introduction beside the gallery, 2–3 sentences. */
+  /** Short pitch beside the gallery, 2–3 sentences. */
   intro: string;
   metaTitle: string;
   metaDescription: string;
   imageAlt: string;
+  /** Alt texts for catalog gallery[0..] (texture close-up, lifestyle). */
   galleryAlts: string[];
+  /** 2–3 short sensory/use tags, e.g. "Cleansing", "Softness". */
+  tags: string[];
+  /** 3–4 paragraphs. */
   overview: string[];
-  /** Composition / identity rows: label + value. */
-  identity: { label: string; value: string }[];
-  /** Texture / appearance / aroma rows. */
-  character: { label: string; value: string }[];
-  difference: string;
-  traditional: string;
-  applications: string[];
+  keyPoints: string[];
+  idealFor: string[];
   usage: string[];
   precautions: string[];
+  /** Specification table rows (label + value). */
+  specs: { label: string; value: string }[];
+  difference: string;
+  traditional: string;
   bulkFormats: string[];
   retailFormats: string[];
   privateLabel: string;

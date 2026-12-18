@@ -12,7 +12,11 @@
 
 export const COMPANY = {
   brand: 'Moroccan Black Soap',
+  /** One brand line used in header, footer, alt texts, JSON-LD and About. */
+  brandLine: 'Moroccan Black Soap — by Moroccan Organica', // TODO(HAMZA): confirm brand line (jars, email domain and social accounts say "Moroccan Organica"; TikTok is @moroccanbeauty_shop)
   operator: 'Moroccan Organica', // product labels, email domain and social profiles
+  legalName: 'TODO(HAMZA): legal company name',
+  registration: 'TODO(HAMZA): ICE / RC registration number',
   email: 'inquiry@moroccanorganica.com',
   phoneE164: '+212638168637',
   phoneDisplay: '+212 638 168 637',
@@ -46,13 +50,15 @@ export const SUPPLY = {
     verified: false,
   },
   privateLabel: {
+    /** Shown in the trust bar exactly as the live site states it. */
+    rangeLabel: '50–100',
     readyToBrand: { moqPieces: 50, verified: false }, // your label on our standard jars and formulations
     customPackaging: { moqPieces: 100, verified: false }, // other jar / lid / printed label or carton
     customFormulation: { moqPiecesFrom: 200, moqPiecesTo: 500, verified: false }, // bespoke formula, quoted per project
   },
   samples: {
-    sizeG: '250–500',
-    policy: 'quoted', // paid or free not confirmed — wording says "on request, conditions confirmed with your quote"
+    sizeG: '250–500', // TODO(HAMZA): sample size — the live homepage says "a 5 kg sample is available", the old private-label page said 250–500 g pots
+    policy: 'TODO(HAMZA): are samples free or paid? who pays shipping?',
     verified: false,
   },
   leadTimes: {
@@ -67,19 +73,19 @@ export const SUPPLY = {
   verified: false,
 } as const;
 
-/** Indicative bulk price ranges previously published on the old site (USD per kg). */
-export const INDICATIVE_PRICES = {
+/**
+ * Wholesale price table — values copied unchanged from the live English homepage (18 Dec 2026).
+ * Packaging labels are translated in each locale's pages.home.pricing.rows; the numbers here are not.
+ */
+export const PRICE_TABLE = {
   currency: 'USD',
-  unit: 'kg',
-  tiers: [
-    { qty: '5–49 kg', price: 'on quotation' },
-    { qty: '50–199 kg', price: '5–6' },
-    { qty: '200–999 kg', price: '4–5' },
-    { qty: '1,000 kg +', price: 'custom' },
+  rows: [
+    { quantity: '10–49 kg', price: '$6–8' },
+    { quantity: '50–199 kg', price: '$5–6' },
+    { quantity: '200–999 kg', price: '$4–5' },
+    { quantity: '1,000+ kg', price: null }, // "Custom quote" (translated)
   ],
-  /** Hidden by default: the old figures were inconsistent and may be outdated. Set true once confirmed. */
-  show: false,
-  verified: false,
+  verified: false, // TODO(HAMZA): confirm these prices are still current before launch
 } as const;
 
 /**

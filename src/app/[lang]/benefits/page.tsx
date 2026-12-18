@@ -150,7 +150,7 @@ export default async function BenefitsPage({ params }: LangParams) {
                   {p.evidence.rows.map((r) => (
                     <tr key={r[0]}>
                       <th scope="row">{r[0]}</th>
-                      <td className="text-[var(--color-olive-deep)]">{r[1]}</td>
+                      <td className="text-[var(--color-night)]">{r[1]}</td>
                       <td>{r[2]}</td>
                     </tr>
                   ))}
@@ -165,7 +165,7 @@ export default async function BenefitsPage({ params }: LangParams) {
               <ol className="mt-8 space-y-5">
                 {p.howTo.steps.map((s, i) => (
                   <li key={s} className="grid grid-cols-[2.5rem_1fr] gap-2 border-b border-[var(--color-line)] pb-5">
-                    <span className="display text-[1.6rem] leading-none text-[var(--color-olive)]">{i + 1}</span>
+                    <span className="display text-[1.6rem] leading-none text-[var(--color-accent)]">{i + 1}</span>
                     <span>{s}</span>
                   </li>
                 ))}
@@ -201,12 +201,12 @@ export default async function BenefitsPage({ params }: LangParams) {
             </Link>
           </section>
 
-          <section id={p.precautions.id} aria-labelledby="prec-h" className="scroll-mt-28 border-s-2 border-[var(--color-olive)] bg-[var(--color-paper)] p-8">
+          <section id={p.precautions.id} aria-labelledby="prec-h" className="scroll-mt-28 border-s-2 border-[var(--color-accent)] bg-[var(--color-surface)] p-8">
             <h2 id="prec-h" className="display text-[1.9rem]">{p.precautions.title}</h2>
             <ul className="mt-5 space-y-2.5">
               {p.precautions.items.map((t) => (
                 <li key={t} className="flex gap-3">
-                  <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-[var(--color-olive)]" />
+                  <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
                   {t}
                 </li>
               ))}

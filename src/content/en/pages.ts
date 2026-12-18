@@ -1,39 +1,35 @@
 /* English reference content. Other locales must match this shape (type Pages). */
 const pages = {
   "home": {
-    "metaTitle": "Moroccan Black Soap Wholesale & Private Label | Beldi Soap Supplier",
-    "metaDescription": "Authentic Moroccan black soap (savon beldi) for hammams, spas and beauty brands. Bulk from 5 kg, private label from 50 pieces, documents on request.",
+    "metaTitle": "Moroccan Black Soap Wholesale & Private Label",
+    "metaDescription": "Authentic Moroccan black soap (savon beldi) for hammams, spas and brands. Bulk from 5 kg, private label from 50–100 units, COA and SDS per batch.",
     "eyebrow": "The Art of Moroccan Hammam",
-    "h1": "Authentic Moroccan black soap, supplied for your business.",
-    "lead": "Traditional Beldi soap for professional hammams, spas, beauty brands, wholesale distributors and private-label collections — prepared, documented and shipped from Marrakesh.",
-    "heroImageAlt": "Glossy Beldi black soap paste dripping from a wooden spoon into a jar, lit by a Moroccan lantern",
-    "heroCaption": "Beldi soap paste — olive oil and olives, cured to a soft gel.",
+    "h1": "Authentic Moroccan Black Soap — Wholesale & Private Label",
+    "lead": "Traditional Beldi soap for hammams, spas, beauty brands and distributors — prepared, documented and shipped from Marrakesh.",
+    "heroImageAlt": "Close-up of glossy Moroccan black soap paste with golden streaks",
+    "heroCaption": "Eucalyptus black soap paste, photographed in our Marrakesh warehouse.",
     "trust": [
       {
-        "title": "Sourced in Morocco",
-        "text": "Traditional olive Beldi paste"
+        "title": "MOQ from 5 kg",
+        "text": "Bulk soap paste"
       },
       {
-        "title": "Bulk supply",
-        "text": "From 5 kg"
+        "title": "COA & SDS per batch",
+        "text": "Plus INCI sheet and certificate of origin"
       },
       {
-        "title": "Private label",
-        "text": "From 50 pieces"
+        "title": "Private label from 50–100 units",
+        "text": "Your label on our jars"
       },
       {
-        "title": "Documentation",
-        "text": "COA, SDS, INCI sheet"
-      },
-      {
-        "title": "International delivery",
-        "text": "Air and sea freight"
+        "title": "Worldwide shipping",
+        "text": "Courier, air and sea freight"
       }
     ],
     "collection": {
-      "eyebrow": "The collection",
-      "title": "Five black soaps and a custom service",
-      "text": "One traditional olive base, five finished soaps, and a development service for brands that need their own formula."
+      "eyebrow": "The range",
+      "title": "Eight black soaps and a custom service",
+      "text": "One traditional olive base, eight finished soaps — classic, scented and enriched — and a development service for brands that need their own formula."
     },
     "ritual": {
       "eyebrow": "The ritual",
@@ -42,20 +38,20 @@ const pages = {
       "imageAlt": "Therapist applying black soap to a client lying on a heated marble slab in a hammam",
       "steps": [
         {
-          "title": "Warm",
-          "text": "The body warms in the steam room for ten to fifteen minutes, until the skin is damp and supple."
+          "title": "Warm the skin",
+          "text": "Ten to fifteen minutes in the steam room or a warm shower, until the skin is damp and supple."
         },
         {
-          "title": "Cleanse",
-          "text": "A thin layer of black soap is spread over the body and left on for a few minutes in the warm, humid air."
+          "title": "Apply for 5–10 minutes",
+          "text": "A thin layer of black soap on damp skin, left on while the air stays warm and humid."
         },
         {
           "title": "Rinse",
-          "text": "The soap is rinsed away completely with warm water, leaving clean, softened skin."
+          "text": "The soap is rinsed away completely with warm water."
         },
         {
-          "title": "Exfoliate",
-          "text": "The kessa glove is used with firm, long strokes. The glove — not the soap — removes the loosened surface cells."
+          "title": "Kessa glove",
+          "text": "Long, firm strokes with the kessa glove — the glove, not the soap, does the exfoliating."
         }
       ],
       "note": "Skip exfoliation on irritated, broken or sunburnt skin, and adapt the pressure to each client.",
@@ -162,11 +158,11 @@ const pages = {
       "items": [
         {
           "q": "Which black soaps do you supply?",
-          "a": "Natural Beldi, eucalyptus, argan oil, rose and orange blossom, and rhassoul clay black soap — plus custom formulations for private label. See [all products](/products)."
+          "a": "Natural Beldi, Classic Green, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila black soap — plus custom formulations for private label. See [all products](/products)."
         },
         {
           "q": "What is the minimum order?",
-          "a": "Bulk soap starts at 5 kg. Private label starts at 50 pieces on our standard jars; custom packaging from 100 pieces; custom formulations are quoted per project."
+          "a": "Bulk soap starts at 5 kg. Private label starts at 50–100 pieces depending on the jar and label; custom formulations are quoted per project."
         },
         {
           "q": "Which packaging is available?",
@@ -174,7 +170,11 @@ const pages = {
         },
         {
           "q": "Can I get samples first?",
-          "a": "Yes. Samples of 250–500 g are available on request; the conditions are confirmed with your quote."
+          "a": "Yes, samples are available on request; the size and conditions are confirmed with your quote."
+        },
+        {
+          "q": "Can I mix several soaps in one order?",
+          "a": "Yes. You can combine any of our soaps — for example natural, green, eucalyptus, aker fassi and nila — in one shipment. Each soap is packed and labelled separately with its own batch number."
         },
         {
           "q": "Which documents do you provide?",
@@ -189,52 +189,83 @@ const pages = {
     "finalCta": {
       "title": "Tell us what you need. We reply with a clear quotation.",
       "text": "Product, quantity, packaging and destination are enough to start. We answer from Marrakesh, usually within 1–2 business days."
+    },
+    "sourcing": {
+      "eyebrow": "From grove to export",
+      "title": "How every batch reaches you",
+      "text": "Short, traceable steps — each batch keeps its number from the workshop to your warehouse.",
+      "steps": [
+        {
+          "title": "Olive groves",
+          "text": "Olive oil and olive pulp from Moroccan olives are the base of every soap."
+        },
+        {
+          "title": "Cooperatives",
+          "text": "Partner workshops and cooperatives make the paste the traditional way, slowly saponified and cured."
+        },
+        {
+          "title": "Marrakesh check",
+          "text": "Each batch is sampled, numbered and compared with our reference for colour, texture and odour."
+        },
+        {
+          "title": "Export",
+          "text": "Packed in sealed containers with COA, SDS and export documents, then shipped by courier, air or sea."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Wholesale pricing",
+      "title": "Wholesale pricing and packaging",
+      "text": "Prices are per kilogram and depend on the variant, the packaging and the shipping terms.",
+      "headers": {
+        "quantity": "Quantity",
+        "price": "Price per kg (USD)",
+        "packaging": "Packaging"
+      },
+      "packaging": [
+        "HDPE bags, retail-ready",
+        "Retail boxes or cartons",
+        "25–50 kg bulk cartons",
+        "Flexible bulk packaging"
+      ],
+      "customQuote": "Custom quote",
+      "note": "Samples are available before you commit to a tier. Tell us the destination and we will quote FOB, CIF or DDP.",
+      "packagingTitle": "How it is packed",
+      "packagingItems": [
+        "Food-safe HDPE buckets and bags for formulators",
+        "1–5 kg packs for boutiques and online stores",
+        "25–50 kg cartons for wholesale and spa refill",
+        "Fully branded jars and labels for private label"
+      ]
+    },
+    "privateLabelShowcase": {
+      "eyebrow": "Private label",
+      "title": "Our soap, your brand",
+      "text": "Choose a soap and a jar; we fill it, apply your label and ship it with batch documents.",
+      "before": "Before — our standard jars",
+      "after": "After — your label",
+      "beforeAlt": "Row of filled black soap jars before labelling",
+      "afterAlt": "Private-label black soap jars with coloured labels"
+    },
+    "documents": {
+      "eyebrow": "Documents & quality",
+      "title": "What ships with every batch",
+      "text": "Each batch is numbered and compared with our reference before packing. These documents are available for every order:",
+      "button": "Request the spec sheet"
     }
   },
   "products": {
     "metaTitle": "Moroccan Black Soap Products | Wholesale Beldi Soap Range",
-    "metaDescription": "Five Moroccan black soaps — natural, eucalyptus, argan oil, rose & orange blossom, rhassoul — plus custom formulations. Bulk from 5 kg, private label from 50 pieces.",
+    "metaDescription": "Eight Moroccan black soaps — natural, green, eucalyptus, rose, argan, rhassoul, aker fassi, nila — plus custom formulas. Bulk from 5 kg.",
     "eyebrow": "Products",
     "title": "The Moroccan black soap collection",
-    "lead": "Every soap starts from the same traditional olive Beldi paste. They differ by one addition — a scent, an oil or a clay — so you can choose by use, positioning and market.",
+    "lead": "Every soap starts from the same traditional olive Beldi paste. They differ by one addition — a scent, an oil, a clay or a traditional colour — so you can choose by use, positioning and market.",
     "compareTitle": "Compare the range",
     "compareHead": [
       "Soap",
-      "Addition",
-      "Aroma",
+      "Family",
+      "Key ingredient",
       "Best suited to"
-    ],
-    "compareRows": [
-      [
-        "Natural Beldi Soap",
-        "None",
-        "Mild olive",
-        "Traditional hammam, formulators, fragrance-free ranges"
-      ],
-      [
-        "Eucalyptus Black Soap",
-        "Eucalyptus essential oil",
-        "Fresh, camphor-like",
-        "Steam rooms, spa \"fresh\" treatments"
-      ],
-      [
-        "Argan Oil Black Soap",
-        "Argan oil",
-        "Olive, light nutty note",
-        "Premium retail, gift sets"
-      ],
-      [
-        "Rose and Orange Blossom",
-        "Floral scent",
-        "Rose, orange blossom",
-        "Gifts, boutiques, seasonal ranges"
-      ],
-      [
-        "Black Soap with Rhassoul",
-        "Rhassoul clay",
-        "Olive and mineral",
-        "Clay rituals, mineral ranges"
-      ]
     ],
     "serviceTitle": "Need something else?",
     "serviceText": "Our custom formulation service adapts the Beldi base to your brief for private label.",
@@ -509,7 +540,7 @@ const pages = {
       },
       {
         "title": "Samples",
-        "text": "Test texture and scent with 250–500 g samples if you need to."
+        "text": "Test texture and scent with samples first if you need to."
       },
       {
         "title": "Preparation",
@@ -520,7 +551,7 @@ const pages = {
         "text": "Express courier, air or sea freight, with batch documents."
       }
     ],
-    "pricesTitle": "Indicative bulk price ranges",
+    "pricesTitle": "Wholesale pricing",
     "pricesHead": [
       "Quantity",
       "Indicative price (USD/kg)"
@@ -732,7 +763,7 @@ const pages = {
     "metaDescription": "A Marrakesh team specialised in one product: authentic Moroccan black soap for hammams, spas and brands. How we source, check and ship every batch.",
     "eyebrow": "About us",
     "h1": "A Marrakesh team dedicated to Moroccan black soap",
-    "lead": "We specialise in one traditional product — Beldi soap — and supply it to hammams, spas, beauty brands, retailers and distributors abroad. This website is operated by Moroccan Organica.",
+    "lead": "We specialise in one traditional product — Beldi soap — and supply it to hammams, spas, beauty brands, retailers and distributors abroad. Moroccan Black Soap is a brand of Moroccan Organica.",
     "heroImageAlt": "Steam-filled traditional hammam with green zellige tiles, a copper bowl and black soap",
     "storyTitle": "Why black soap",
     "story": [
@@ -796,7 +827,7 @@ const pages = {
           },
           {
             "q": "Which formulations do you offer?",
-            "a": "Natural Beldi, eucalyptus, argan oil, rose and orange blossom, and rhassoul clay — plus custom formulations for private label."
+            "a": "Natural Beldi, Classic Green, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila — plus custom formulations for private label."
           },
           {
             "q": "What is the shelf life?",
@@ -813,11 +844,11 @@ const pages = {
           },
           {
             "q": "What is the minimum for private label?",
-            "a": "50 pieces for ready-to-brand jars, 100 pieces for custom packaging, and custom formulations are quoted per project (typically 200–500 pieces)."
+            "a": "From 50–100 pieces: 50 for ready-to-brand jars, 100 for custom packaging; custom formulations are quoted per project (typically 200–500 pieces)."
           },
           {
             "q": "Can I mix soaps in one order?",
-            "a": "Yes. Each soap is packed and labelled separately with its own batch number."
+            "a": "Yes. Combine any of our eight soaps — including the new green, aker fassi and nila soaps — in one shipment. Each is packed and labelled separately with its own batch number."
           },
           {
             "q": "Do you publish prices?",
@@ -825,7 +856,7 @@ const pages = {
           },
           {
             "q": "Can I get samples?",
-            "a": "Yes, 250–500 g samples on request. Conditions (cost and shipping) are confirmed with your quote."
+            "a": "Yes, samples are available on request. Their size and conditions (cost and shipping) are confirmed with your quote."
           }
         ]
       },
@@ -909,7 +940,7 @@ const pages = {
       "quality": "Quality and claims"
     },
     "guideTitle": "Moroccan black soap wholesale: the B2B guide",
-    "guideText": "Our overview for spas, brands and distributors buying Beldi soap in volume."
+    "guideText": "Our overview for spas, brands and distributors buying Beldi soap in volume — start here."
   },
   "privacy": {
     "metaTitle": "Privacy Policy",

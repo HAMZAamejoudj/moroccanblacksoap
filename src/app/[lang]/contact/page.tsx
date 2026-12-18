@@ -41,7 +41,7 @@ export default async function ContactPage({ params }: LangParams) {
           <dl className="mt-4 border-t border-[var(--color-ink)]">
             {rows.map(({ Icon, label, value }) => (
               <div key={label} className="flex gap-4 border-b border-[var(--color-line)] py-4">
-                <Icon aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-olive)]" strokeWidth={1.6} />
+                <Icon aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.6} />
                 <div>
                   <dt className="text-sm font-semibold">{label}</dt>
                   <dd className="text-[0.98rem] text-[var(--color-muted)]">{value}</dd>
@@ -53,13 +53,13 @@ export default async function ContactPage({ params }: LangParams) {
           <ol className="mt-4 space-y-3">
             {p.expect.map((t, i) => (
               <li key={t} className="grid grid-cols-[2rem_1fr] text-[0.98rem]">
-                <span className="display text-[1.3rem] text-[var(--color-olive)]">{i + 1}</span>
+                <span className="display text-[1.3rem] text-[var(--color-accent)]">{i + 1}</span>
                 <span>{t}</span>
               </li>
             ))}
           </ol>
         </div>
-        <section aria-labelledby="form-h" className="rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-6 md:p-10 lg:col-span-7">
+        <section aria-labelledby="form-h" className="rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-10 lg:col-span-7">
           <h2 id="form-h" className="display text-[2rem]">{ui.form.title}</h2>
           <p className="mb-6 mt-2 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
           <InquiryForm form={ui.form} docs={ui.docs} lang={lang} source="/contact" products={products.map((x) => ({ slug: x.slug, name: x.name }))} defaultType="bulk" />

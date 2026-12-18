@@ -82,15 +82,15 @@ export default async function WholesaleGuide({ params }: LangParams) {
               {'points' in s && s.points ? (
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {s.points.map((pt) => (
-                    <li key={pt} className="rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-4 py-1.5 text-sm">{pt}</li>
+                    <li key={pt} className="rounded-full border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-1.5 text-sm">{pt}</li>
                   ))}
                 </ul>
               ) : null}
               {'checklist' in s && s.checklist ? (
                 <ol className="mt-8 grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2">
                   {s.checklist.map((c, i) => (
-                    <li key={c.title} className="bg-[var(--color-paper)] p-6">
-                      <p className="text-sm font-semibold text-[var(--color-olive)]">0{i + 1}</p>
+                    <li key={c.title} className="bg-[var(--color-surface)] p-6">
+                      <p className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</p>
                       <p className="mt-1 font-semibold">{c.title}</p>
                       <p className="mt-1.5 text-[0.93rem] text-[var(--color-muted)]">{c.text}</p>
                     </li>

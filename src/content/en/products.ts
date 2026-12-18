@@ -1,79 +1,145 @@
 import type { ProductContent } from '../types';
 
+/*
+ * English product content (reference for fr/ar/de). Values starting with "TODO(HAMZA):" are facts the
+ * owner must confirm: shown as chips on preview builds, as neutral "on request" text in production.
+ */
+
+const MOQ = 'From 5 kg (bulk) · from 50–100 pieces (private label)';
+const PACK = 'Tubs of 2, 5, 10 and 25 kg · jars of 100 g, 200 g, 250 g, 500 g and 1 kg';
+const BASE = 'Olive oil and olive pulp, saponified with potassium hydroxide (soft potassium soap)';
+const INCI = 'TODO(HAMZA): INCI declaration from the technical data sheet';
+const SHELF = 'TODO(HAMZA): shelf life / period after opening from the technical data sheet';
+
 const products: ProductContent[] = [
   {
     slug: 'natural-beldi-soap',
     name: 'Natural Beldi Soap',
     tagline: 'The reference grade: olive soap paste with no added fragrance.',
     intro:
-      'Our unscented, traditional Moroccan black soap — the grade hammams and formulators use as their baseline. A dark olive soap paste with a mild natural odour, supplied in bulk tubs from 5 kg or in retail and private-label jars.',
-    metaTitle: 'Natural Beldi Soap Wholesale | Unscented Moroccan Black Soap',
+      'Unscented, traditional Moroccan black soap — the grade hammams and formulators use as their baseline. Supplied in tubs from 5 kg or in retail and private-label jars.',
+    metaTitle: 'Natural Beldi Soap Wholesale | Unscented Black Soap',
     metaDescription:
-      'Traditional unscented Moroccan black soap (savon beldi) in bulk tubs from 5 kg and private-label jars from 50 pieces. COA, SDS and INCI sheet on request.',
-    imageAlt: 'Jar of Natural Beldi Soap, a dark olive soap paste, with green olives and olive leaves',
+      'Unscented Moroccan black soap (savon beldi) for hammams, spas and formulators. Bulk tubs from 5 kg, private label from 50–100 pieces, COA and SDS.',
+    imageAlt: 'Jar of Natural Beldi Soap by Moroccan Black Soap, dark olive soap paste with green olives',
     galleryAlts: [
-      'Beldi soap paste lifted from a jar with a wooden spoon, showing its glossy, honey-like texture',
+      'Beldi soap paste lifted from a jar with a wooden spoon, showing its glossy texture',
       'Black olives, olive oil and black soap paste in clay bowls on a wooden table',
     ],
+    tags: ['Cleansing', 'Softness', 'Fragrance-free'],
     overview: [
-      'Natural Beldi soap is Moroccan black soap in its simplest form: olive oil and olive pulp saponified into a soft potassium soap, then cured until it reaches a thick, spreadable paste. Nothing is added for scent or colour; the dark brown shade and mild, slightly vegetal odour come from the olives themselves.',
-      'Because it has no fragrance, this is the grade we recommend when you need a neutral starting point: a hammam that wants the traditional experience, a formulator who plans to add their own actives, or a retailer who wants an "original" black soap beside scented versions.',
-      'It behaves the way Beldi soap should in the hammam: it spreads easily on warm, damp skin, produces little foam, and rinses away cleanly, leaving the skin ready for the kessa glove.',
+      'Natural Beldi soap is Moroccan black soap in its simplest form: olive oil and olive pulp saponified into a soft potassium soap, then left to cure into a thick, spreadable paste.',
+      'Nothing is added for scent or colour. The dark shade and the mild, slightly vegetal odour come from the olives themselves.',
+      'It is the grade to choose when you need a neutral starting point: a hammam that wants the traditional experience, a formulator who adds their own ingredients, or a retailer who wants an "original" next to scented versions.',
     ],
-    identity: [
-      { label: 'Product type', value: 'Soft potassium soap paste (Moroccan black soap, savon beldi)' },
-      { label: 'Base', value: 'Olive oil and olive pulp, saponified with potassium hydroxide (fully reacted in the finished soap)' },
-      { label: 'Added ingredients', value: 'None — no fragrance, colourant or essential oil added' },
-      { label: 'INCI declaration', value: 'Stated on the technical data sheet supplied with your quotation' },
+    keyPoints: [
+      'Traditional olive-oil potassium soap, soft paste',
+      'No added fragrance, colourant or essential oil',
+      'Spreads easily on warm, damp skin and rinses cleanly',
+      'Base of every other soap in our range',
     ],
-    character: [
-      { label: 'Texture', value: 'Thick, smooth gel-paste; softens quickly with warm water' },
-      { label: 'Appearance', value: 'Dark amber-brown to near-black, slightly glossy' },
-      { label: 'Aroma', value: 'Mild natural olive odour, no perfume' },
-      { label: 'Foam', value: 'Low — typical of traditional Beldi soap' },
-    ],
-    difference:
-      'Every other soap in our range starts from this same olive base. Natural Beldi is the version without additions: choose it when you want the traditional sensory profile, when your customers or therapists prefer fragrance-free products, or when you intend to customise the soap yourself.',
-    traditional:
-      'In Moroccan homes and public hammams, plain black soap is applied after the body has warmed in the steam room, left for a few minutes, rinsed, and followed by firm strokes with a kessa glove. This is the soap most Moroccans would recognise as "sabon beldi".',
-    applications: [
-      'Back-bar soap for traditional hammam and steam-room treatments',
-      'Base for body washes, scrubs or hammam kits in your own formulation (subject to your safety assessment)',
-      'An unscented "original" reference product in a retail or e-commerce range',
-      'Hotel and riad spa rituals where guests may be sensitive to fragrances',
-    ],
+    idealFor: ['Traditional hammams and steam rooms', 'Formulators and cosmetic brands', 'Fragrance-free retail ranges', 'Hotel and riad spas'],
     usage: [
-      'Warm and dampen the skin, ideally after 10–15 minutes in a steam room or warm shower.',
-      'Apply a thin layer of soap to the body with the hands, avoiding the eyes.',
-      'Leave on for a few minutes while the skin stays warm and humid.',
-      'Rinse thoroughly with warm water, then exfoliate with a kessa glove if desired.',
-      'Rinse again and apply a body oil or moisturiser.',
+      'Warm the skin for 10–15 minutes in a steam room or warm shower.',
+      'Apply a thin layer to damp skin, avoiding the eyes; leave on for a few minutes (typically 5–10).',
+      'Rinse thoroughly with warm water.',
+      'Exfoliate with a kessa glove if desired, rinse again and moisturise.',
     ],
     precautions: [
-      'For external use only. Avoid contact with eyes; if it happens, rinse with plenty of water.',
-      'Like all true soaps it is alkaline. Do not use on broken, irritated or sunburnt skin.',
-      'People with sensitive or reactive skin should test on a small area first.',
+      'For external use only. Avoid the eyes; rinse with plenty of water if contact occurs.',
+      'Like all true soaps it is alkaline: do not use on broken, irritated or sunburnt skin.',
+      'Patch-test on a small area first if your skin is sensitive.',
       'Keep out of the reach of children.',
     ],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Olive (oil and pulp) — no additions' },
+      { label: 'Colour', value: 'Dark amber-brown to near-black' },
+      { label: 'Scent', value: 'Mild natural olive odour, no perfume' },
+      { label: 'Texture', value: 'Thick, smooth gel-paste; low foam' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
+    ],
+    difference:
+      'Every other soap in our range starts from this base. Choose it for the traditional sensory profile, for fragrance-free positioning, or when you intend to customise the soap yourself.',
+    traditional:
+      'In Moroccan homes and public hammams, plain black soap is applied after the body has warmed in the steam, left for a few minutes, rinsed, and followed by firm strokes with a kessa glove.',
     bulkFormats: ['Professional tubs of 2, 5, 10 and 25 kg', '25–50 kg cartons and drums for container volumes'],
     retailFormats: ['Jars of 100 g, 200 g, 250 g, 500 g and 1 kg', 'Unlabelled for repackers, or with your label under private label'],
-    privateLabel:
-      'Available as a ready-to-brand product from 50 pieces on our standard jars. Your label, our soap: the simplest way to start a private-label line.',
+    privateLabel: 'Ready-to-brand from 50 pieces on our standard jars: your label, our soap.',
     storage:
-      'Keep the lid closed, store in a cool, dry place away from direct sunlight, and never let water into the container — use a clean, dry spatula. The shelf-life statement is given on the technical data sheet.',
+      'Keep the lid closed, store cool and dry away from sunlight, and never let water into the container — use a clean, dry spatula.',
     faq: [
-      {
-        q: 'Does Natural Beldi Soap contain any fragrance or essential oil?',
-        a: 'No. Its only odour comes from the olive raw materials. If you need a scented version, see our eucalyptus, rose and orange blossom, or argan oil soaps, or ask about a custom formulation.',
-      },
+      { q: 'Does Natural Beldi Soap contain fragrance?', a: 'No. Its only odour comes from the olive raw materials.' },
       {
         q: 'Is it the same as African black soap?',
-        a: 'No. Moroccan Beldi soap is a soft olive-oil paste. African black soap from West Africa is usually a solid or crumbly soap made with plantain or cocoa-pod ash and palm or shea oils. Our article on [Beldi soap vs African black soap](/blog/beldi-soap-vs-african-black-soap) explains the differences.',
+        a: 'No. Beldi soap is a soft olive-oil paste; West African black soap is usually a solid bar made with plant ash. See [Beldi soap vs African black soap](/blog/beldi-soap-vs-african-black-soap).',
       },
-      {
-        q: 'What is the minimum order?',
-        a: 'Bulk supply starts at 5 kg. Private-label jars start at 50 pieces on our standard packaging.',
-      },
+      { q: 'What is the minimum order?', a: 'Bulk supply starts at 5 kg; private label at 50–100 pieces depending on the jar and label.' },
+    ],
+  },
+  {
+    slug: 'green-black-soap',
+    name: 'Classic Green Black Soap',
+    tagline: 'The familiar green beldi soap of Moroccan hammams, with a fresh herbal note.',
+    intro:
+      'The classic green beldi soap many Moroccan hammams use: the same olive base as our natural grade, with a green shade and a fresh herbal note that customers recognise at once.',
+    metaTitle: 'Green Black Soap Wholesale | Classic Moroccan Beldi',
+    metaDescription:
+      'Classic green Moroccan black soap for hammams and retail: olive base, fresh herbal note. Bulk from 5 kg, private label from 50–100 pieces, documents.',
+    imageAlt: 'Classic green Moroccan black soap paste by Moroccan Black Soap',
+    galleryAlts: ['Close-up of green beldi soap paste', 'Green black soap in a hammam setting'],
+    tags: ['Cleansing', 'Herbal freshness', 'Hammam classic'],
+    overview: [
+      'In many Moroccan hammams and markets, black soap is not black at all but green. This is the grade we supply for buyers who want that familiar look.',
+      'It starts from the same olive-oil and olive-pulp potassium soap as our Natural Beldi Soap, so texture, use and rinse are the same. What changes is the colour and a fresh herbal note.',
+      'What gives the green shade varies between producers — herbs or eucalyptus extract, green olives, or a cosmetic colourant. For your label and claims, we state the exact cause in the technical data sheet before you order.',
+      'It suits hammams that want the soap their clients know from Morocco, and retail ranges that want a recognisable "green beldi" next to the dark natural grade.',
+    ],
+    keyPoints: [
+      'The green beldi soap known from Moroccan hammams',
+      'Same olive base and soft paste as our natural grade',
+      'Fresh herbal note',
+      'Colour source documented on the technical data sheet',
+    ],
+    idealFor: ['Hammams and spas offering a traditional Moroccan ritual', 'Retail ranges wanting the familiar green soap', 'Hammam gift kits with a kessa glove', 'Distributors serving Moroccan and Middle Eastern markets'],
+    usage: [
+      'Warm the skin for 10–15 minutes in a steam room or warm shower.',
+      'Apply a thin layer to damp skin, avoiding the eyes; leave for a few minutes (typically 5–10).',
+      'Rinse thoroughly with warm water.',
+      'Exfoliate with a kessa glove if desired, rinse and moisturise.',
+    ],
+    precautions: [
+      'For external use only; avoid the eyes.',
+      'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.',
+      'If the green colour comes from essential oils or extracts, the label must list any declarable allergens.',
+      'Keep out of the reach of children.',
+    ],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'What gives the green colour', value: 'TODO(HAMZA): herb or eucalyptus extract, green olives, or a cosmetic colourant?' },
+      { label: 'Colour', value: 'Olive to herbal green' },
+      { label: 'Scent', value: 'Fresh herbal note' },
+      { label: 'Texture', value: 'Soft gel-paste, like the natural grade' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
+    ],
+    difference:
+      'Compared with Natural Beldi Soap, only the colour and the herbal note change. Choose green when your clients expect the classic look of Moroccan hammam soap; choose natural for a fragrance-free, unaltered paste.',
+    traditional:
+      'Green beldi soap is sold in souks and used in neighbourhood hammams across Morocco, exactly like the dark grade: on warm skin, before the kessa glove.',
+    bulkFormats: ['Professional tubs of 2, 5, 10 and 25 kg', 'Cartons and drums for larger volumes'],
+    retailFormats: ['Jars of 100 g to 1 kg', 'Unlabelled or with your label under private label'],
+    privateLabel: 'Ready-to-brand from 50 pieces on standard jars. A different shade or scent is a custom formulation, quoted per project.',
+    storage: 'Keep closed, cool and dry, away from sunlight, so the colour and scent stay stable. Use a dry spatula.',
+    faq: [
+      { q: 'Why is this black soap green?', a: 'Because of the ingredient that colours it. We confirm exactly which one on the technical data sheet before you order.' },
+      { q: 'Does it work differently from the dark soap?', a: 'No. It is the same olive soap base; colour and scent are the difference.' },
+      { q: 'Can I order green and natural in one shipment?', a: 'Yes. Each soap is packed and labelled separately with its own batch number.' },
     ],
   },
   {
@@ -81,147 +147,63 @@ const products: ProductContent[] = [
     name: 'Eucalyptus Black Soap',
     tagline: 'Beldi olive paste with eucalyptus essential oil — the steam-room favourite.',
     intro:
-      'Traditional Moroccan black soap with eucalyptus essential oil, giving a fresh, camphor-like scent that opens up in the heat of a steam room. A popular second treatment for spas that already offer the natural grade.',
-    metaTitle: 'Eucalyptus Black Soap Wholesale | Moroccan Hammam Soap',
+      'Traditional black soap with eucalyptus essential oil, giving a fresh, camphor-like scent that opens up in the heat of a steam room. The popular second treatment for spas that already offer the natural grade.',
+    metaTitle: 'Eucalyptus Black Soap Wholesale | Hammam Soap',
     metaDescription:
-      'Moroccan black soap with eucalyptus essential oil for steam rooms, spas and retail. Bulk tubs from 5 kg, private-label jars from 50 pieces. Documents on request.',
-    imageAlt: 'Jar of Eucalyptus Black Soap surrounded by fresh eucalyptus leaves',
+      'Moroccan black soap with eucalyptus essential oil for steam rooms, spas and retail. Bulk tubs from 5 kg, private label from 50–100 pieces, COA and SDS.',
+    imageAlt: 'Jar of Eucalyptus Black Soap by Moroccan Black Soap with fresh eucalyptus leaves',
     galleryAlts: [
-      'Labelled jar of Moroccan black soap with eucalyptus beside an orange hammam glove',
-      'Therapist applying black soap to a client lying on a warm hammam marble slab',
+      'Close-up of eucalyptus black soap paste, glossy brown with golden streaks',
+      'Labelled jar of eucalyptus black soap beside an orange hammam glove',
     ],
+    tags: ['Cleansing', 'Fresh scent', 'Steam room'],
     overview: [
-      'Eucalyptus black soap starts from the same olive Beldi paste as our natural grade. Eucalyptus essential oil is added during finishing, which gives the soap a clean, fresh, slightly camphoraceous scent.',
-      'The scent is what sets this soap apart. In the warmth and humidity of a hammam, it is noticeable without being overpowering, so many spas list it as a "fresh" or "signature" option beside the plain Beldi treatment.',
-      'Texture and use are unchanged: a soft, low-foam paste applied to warm skin, rinsed, then followed by the kessa glove.',
+      'Eucalyptus black soap starts from the same olive Beldi paste as our natural grade. Eucalyptus essential oil is added during finishing.',
+      'The scent is what sets it apart: in the heat and humidity of a hammam it is noticeable without being overpowering, so many spas list it as a "fresh" or signature option.',
+      'Texture and use are unchanged — a soft, low-foam paste applied to warm skin, rinsed, then followed by the kessa glove.',
     ],
-    identity: [
-      { label: 'Product type', value: 'Soft potassium soap paste (Moroccan black soap)' },
-      { label: 'Base', value: 'Olive oil and olive pulp, saponified' },
-      { label: 'Added ingredient', value: 'Eucalyptus essential oil' },
-      { label: 'Fragrance allergens', value: 'Essential oils contain naturally occurring allergens; the declarable ones are listed on the technical data sheet' },
-      { label: 'INCI declaration', value: 'Stated on the technical data sheet supplied with your quotation' },
+    keyPoints: [
+      'Olive Beldi paste with eucalyptus essential oil',
+      'Fresh, camphor-like scent that develops in steam',
+      'Same texture and use as the natural grade',
+      'Allergen information for your label on request',
     ],
-    character: [
-      { label: 'Texture', value: 'Smooth, thick paste, identical in feel to the natural grade' },
-      { label: 'Appearance', value: 'Dark brown, glossy' },
-      { label: 'Aroma', value: 'Fresh, camphor-like eucalyptus over a faint olive note' },
-      { label: 'Scent intensity', value: 'Balanced for steam-room use; can be adjusted in a private-label project' },
-    ],
-    difference:
-      'Compared with Natural Beldi Soap, the only change is the eucalyptus essential oil, so the choice is about sensory experience and positioning, not cleansing performance. It is not suitable for clients or markets that require fragrance-free products.',
-    traditional:
-      'Moroccans have long scented hammam products with local plants. Eucalyptus grows widely in Morocco, and its fresh aroma has become closely associated with the steam room.',
-    applications: [
-      'Signature or "fresh" treatment on a spa or hotel hammam menu',
-      'Steam-room and wellness-centre back-bar',
-      'Retail jar for customers who prefer a scented black soap',
-      'Gift sets combining soap and a kessa glove',
-    ],
+    idealFor: ['Steam rooms and wellness centres', 'Spa signature or "fresh" treatments', 'Scented retail jars', 'Gift sets with a kessa glove'],
     usage: [
       'Warm the skin in the steam room or under a warm shower.',
-      'Apply a thin layer to damp skin, avoiding the face and eyes.',
-      'Leave for a few minutes while the skin stays warm.',
+      'Apply a thin layer to damp skin, avoiding the face and eyes; leave for a few minutes (typically 5–10).',
       'Rinse well, then exfoliate with a kessa glove if desired.',
       'Finish with a rinse and a body oil or lotion.',
     ],
     precautions: [
-      'Contains eucalyptus essential oil: avoid the face and eyes, and do not use on babies or young children.',
-      'Not for broken, irritated or sunburnt skin. Test on a small area if the skin is sensitive.',
+      'Contains eucalyptus essential oil: avoid the face and eyes; not for babies or young children.',
+      'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.',
       'For external use only. Keep out of the reach of children.',
     ],
-    bulkFormats: ['Professional tubs of 2, 5, 10 and 25 kg', 'Cartons and drums for larger volumes'],
-    retailFormats: ['Jars of 100 g to 1 kg', 'Unlabelled or with your label under private label'],
-    privateLabel:
-      'Ready-to-brand from 50 pieces on standard jars. A different scent intensity or an essential-oil blend is a custom formulation, quoted per project.',
-    storage:
-      'Close the lid after each use so the scent does not fade, keep cool and dry, away from sunlight, and keep water out of the container. Shelf life is stated on the technical data sheet.',
-    faq: [
-      {
-        q: 'Does eucalyptus change how the soap cleanses?',
-        a: 'No. The cleansing comes from the olive soap itself. Eucalyptus changes the scent and the experience, which is why spas offer it as a separate treatment.',
-      },
-      {
-        q: 'Can you make the eucalyptus scent stronger or lighter?',
-        a: 'Yes, within the limits of the product safety assessment, as a custom formulation for private label. Ask us with your target market.',
-      },
-      {
-        q: 'Can I order natural and eucalyptus soap in the same shipment?',
-        a: 'Yes. Each soap is packed and labelled separately, with its own batch number and documents.',
-      },
-    ],
-  },
-  {
-    slug: 'argan-oil-black-soap',
-    name: 'Argan Oil Black Soap',
-    tagline: 'Olive Beldi paste with Moroccan argan oil, for premium retail ranges.',
-    intro:
-      'Moroccan black soap with added argan oil — the combination many buyers look for when building a "Moroccan ritual" range. Same traditional paste and use, with Morocco’s best-known cosmetic oil on the ingredient list.',
-    metaTitle: 'Argan Oil Black Soap Wholesale | Moroccan Beldi Soap with Argan',
-    metaDescription:
-      'Moroccan black soap with added argan oil for premium retail, gift sets and spa retail. Bulk from 5 kg; private-label jars from 50 pieces. Documents on request.',
-    imageAlt: 'Jar of Argan Oil Black Soap with argan nuts and a drop of oil',
-    galleryAlts: [
-      'Open jar of Moroccan black soap with argan oil, label in English and Arabic, beside argan nuts',
-      'Black soap in jars of several sizes and a bulk bucket with a kessa glove and argan nuts',
-    ],
-    overview: [
-      'Argan oil black soap combines the olive Beldi paste with argan oil, pressed from the kernels of the argan tree that grows in south-western Morocco.',
-      'The addition is mainly about the product story and the ingredient list: argan oil is the Moroccan ingredient most consumers already know, so it fits naturally in premium jars, gift boxes and hammam kits. The soap keeps the soft, low-foam texture and the usual hammam use.',
-      'For your label, the amount of argan oil and its INCI declaration are given on the technical data sheet, so your claims can stay accurate and consistent from batch to batch.',
-    ],
-    identity: [
-      { label: 'Product type', value: 'Soft potassium soap paste (Moroccan black soap)' },
-      { label: 'Base', value: 'Olive oil and olive pulp, saponified' },
-      { label: 'Added ingredient', value: 'Argan oil (Argania spinosa kernel oil)' },
-      { label: 'INCI declaration', value: 'Stated on the technical data sheet supplied with your quotation' },
-    ],
-    character: [
-      { label: 'Texture', value: 'Soft, smooth paste' },
-      { label: 'Appearance', value: 'Dark amber-brown' },
-      { label: 'Aroma', value: 'Mild olive odour with a light nutty note' },
-      { label: 'Positioning', value: 'Premium retail, gifts, spa retail counters' },
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Eucalyptus essential oil' },
+      { label: 'Eucalyptus essential oil %', value: 'TODO(HAMZA): eucalyptus essential oil percentage' },
+      { label: 'Fragrance allergens', value: 'TODO(HAMZA): list of fragrance allergens (to be listed on the label per EU rules)' },
+      { label: 'Colour', value: 'Glossy brown with golden streaks' },
+      { label: 'Scent', value: 'Fresh, camphor-like eucalyptus over a faint olive note' },
+      { label: 'Texture', value: 'Smooth, thick paste' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
     ],
     difference:
-      'Cleansing and use are the same as Natural Beldi Soap. What changes is the presence of argan oil in the formula and on the label, which supports a premium, distinctly Moroccan positioning. We do not claim that the added oil makes the soap more moisturising; if you want to make such a claim, it needs your own substantiation.',
-    traditional:
-      'In the Moroccan hammam, black soap and argan oil are usually two separate steps: the soap before the kessa glove, the oil afterwards. Combining them in one jar is a modern product format.',
-    applications: [
-      'Premium retail and e-commerce jars',
-      'Hammam gift sets with a kessa glove and a body oil',
-      'Spa retail counters, for guests who want to continue the treatment at home',
-      'Hotel amenity and boutique programmes',
-    ],
-    usage: [
-      'Apply a thin layer to warm, damp skin, avoiding the eyes.',
-      'Leave for a few minutes, then rinse thoroughly with warm water.',
-      'Exfoliate with a kessa glove if desired and rinse again.',
-      'Follow with argan oil or a moisturiser for a complete ritual.',
-    ],
-    precautions: [
-      'For external use only; avoid contact with eyes.',
-      'Do not use on broken, irritated or sunburnt skin; test on a small area if the skin is sensitive.',
-      'People with a known nut allergy should check the ingredient list and seek advice before use.',
-    ],
-    bulkFormats: ['Tubs of 2, 5, 10 and 25 kg for spa back-bar and refill'],
-    retailFormats: ['Jars of 100 g, 200 g, 250 g and 500 g', 'Gift-box packing on private-label projects'],
-    privateLabel:
-      'One of the most requested private-label products. Ready-to-brand from 50 pieces; a specific argan oil percentage or certified-organic argan is a custom formulation, quoted per project.',
-    storage:
-      'Store closed, cool and dry, away from light and heat, which can make added oils age faster. Use a dry spatula. Shelf life is stated on the technical data sheet.',
+      'Compared with Natural Beldi Soap, the only change is the eucalyptus essential oil — a choice of sensory experience and positioning, not of cleansing. Not for fragrance-free ranges.',
+    traditional: 'Eucalyptus grows widely in Morocco, and its fresh aroma has become closely associated with the hammam steam room.',
+    bulkFormats: ['Professional tubs of 2, 5, 10 and 25 kg', 'Cartons and drums for larger volumes'],
+    retailFormats: ['Jars of 100 g to 1 kg', 'Unlabelled or with your label under private label'],
+    privateLabel: 'Ready-to-brand from 50 pieces. A different scent intensity or blend is a custom formulation, quoted per project.',
+    storage: 'Close the lid after each use so the scent does not fade; keep cool, dry and away from sunlight.',
     faq: [
-      {
-        q: 'How much argan oil does the soap contain?',
-        a: 'The percentage is stated on the technical data sheet that comes with your quotation. If your label needs a specific level, we can quote it as a custom formulation.',
-      },
-      {
-        q: 'Is the argan oil certified organic?',
-        a: 'We do not claim organic certification on this website. If your market requires certified-organic argan oil, tell us and we will confirm what can be documented for that exact product before you order.',
-      },
-      {
-        q: 'Can I sell it as a face soap?',
-        a: 'Black soap is traditionally a body product. If you want to market it for the face, your product safety assessment and label must support that use.',
-      },
+      { q: 'Does eucalyptus change how the soap cleanses?', a: 'No. The cleansing comes from the olive soap; eucalyptus changes the scent and the experience.' },
+      { q: 'Can you make the scent stronger or lighter?', a: 'Yes, within the limits of the product safety assessment, as a custom formulation.' },
+      { q: 'Can I mix eucalyptus and natural soap in one order?', a: 'Yes. Each soap is packed separately with its own batch number and documents.' },
     ],
   },
   {
@@ -229,72 +211,105 @@ const products: ProductContent[] = [
     name: 'Rose and Orange Blossom Black Soap',
     tagline: 'A floral Beldi soap for gift, boutique and seasonal ranges.',
     intro:
-      'Traditional olive black soap with floral rose and orange blossom notes — two scents deeply tied to Moroccan beauty culture. Designed for retail shelves, gift sets and spa boutiques that want a softer, floral alternative.',
-    metaTitle: 'Rose & Orange Blossom Black Soap | Wholesale and Private Label',
+      'Traditional olive black soap with rose and orange blossom notes — two scents closely tied to Moroccan beauty culture. Made for retail shelves, gift sets and spa boutiques.',
+    metaTitle: 'Rose & Orange Blossom Black Soap | Wholesale',
     metaDescription:
-      'Floral Moroccan black soap with rose and orange blossom for gift sets, boutiques and private label. Bulk from 5 kg, jars from 50 pieces. Documents on request.',
-    imageAlt: 'Jar of Rose and Orange Blossom Black Soap with pink rose petals and orange blossoms',
-    galleryAlts: [
-      'Gift box with four jars of Moroccan black soap in crinkled paper and a product card',
-      'Five jars of Moroccan black soap in different scents lined up on a wooden shelf',
-    ],
+      'Floral Moroccan black soap with rose and orange blossom for gift sets, boutiques and private label. Bulk from 5 kg, jars from 50–100 pieces.',
+    imageAlt: 'Jar of Rose and Orange Blossom Black Soap by Moroccan Black Soap with rose petals and orange blossoms',
+    galleryAlts: ['Close-up of rose and orange blossom black soap paste', 'Gift box with four jars of Moroccan black soap in crinkled paper'],
+    tags: ['Cleansing', 'Floral scent', 'Gift'],
     overview: [
-      'This soap keeps the olive Beldi base and adds a floral profile built around rose and orange blossom, two of the most recognisable scents in Moroccan beauty, from the rose valleys of the south to the orange blossom water used in every household.',
-      'It is designed for products that are bought as much for their scent and look as for their use: gift boxes, wedding and hospitality gifts, boutique displays and seasonal collections.',
-      'The scent is balanced so the product still reads as black soap in use — a soft paste for the hammam, not a perfumed shower gel.',
+      'This soap keeps the olive Beldi base and adds a floral profile built around rose and orange blossom, two of the most recognisable scents in Moroccan beauty.',
+      'It is designed for products bought as much for scent and look as for use: gift boxes, wedding and hospitality gifts, boutique displays and seasonal collections.',
+      'The scent is balanced so it still reads as black soap in use — a soft paste for the hammam, not a perfumed shower gel.',
     ],
-    identity: [
-      { label: 'Product type', value: 'Soft potassium soap paste (Moroccan black soap)' },
-      { label: 'Base', value: 'Olive oil and olive pulp, saponified' },
-      { label: 'Added ingredients', value: 'Rose and orange blossom scent — the exact ingredients (floral water, essential oil or fragrance) are stated on the technical data sheet' },
-      { label: 'Fragrance allergens', value: 'Listed on the technical data sheet when present above labelling thresholds' },
-    ],
-    character: [
-      { label: 'Texture', value: 'Soft paste' },
-      { label: 'Appearance', value: 'Dark brown' },
-      { label: 'Aroma', value: 'Floral rose with a fresh orange-blossom note' },
-      { label: 'Positioning', value: 'Gifts, boutiques, seasonal and hospitality ranges' },
-    ],
-    difference:
-      'The floral profile makes it the most "retail" soap in our range. It is the natural choice next to rose or orange-blossom products, and the least suitable for fragrance-free or clinical positioning.',
-    traditional:
-      'Rose water and orange blossom water are part of everyday Moroccan beauty and hospitality. Pairing their scents with black soap is a contemporary interpretation of that heritage.',
-    applications: [
-      'Gift boxes and hampers',
-      'Boutique and department-store beauty displays',
-      'Wedding, hotel and corporate gifting',
-      'A floral treatment option on a spa menu',
-    ],
+    keyPoints: ['Olive Beldi base with a floral rose and orange-blossom profile', 'Designed for retail and gifting', 'Same hammam use as the natural grade', 'Scent ingredients stated on the technical data sheet'],
+    idealFor: ['Gift boxes and hampers', 'Boutiques and concept stores', 'Wedding, hotel and corporate gifting', 'A floral option on a spa menu'],
     usage: [
       'Apply to warm, damp skin; the scent develops with heat and humidity.',
-      'Leave on for a few minutes, avoiding the eyes.',
-      'Rinse thoroughly, then follow with a kessa glove if desired.',
+      'Leave for a few minutes (typically 5–10), avoiding the eyes.',
+      'Rinse thoroughly, then use a kessa glove if desired.',
       'Moisturise after the final rinse.',
     ],
-    precautions: [
-      'Contains fragrance ingredients: test on a small area if the skin is sensitive or reactive.',
-      'For external use only; avoid contact with eyes.',
-      'Do not use on broken, irritated or sunburnt skin.',
+    precautions: ['Contains fragrance ingredients: patch-test first if your skin is sensitive.', 'For external use only; avoid the eyes.', 'Do not use on broken, irritated or sunburnt skin.'],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'TODO(HAMZA): rose and orange blossom source — floral water, essential oil or fragrance?' },
+      { label: 'Fragrance allergens', value: 'TODO(HAMZA): list of fragrance allergens (to be listed on the label per EU rules)' },
+      { label: 'Colour', value: 'Dark brown' },
+      { label: 'Scent', value: 'Floral rose with a fresh orange-blossom note' },
+      { label: 'Texture', value: 'Soft paste' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
     ],
+    difference: 'The most "retail" soap of the range. The natural choice next to rose or orange-blossom products; the least suitable for fragrance-free positioning.',
+    traditional: 'Rose water and orange blossom water are part of everyday Moroccan beauty and hospitality; pairing their scents with black soap is a contemporary take on that heritage.',
     bulkFormats: ['Tubs of 2, 5, 10 and 25 kg'],
     retailFormats: ['Jars of 100 g to 1 kg', 'Gift cartons on private-label projects'],
-    privateLabel:
-      'Ready-to-brand from 50 pieces. A rose-only or orange-blossom-only version is a custom formulation, quoted per project.',
-    storage:
-      'Keep tightly closed so the floral notes last, store cool and dry away from direct sun, and keep water out of the jar. Shelf life is stated on the technical data sheet.',
+    privateLabel: 'Ready-to-brand from 50 pieces. A rose-only or orange-blossom-only version is a custom formulation, quoted per project.',
+    storage: 'Keep tightly closed so the floral notes last; store cool and dry, away from direct sun.',
     faq: [
-      {
-        q: 'Is it made with real rose and orange blossom?',
-        a: 'The exact scent ingredients are listed on the technical data sheet. We describe them accurately there rather than on a marketing label, so your INCI list and claims match the product.',
-      },
-      {
-        q: 'Can I have only rose or only orange blossom?',
-        a: 'Yes, as a custom formulation for private label. Tell us the target scent and market.',
-      },
-      {
-        q: 'Do you supply gift boxes?',
-        a: 'Gift cartons can be included in a private-label project. Send us your idea and quantity and we will quote it.',
-      },
+      { q: 'Is it made with real rose and orange blossom?', a: 'The exact scent ingredients are stated on the technical data sheet, so your INCI list and claims match the product.' },
+      { q: 'Can I have only rose or only orange blossom?', a: 'Yes, as a custom formulation for private label.' },
+      { q: 'Do you supply gift boxes?', a: 'Gift cartons can be part of a private-label project; send us your idea and quantity.' },
+    ],
+  },
+  {
+    slug: 'argan-oil-black-soap',
+    name: 'Argan Oil Black Soap',
+    tagline: 'Olive Beldi paste with Moroccan argan oil, for premium retail ranges.',
+    intro:
+      'Black soap with added argan oil — the combination many buyers look for when building a "Moroccan ritual" range. Same traditional paste and use, with Morocco’s best-known cosmetic oil on the ingredient list.',
+    metaTitle: 'Argan Oil Black Soap Wholesale | Beldi with Argan',
+    metaDescription:
+      'Moroccan black soap with added argan oil for premium retail, gift sets and spa retail. Bulk from 5 kg, private label from 50–100 pieces, COA and SDS.',
+    imageAlt: 'Jar of Argan Oil Black Soap by Moroccan Black Soap with argan nuts',
+    galleryAlts: ['Close-up of golden-amber argan oil black soap paste', 'Open jar of black soap with argan oil beside argan nuts'],
+    tags: ['Cleansing', 'Softness', 'Premium'],
+    overview: [
+      'Argan oil black soap combines the olive Beldi paste with argan oil, pressed from the kernels of the argan tree of south-western Morocco.',
+      'The addition is mainly about the product story and the ingredient list: argan oil is the Moroccan ingredient most consumers already know, so it fits premium jars, gift boxes and hammam kits.',
+      'The paste is lighter and more golden than the natural grade, with the same soft texture and hammam use. The argan oil percentage is given on the technical data sheet so your label stays accurate from batch to batch.',
+    ],
+    keyPoints: ['Olive Beldi paste with argan oil', 'Golden-amber paste', 'Strong retail and gift story', 'Argan oil percentage documented for your label'],
+    idealFor: ['Premium retail and e-commerce', 'Hammam gift sets with a kessa glove', 'Spa retail counters', 'Hotel amenity programmes'],
+    usage: [
+      'Apply a thin layer to warm, damp skin, avoiding the eyes.',
+      'Leave for a few minutes (typically 5–10), then rinse thoroughly.',
+      'Exfoliate with a kessa glove if desired and rinse again.',
+      'Follow with argan oil or a moisturiser.',
+    ],
+    precautions: [
+      'For external use only; avoid the eyes.',
+      'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.',
+      'People with a nut allergy should check the ingredient list and seek advice before use.',
+    ],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Argan oil (Argania spinosa kernel oil)' },
+      { label: 'Argan oil %', value: 'TODO(HAMZA): argan oil percentage' },
+      { label: 'Argan oil origin / cooperative', value: 'TODO(HAMZA): argan oil origin and cooperative' },
+      { label: 'Colour', value: 'Golden amber' },
+      { label: 'Scent', value: 'Mild olive odour with a light nutty note' },
+      { label: 'Texture', value: 'Soft, smooth paste' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
+    ],
+    difference:
+      'Cleansing and use are the same as Natural Beldi Soap. What changes is the argan oil in the formula and on the label. We do not claim the oil makes the soap more moisturising; such a claim needs your own substantiation.',
+    traditional: 'In the Moroccan hammam, black soap and argan oil are usually two steps — soap before the kessa glove, oil afterwards. Combining them in one jar is a modern format.',
+    bulkFormats: ['Tubs of 2, 5, 10 and 25 kg for spa back-bar and refill'],
+    retailFormats: ['Jars of 100 g, 200 g, 250 g and 500 g', 'Gift-box packing on private-label projects'],
+    privateLabel: 'One of the most requested private-label products. Ready-to-brand from 50 pieces; a specific argan percentage is a custom formulation.',
+    storage: 'Store closed, cool and dry, away from light and heat, which can make added oils age faster. Use a dry spatula.',
+    faq: [
+      { q: 'How much argan oil does the soap contain?', a: 'The percentage is stated on the technical data sheet sent with your quotation.' },
+      { q: 'Is the argan oil certified organic?', a: 'We do not claim organic certification on this site. If your market requires it, ask us and we will confirm what can be documented for this exact product.' },
+      { q: 'Can I sell it as a face soap?', a: 'Black soap is traditionally a body product; your safety assessment and label must support any face use.' },
     ],
   },
   {
@@ -302,72 +317,164 @@ const products: ProductContent[] = [
     name: 'Black Soap with Rhassoul Clay',
     tagline: 'Beldi paste with Moroccan rhassoul (ghassoul) clay — two hammam staples in one.',
     intro:
-      'Moroccan black soap blended with rhassoul, the mineral clay from the Middle Atlas that is also used in the hammam. A fuller, earthier paste for clay-themed treatments and mineral-positioned ranges.',
-    metaTitle: 'Black Soap with Rhassoul Clay | Wholesale Moroccan Hammam Soap',
+      'Black soap blended with rhassoul, the mineral clay from the Middle Atlas that is also used in the hammam. A fuller, earthier paste for clay-themed treatments and mineral ranges.',
+    metaTitle: 'Black Soap with Rhassoul Clay | Wholesale Hammam',
     metaDescription:
-      'Moroccan black soap blended with rhassoul (ghassoul) clay for hammam treatments and mineral body-care ranges. Bulk from 5 kg, jars from 50 pieces.',
-    imageAlt: 'Jar of black soap with rhassoul clay beside rhassoul clay pieces and powder',
-    galleryAlts: [
-      'Bowl of black soap with a wooden spoon, a black kessa glove and olives',
-      'Arm being exfoliated with a black kessa glove in a hammam',
-    ],
+      'Moroccan black soap blended with rhassoul (ghassoul) clay for hammam treatments and mineral body-care ranges. Bulk from 5 kg, private label 50–100.',
+    imageAlt: 'Jar of black soap with rhassoul clay by Moroccan Black Soap beside clay pieces',
+    galleryAlts: ['Close-up of black soap with rhassoul clay', 'Bowl of black soap with a wooden spoon, a black kessa glove and olives'],
+    tags: ['Cleansing', 'Mineral', 'Clay ritual'],
     overview: [
-      'Rhassoul (also written ghassoul) is a clay extracted in the Middle Atlas region of Morocco. In the hammam it is traditionally mixed with water — often with rose or orange blossom water — and used as a body or hair mask.',
-      'In this soap, rhassoul is blended into the olive Beldi paste. The clay gives the paste more body and a slightly earthy feel and odour, and it lets a spa or brand bring together two emblematic hammam ingredients in one product.',
-      'It is used like the other black soaps — applied to warm skin, rinsed, followed by the kessa glove — and fits naturally into clay-themed treatments.',
+      'Rhassoul (also written ghassoul) is a clay extracted in the Middle Atlas. In the hammam it is traditionally mixed with water and used as a body or hair mask.',
+      'In this soap, rhassoul is blended into the olive Beldi paste. The clay gives the paste more body and an earthy feel, and lets a spa or brand bring two hammam ingredients together in one product.',
+      'It is used like the other black soaps and fits clay-themed treatments.',
     ],
-    identity: [
-      { label: 'Product type', value: 'Soft potassium soap paste with clay' },
-      { label: 'Base', value: 'Olive oil and olive pulp, saponified' },
-      { label: 'Added ingredient', value: 'Rhassoul (ghassoul) clay from Morocco' },
-      { label: 'INCI declaration', value: 'Stated on the technical data sheet supplied with your quotation' },
-    ],
-    character: [
-      { label: 'Texture', value: 'Denser paste with fine clay body' },
-      { label: 'Appearance', value: 'Brown with a matte, earthy tone' },
-      { label: 'Aroma', value: 'Olive and mineral, no perfume added' },
-      { label: 'Rinse', value: 'Rinse thoroughly — clay particles need a little more water' },
-    ],
-    difference:
-      'This is the only soap in our range with a mineral ingredient. It suits clay-focused treatments and "mineral" product stories. Its denser texture makes it slightly less fluid than the natural grade; we do not claim it detoxifies or purifies beyond normal cleansing.',
-    traditional:
-      'Rhassoul has been used in Moroccan hammams for generations, usually as a separate mask. Black soap and rhassoul often appear in the same hammam visit, which is the idea behind combining them.',
-    applications: [
-      'Clay-themed hammam rituals and spa menus',
-      'Mineral or earth-themed body-care ranges',
-      'Retail jars beside standalone rhassoul and kessa gloves',
-      'Hotel and riad spa signature treatments',
-    ],
+    keyPoints: ['Olive Beldi paste with rhassoul clay', 'Denser, earthier texture', 'Brings soap and clay together in one product', 'No added perfume'],
+    idealFor: ['Clay-themed hammam rituals', 'Mineral body-care ranges', 'Retail next to standalone rhassoul and kessa gloves', 'Hotel and riad spa signatures'],
     usage: [
       'Apply a thin layer to warm, damp skin, avoiding the eyes.',
-      'Leave for a few minutes while the skin stays warm.',
-      'Rinse thoroughly with warm water until no clay remains.',
-      'Exfoliate with a kessa glove if desired, rinse, and moisturise.',
+      'Leave for a few minutes (typically 5–10) while the skin stays warm.',
+      'Rinse thoroughly until no clay remains.',
+      'Exfoliate with a kessa glove if desired, rinse and moisturise.',
     ],
-    precautions: [
-      'For external use only; avoid contact with eyes.',
-      'Do not use on broken, irritated or sunburnt skin; test first on sensitive skin.',
-      'Rinse showers and floors well — clay residues can make surfaces slippery.',
+    precautions: ['For external use only; avoid the eyes.', 'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.', 'Rinse floors well — clay residue can make surfaces slippery.'],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Rhassoul (ghassoul) clay from Morocco' },
+      { label: 'Rhassoul %', value: 'TODO(HAMZA): rhassoul clay percentage' },
+      { label: 'Colour', value: 'Brown with a matte, earthy tone' },
+      { label: 'Scent', value: 'Olive and mineral, no perfume' },
+      { label: 'Texture', value: 'Denser paste with fine clay body' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
     ],
+    difference: 'The only soap of the range with a mineral clay. Its denser texture makes it a little less fluid than the natural grade. We do not claim it detoxifies or purifies beyond normal cleansing.',
+    traditional: 'Rhassoul has been used in Moroccan hammams for generations, usually as a separate mask; soap and clay often appear in the same visit.',
     bulkFormats: ['Tubs of 2, 5, 10 and 25 kg'],
     retailFormats: ['Jars of 100 g to 1 kg'],
-    privateLabel:
-      'Ready-to-brand from 50 pieces on standard jars. A different clay ratio is a custom formulation, quoted per project.',
-    storage:
-      'Keep closed, cool and dry; the clay can absorb moisture, so never add water to the jar. Stir gently with a dry spatula if a little oil appears at the surface. Shelf life is stated on the technical data sheet.',
+    privateLabel: 'Ready-to-brand from 50 pieces. A different clay ratio is a custom formulation.',
+    storage: 'Keep closed, cool and dry; the clay can absorb moisture, so never add water to the jar.',
     faq: [
-      {
-        q: 'Is this the same as a rhassoul mask?',
-        a: 'No. It is a soap that contains clay. A rhassoul mask is pure clay mixed with water and left on the skin. Some spas offer both in the same ritual.',
-      },
-      {
-        q: 'Does the clay make the soap "detox"?',
-        a: 'We do not make detox claims. The soap cleanses the skin like any soap; the clay changes its texture and sensory profile.',
-      },
-      {
-        q: 'Do you sell rhassoul clay on its own?',
-        a: 'This website focuses on black soap. If you need standalone rhassoul for a treatment, ask our team and we will tell you what we can supply.',
-      },
+      { q: 'Is this the same as a rhassoul mask?', a: 'No. It is a soap that contains clay; a rhassoul mask is pure clay mixed with water.' },
+      { q: 'Does the clay make the soap "detox"?', a: 'We make no detox claims. The soap cleanses like any soap; the clay changes texture and feel.' },
+      { q: 'Do you sell rhassoul on its own?', a: 'This site focuses on black soap; ask our team about standalone rhassoul.' },
+    ],
+  },
+  {
+    slug: 'aker-fassi-black-soap',
+    name: 'Aker Fassi Black Soap',
+    tagline: 'Beldi soap with aker fassi, the traditional red beauty powder of Fez.',
+    intro:
+      'Black soap with aker fassi, the red beauty powder of Fez that suppliers describe as made from poppy petals and pomegranate peel. A rosy paste with a ritual story, made for gift and retail ranges.',
+    metaTitle: 'Aker Fassi Black Soap Wholesale | Beldi Soap',
+    metaDescription:
+      'Moroccan black soap with aker fassi, the traditional red powder of Fez: rosy paste for gift and retail ranges. Bulk from 5 kg, private label 50–100.',
+    imageAlt: 'Close-up of red aker fassi black soap paste by Moroccan Black Soap',
+    galleryAlts: ['Jar of aker fassi black soap', 'Aker fassi black soap in a gift setting'],
+    tags: ['Cleansing', 'Rosy colour', 'Ritual story'],
+    overview: [
+      'Aker fassi — literally "the red of Fez" — is a traditional Moroccan beauty powder. Suppliers usually describe it as made from poppy petals and pomegranate peel; it has long been sold in the souks of Fez for beauty rituals.',
+      'Blended into our olive Beldi paste, it gives the soap a deep red, rosy colour. The texture and hammam use stay those of black soap.',
+      'Its appeal is visual and cultural: a striking colour and a story rooted in Fez, which makes it a natural choice for gift boxes, boutique ranges and private-label collections that want something beyond the classic dark soap.',
+      'We describe what is in the jar and how it is used. We make no claims about colour, tone or brightness of the skin.',
+    ],
+    keyPoints: ['Olive Beldi paste with aker fassi', 'Deep red, rosy colour', 'A traditional ingredient from Fez with a strong story', 'Composition and heavy-metal testing documented on the COA'],
+    idealFor: ['Gift and boutique ranges', 'Private-label collections with several colours', 'Hammam rituals with a "Fez" story', 'Concept stores and e-commerce'],
+    usage: [
+      'Apply a thin layer to warm, damp skin, avoiding the eyes.',
+      'Leave for a few minutes (typically 5–10).',
+      'Rinse thoroughly with warm water.',
+      'Exfoliate with a kessa glove if desired, rinse and moisturise.',
+    ],
+    precautions: [
+      'For external use only; avoid the eyes.',
+      'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.',
+      'The red colour may leave light traces on towels or grout — rinse well.',
+      'Keep out of the reach of children.',
+    ],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Aker fassi (traditional red powder of Fez)' },
+      { label: 'Aker fassi composition / INCI', value: 'TODO(HAMZA): aker fassi composition and INCI' },
+      { label: 'Heavy metals test (lead, cadmium) on COA', value: 'TODO(HAMZA): heavy metals test (lead, cadmium) on the COA' },
+      { label: 'Colour', value: 'Deep red to reddish-brown' },
+      { label: 'Scent', value: 'TODO(HAMZA): scent description' },
+      { label: 'Texture', value: 'Soft, glossy paste' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
+    ],
+    difference: 'The most colourful soap of the range alongside nila. Choose it for its look and its Fez story; it cleanses like every other black soap in our collection.',
+    traditional: 'Aker fassi has been part of Moroccan beauty for generations, especially in Fez. Combining it with black soap brings two hammam traditions into one jar.',
+    bulkFormats: ['Tubs of 2, 5, 10 and 25 kg'],
+    retailFormats: ['Jars of 100 g to 1 kg', 'Gift cartons on private-label projects'],
+    privateLabel: 'Ready-to-brand from 50–100 pieces. Ideal as part of a multi-colour private-label collection.',
+    storage: 'Keep closed, cool and dry, away from sunlight so the colour stays stable. Use a dry spatula.',
+    faq: [
+      { q: 'What is aker fassi?', a: 'A traditional red beauty powder from Fez, usually described by suppliers as poppy petals and pomegranate peel. The exact composition of ours is stated on the technical data sheet.' },
+      { q: 'Does aker fassi change the skin’s colour?', a: 'We make no claims about skin colour or tone. The soap cleanses like any black soap; aker fassi gives it its colour and story.' },
+      { q: 'Is it tested for heavy metals?', a: 'Natural pigments should be checked for lead and cadmium. Ask us for the Certificate of Analysis of the batch you buy.' },
+    ],
+  },
+  {
+    slug: 'nila-black-soap',
+    name: 'Nila (Indigo) Black Soap',
+    tagline: 'Beldi soap with Moroccan blue nila, for distinctive retail and gift sets.',
+    intro:
+      'Black soap with Moroccan blue nila, a well-known hammam ingredient. Its distinctive blue-black colour makes it a standout product for retail shelves and gift sets.',
+    metaTitle: 'Nila Black Soap Wholesale | Blue Moroccan Beldi',
+    metaDescription:
+      'Moroccan black soap with blue nila: a distinctive blue-black paste for retail and gift sets. Bulk from 5 kg, private label 50–100 pieces, documents.',
+    imageAlt: 'Close-up of blue-black nila black soap paste by Moroccan Black Soap',
+    galleryAlts: ['Jar of nila black soap', 'Nila black soap in a hammam setting'],
+    tags: ['Cleansing', 'Blue-black colour', 'Hammam ingredient'],
+    overview: [
+      'Nila — Moroccan blue — is sold in souks across the country and is familiar to anyone who knows the hammam. Its deep blue is unmistakable.',
+      'Blended into the olive Beldi paste, it gives the soap a glossy blue-black colour that stands out on a shelf or in a gift box. Texture and use remain those of black soap.',
+      'The word "nila" covers different materials: some are Indigofera plant powders, others mineral pigments. The source determines the INCI name and the label, so we confirm it on the technical data sheet before you order.',
+      'We describe the colour of the soap, not any effect on the skin: we make no whitening, lightening or skin-tone claims.',
+    ],
+    keyPoints: ['Olive Beldi paste with blue nila', 'Distinctive glossy blue-black colour', 'A recognised Moroccan hammam ingredient', 'Nila source and INCI confirmed on the technical data sheet'],
+    idealFor: ['Retail shelves and e-commerce', 'Gift sets and multi-colour collections', 'Private-label lines', 'Hammams offering a "blue" ritual'],
+    usage: [
+      'Apply a thin layer to warm, damp skin, avoiding the eyes.',
+      'Leave for a few minutes (typically 5–10).',
+      'Rinse thoroughly with warm water.',
+      'Use a dark towel; exfoliate with a kessa glove if desired, rinse and moisturise.',
+    ],
+    precautions: [
+      'For external use only; avoid the eyes.',
+      'Do not use on broken, irritated or sunburnt skin; patch-test first on sensitive skin.',
+      'The blue colour may temporarily tint towels or skin — rinse well.',
+      'Keep out of the reach of children.',
+    ],
+    specs: [
+      { label: 'Base', value: BASE },
+      { label: 'Key ingredient', value: 'Moroccan blue nila' },
+      { label: 'Nila source', value: 'TODO(HAMZA): Indigofera plant powder or mineral pigment? (determines the INCI)' },
+      { label: 'Other ingredients', value: 'TODO(HAMZA): your photo was described as "aker fassi + nila" — does this soap also contain aker fassi?' },
+      { label: 'May temporarily tint towels/skin', value: 'TODO(HAMZA): confirm whether it can temporarily tint towels or skin' },
+      { label: 'Colour', value: 'Glossy blue-black' },
+      { label: 'Scent', value: 'TODO(HAMZA): scent description' },
+      { label: 'Texture', value: 'Soft, glossy paste' },
+      { label: 'INCI', value: INCI },
+      { label: 'Packaging sizes', value: PACK },
+      { label: 'MOQ', value: MOQ },
+      { label: 'Shelf life', value: SHELF },
+    ],
+    difference: 'With aker fassi, the most colourful soap of the range. Choose it for its distinctive look; it cleanses like every other black soap in our collection.',
+    traditional: 'Nila is a classic of the Moroccan hammam and the souk. Pairing it with black soap brings two familiar hammam ingredients together.',
+    bulkFormats: ['Tubs of 2, 5, 10 and 25 kg'],
+    retailFormats: ['Jars of 100 g to 1 kg', 'Gift cartons on private-label projects'],
+    privateLabel: 'Ready-to-brand from 50–100 pieces. Ideal next to aker fassi and natural soap in a colour collection.',
+    storage: 'Keep closed, cool and dry, away from sunlight. Use a dry spatula and keep water out of the jar.',
+    faq: [
+      { q: 'What is nila?', a: 'A Moroccan blue colorant used in the hammam. Depending on the supplier it is a plant powder (Indigofera) or a mineral pigment; ours is specified on the technical data sheet.' },
+      { q: 'Does nila lighten the skin?', a: 'We make no whitening, lightening or skin-tone claims. Nila gives the soap its colour.' },
+      { q: 'Will it stain towels?', a: 'Strongly coloured soaps can leave temporary traces. Rinse well and use dark towels; we confirm the behaviour of our batch on request.' },
     ],
   },
   {
@@ -375,72 +482,48 @@ const products: ProductContent[] = [
     name: 'Custom Black Soap Formulations',
     tagline: 'A development service: your scent, enrichment and packaging on an authentic Beldi base.',
     intro:
-      'A service, not a stock product: we adapt the olive Beldi base to your brief — essential oils, botanical additions, scent intensity, packaging — and produce it under your brand after sample approval.',
-    metaTitle: 'Custom Black Soap Formulations | Private Label Development',
+      'A service, not a stock product: we adapt the olive Beldi base to your brief — essential oils, botanical additions, scent intensity, colour, packaging — and produce it under your brand after sample approval.',
+    metaTitle: 'Custom Black Soap Formulations | Private Label',
     metaDescription:
-      'Develop your own Moroccan black soap: custom scents, enrichments and packaging on an authentic Beldi base. Sample approval first; quoted per project.',
-    imageAlt: 'Eight jars of custom black soap formulations in different colours and textures',
-    galleryAlts: [
-      'Gloved hands filling a jar of black soap on a precision scale',
-      'Worker applying labels to black soap jars on a packing table',
-    ],
+      'Develop your own Moroccan black soap: custom scents, enrichments, colours and packaging on an authentic Beldi base. Samples first; quoted per project.',
+    imageAlt: 'Eight jars of custom black soap formulations in different colours by Moroccan Black Soap',
+    galleryAlts: ['Gloved hands filling a jar of black soap on a precision scale', 'Worker applying labels to black soap jars on a packing table'],
+    tags: ['Your formula', 'Samples first', 'Private label'],
     overview: [
-      'Custom formulation is for brands that need something our standard range does not offer: a specific essential-oil blend, a botanical addition, a different scent intensity, or a fragrance-free version for a particular claim.',
-      'We always start from authentic olive Beldi paste. Each change is assessed for stability and for what your product safety assessment will need, then produced as samples. You approve texture, scent and packaging before anything is produced in volume.',
-      'Because every project is different, we do not publish fixed specifications, prices or lead times for custom work. They are confirmed in writing after the brief and the sample round.',
+      'Custom formulation is for brands that need something our standard range does not offer: a specific essential-oil blend, a botanical addition, a different scent intensity or a fragrance-free version for a particular claim.',
+      'We always start from authentic olive Beldi paste. Each change is assessed for stability and for what your product safety assessment needs, then produced as samples you approve before any volume production.',
+      'Because every project is different, specifications, prices and lead times are confirmed in writing after the brief and the sample round.',
     ],
-    identity: [
-      { label: 'Service type', value: 'Formulation adjustment and private-label production' },
+    keyPoints: ['Authentic olive Beldi base', 'Scent, additions, colour and packaging adapted to you', 'Sample rounds before production', 'Technical data sheet for your formula'],
+    idealFor: ['Brands needing a signature scent', 'Fragrance-free or allergen-conscious positioning', 'Spa groups wanting an exclusive soap', 'Retailers building a multi-scent collection'],
+    usage: [
+      'Send your brief: market, channel, scent or additions, jar size, quantity, label languages.',
+      'We confirm feasibility and propose a base and options.',
+      'You receive samples and approve texture, scent and packaging.',
+      'You confirm artwork and the INCI for your label; we produce, check the batch and prepare export documents.',
+    ],
+    precautions: [
+      'Your product’s safety assessment and regulatory notification in your market (e.g. EU Responsible Person and CPNP) remain your responsibility; we provide the technical information they need.',
+      'Some essential oils have use limits; we tell you if a request cannot be produced as asked.',
+    ],
+    specs: [
       { label: 'Base', value: 'Authentic olive Beldi soap paste' },
-      { label: 'Possible changes', value: 'Essential oils, scent level, botanical additions, clay, packaging and labelling' },
-      { label: 'Output', value: 'Approved samples, then production with batch documentation' },
-    ],
-    character: [
+      { label: 'Possible changes', value: 'Essential oils, scent level, botanical additions, clay, colour, packaging and labelling' },
       { label: 'Minimum quantity', value: 'Quoted per project — typically 200–500 pieces' },
       { label: 'Sample round', value: 'Yes, before any production commitment' },
       { label: 'Timeline', value: 'Confirmed after sample approval' },
       { label: 'Documents', value: 'Technical data sheet with INCI, COA per batch, SDS' },
     ],
-    difference:
-      'Our five standard soaps can be private-labelled from 50 pieces with no formula change. Custom formulation is the right path only when the formula itself must change — it takes longer and needs larger quantities.',
-    traditional:
-      'Moroccan families have always adapted black soap with local plants such as eucalyptus. Custom formulation applies the same idea with documented, repeatable recipes.',
-    applications: [
-      'Brands that need a signature scent not in our range',
-      'Fragrance-free or allergen-conscious positioning that requires a specific formula',
-      'Spa groups wanting an exclusive treatment soap',
-      'Retailers building a multi-scent collection under one brand',
-    ],
-    usage: [
-      'Send your brief: target market, channel, scent or additions, jar size, quantity and label languages.',
-      'We confirm feasibility and propose a base and options.',
-      'You receive samples and approve texture, scent and packaging.',
-      'You confirm artwork and the INCI declaration for your label.',
-      'We produce, check the batch, pack and prepare the export documents.',
-    ],
-    precautions: [
-      'Your product’s safety assessment and regulatory notification in your market (for example the EU Responsible Person and CPNP) remain your responsibility; we provide the technical information they need.',
-      'Some essential oils have use limits or restrictions; we will tell you if a request cannot be produced as asked.',
-    ],
+    difference: 'Our standard soaps can be private-labelled from 50–100 pieces with no formula change. Custom formulation is the right path only when the formula itself must change.',
+    traditional: 'Moroccan families have always adapted black soap with local plants. Custom formulation applies the same idea with documented, repeatable recipes.',
     bulkFormats: ['Approved formulas can also be supplied in tubs for spa back-bar'],
     retailFormats: ['Jars of 100 g to 1 kg in plastic or glass, with your label; cartons and inserts on request'],
-    privateLabel:
-      'Custom formulation is always produced under your brand. Quantities and timing are confirmed after the sample round.',
-    storage:
-      'Storage and shelf-life statements are defined for each approved formula on its technical data sheet.',
+    privateLabel: 'Always produced under your brand. Quantities and timing are confirmed after the sample round.',
+    storage: 'Storage and shelf-life statements are defined for each approved formula on its technical data sheet.',
     faq: [
-      {
-        q: 'What is the minimum for a custom formulation?',
-        a: 'It depends on the change and the packaging. Most projects start between 200 and 500 pieces; we confirm it in writing after your brief.',
-      },
-      {
-        q: 'Can you match a soap I already sell?',
-        a: 'We can work towards a target described in your brief or a sample you send, but we only produce what we can document and repeat. We will tell you honestly what is possible.',
-      },
-      {
-        q: 'Who owns the formula?',
-        a: 'Ownership and exclusivity are agreed in writing at the start of the project.',
-      },
+      { q: 'What is the minimum for a custom formulation?', a: 'Most projects start between 200 and 500 pieces; we confirm it in writing after your brief.' },
+      { q: 'Can you match a soap I already sell?', a: 'We can work towards a target described in your brief, but we only produce what we can document and repeat.' },
+      { q: 'Who owns the formula?', a: 'Ownership and exclusivity are agreed in writing at the start of the project.' },
     ],
   },
 ];

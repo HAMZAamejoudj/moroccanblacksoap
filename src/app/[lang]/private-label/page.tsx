@@ -65,15 +65,15 @@ export default async function PrivateLabelPage({ params }: LangParams) {
         <h2 id="levels-h" className={H2}>{p.levelsTitle}</h2>
         <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] lg:grid-cols-3">
           {p.levels.map((lv, i) => (
-            <article key={lv.name} className={`flex flex-col p-8 md:p-10 ${i === 0 ? 'bg-[var(--color-paper)]' : 'bg-[var(--color-stone)]'}`}>
-              <p className="text-sm font-semibold text-[var(--color-olive)]">0{i + 1}</p>
+            <article key={lv.name} className={`flex flex-col p-8 md:p-10 ${i === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-bg)]'}`}>
+              <p className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</p>
               <h3 className="display mt-3 text-[1.9rem]">{lv.name}</h3>
-              <p className="mt-3 text-sm font-bold uppercase tracking-[0.12em] text-[var(--color-olive-deep)]">{lv.moq}</p>
+              <p className="mt-3 text-sm font-bold uppercase tracking-[0.12em] text-[var(--color-night)]">{lv.moq}</p>
               <p className="mt-4 text-[var(--color-muted)]">{lv.text}</p>
               <ul className="mt-6 space-y-2 text-[0.95rem]">
                 {lv.points.map((pt) => (
                   <li key={pt} className="flex gap-3">
-                    <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-[var(--color-olive)]" />
+                    <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
                     {pt}
                   </li>
                 ))}

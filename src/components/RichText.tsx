@@ -103,7 +103,7 @@ export function Blocks({ blocks, lang }: { blocks: Block[]; lang: Locale }) {
             );
           case 'note':
             return (
-              <aside key={i} className="border-s-2 border-[var(--color-olive)] bg-[var(--color-paper)] px-5 py-4 text-[0.98rem]">
+              <aside key={i} className="border-s-2 border-[var(--color-accent)] bg-[var(--color-surface)] px-5 py-4 text-[0.98rem]">
                 {b.title ? <p className="mb-1 font-bold text-[var(--color-ink)]">{b.title}</p> : null}
                 <p>
                   <Inline text={b.text} lang={lang} />

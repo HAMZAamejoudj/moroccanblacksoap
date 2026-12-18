@@ -46,7 +46,7 @@ export default async function BulkPage({ params }: LangParams) {
           <p className="lead mt-6 max-w-2xl">{p.lead}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a href="#quote" className="btn btn-primary">{ui.cta.wholesaleQuote}</a>
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-olive-deep)]">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-night)]">
               {ui.labels.moq}: {f.bulkMoq}
             </p>
           </div>
@@ -99,7 +99,7 @@ export default async function BulkPage({ params }: LangParams) {
           {CATALOG.filter((c) => c.kind === 'product').map((c) => {
             const pc = products.find((x) => x.slug === c.slug)!;
             return (
-              <li key={c.slug} className="bg-[var(--color-paper)] p-6">
+              <li key={c.slug} className="bg-[var(--color-surface)] p-6">
                 <Link href={href(`/products/${c.slug}`, lang)} className="font-semibold underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">
                   {pc.name}
                 </Link>

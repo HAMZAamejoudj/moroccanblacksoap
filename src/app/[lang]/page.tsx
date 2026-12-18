@@ -38,7 +38,7 @@ export default async function HomePage({ params }: LangParams) {
       {/* Hero — editorial split, left-aligned type, one authentic photograph */}
       <section className="container-site grid items-center gap-10 pt-10 pb-16 md:pt-14 lg:grid-cols-12 lg:gap-14 lg:pb-24">
         <div className="lg:col-span-6">
-          <p className="display text-[1.35rem] italic text-[var(--color-olive)]">{p.eyebrow}</p>
+          <p className="display text-[1.35rem] italic text-[var(--color-accent)]">{p.eyebrow}</p>
           <h1 className="display mt-5 text-[clamp(2.4rem,1.7rem+2.4vw,3.9rem)]">{p.h1}</h1>
           <p className="lead mt-7 max-w-xl">{p.lead}</p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -60,13 +60,13 @@ export default async function HomePage({ params }: LangParams) {
       </section>
 
       {/* Compact trust strip */}
-      <section aria-label={p.trust.map((t) => t.title).join(', ')} className="border-y border-[var(--color-line)] bg-[var(--color-paper)]">
+      <section aria-label={p.trust.map((t) => t.title).join(', ')} className="border-y border-[var(--color-line)] bg-[var(--color-surface)]">
         <ul className="container-site grid grid-cols-2 divide-[var(--color-line)] md:grid-cols-5 md:divide-x rtl:md:divide-x-reverse">
           {p.trust.map((t, i) => {
             const Icon = TRUST_ICONS[i];
             return (
               <li key={t.title} className="flex items-start gap-3 py-6 md:px-5 md:first:ps-0">
-                <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-[var(--color-olive)]" strokeWidth={1.5} />
+                <Icon aria-hidden className="mt-0.5 size-5 shrink-0 text-[var(--color-accent)]" strokeWidth={1.5} />
                 <div>
                   <p className="text-[0.9rem] font-semibold leading-snug">{t.title}</p>
                   <p className="text-[0.85rem] text-[var(--color-muted)]">{t.text}</p>
@@ -107,7 +107,7 @@ export default async function HomePage({ params }: LangParams) {
       </section>
 
       {/* The hammam ritual — full-width photograph + horizontal timeline */}
-      <section className="mt-28 bg-[var(--color-sand)] py-24" aria-labelledby="ritual-title">
+      <section className="mt-28 bg-[var(--color-tint)] py-24" aria-labelledby="ritual-title">
         <div className="container-site grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHead eyebrow={p.ritual.eyebrow} title={p.ritual.title} text={p.ritual.text} id="ritual-title" />
@@ -123,7 +123,7 @@ export default async function HomePage({ params }: LangParams) {
         <ol className="container-site mt-16 grid gap-10 md:grid-cols-4 md:gap-8">
           {p.ritual.steps.map((s, i) => (
             <li key={s.title} className="border-t border-[var(--color-ink)] pt-6">
-              <span className="display block text-[2.6rem] leading-none text-[var(--color-olive)]">0{i + 1}</span>
+              <span className="display block text-[2.6rem] leading-none text-[var(--color-accent)]">0{i + 1}</span>
               <p className="mt-4 text-[1.1rem] font-semibold">{s.title}</p>
               <p className="mt-2 text-[0.95rem] text-[var(--color-muted)]">{s.text}</p>
             </li>
@@ -149,7 +149,7 @@ export default async function HomePage({ params }: LangParams) {
         <dl className="self-end border-t border-[var(--color-ink)] lg:col-span-5">
           {p.expertise.facts.map((x) => (
             <div key={x.label} className="grid grid-cols-[8rem_1fr] gap-4 border-b border-[var(--color-line)] py-4">
-              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-olive)]">{x.label}</dt>
+              <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{x.label}</dt>
               <dd className="text-[0.98rem]">{x.value}</dd>
             </div>
           ))}
@@ -163,7 +163,7 @@ export default async function HomePage({ params }: LangParams) {
             { d: p.supply.bulk, img: '/image/bulk-soap-barrel-200l.webp', path: '/bulk-order', moq: f.bulkMoq },
             { d: p.supply.privateLabel, img: '/image/private-label-jars-cropped.webp', path: '/private-label', moq: f.plMoq },
           ].map(({ d, img, path, moq }) => (
-            <article key={path} className="flex flex-col bg-[var(--color-paper)]">
+            <article key={path} className="flex flex-col bg-[var(--color-surface)]">
               <div className="aspect-[16/9] overflow-hidden">
                 <Img src={img} alt={d.imageAlt} sizes="(min-width: 1024px) 40vw, 100vw" className="img-cover" />
               </div>
@@ -171,13 +171,13 @@ export default async function HomePage({ params }: LangParams) {
                 <p className="eyebrow">{d.eyebrow}</p>
                 <h2 className="display mt-3 text-[2rem]">{d.title}</h2>
                 <p className="mt-4 text-[var(--color-muted)]">{d.text}</p>
-                <p className="mt-6 text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-olive-deep)]">
+                <p className="mt-6 text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-night)]">
                   {ui.labels.moq}: {moq}
                 </p>
                 <ul className="mt-4 space-y-2 text-[0.95rem]">
                   {d.points.map((pt) => (
                     <li key={pt} className="flex gap-3">
-                      <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-[var(--color-olive)]" />
+                      <span aria-hidden className="mt-[0.7em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
                       {pt}
                     </li>
                   ))}
@@ -199,7 +199,7 @@ export default async function HomePage({ params }: LangParams) {
         <ul className="mt-12 grid border-t border-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
           {p.applications.items.map((a, i) => (
             <li key={a.title} className="border-b border-[var(--color-line)] py-8 sm:pe-10">
-              <p className="text-sm font-semibold text-[var(--color-olive)]">0{i + 1}</p>
+              <p className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</p>
               <h3 className="mt-2 text-[1.2rem] font-semibold">{a.title}</h3>
               <p className="mt-2 text-[0.95rem] text-[var(--color-muted)]">{a.text}</p>
             </li>

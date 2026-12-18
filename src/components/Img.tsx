@@ -1,12 +1,12 @@
+import Image from 'next/image';
 import manifest from '@/content/image-manifest.json';
 
-type Entry = { w: number; h: number; small?: string };
+type Entry = { w: number; h: number };
 const MANIFEST = manifest as Record<string, Entry>;
 
 /**
- * Plain <img> with intrinsic width/height (no layout shift), a 640px variant via srcset,
- * lazy loading by default and `priority` for the LCP image. The site is a static export,
- * so images are pre-optimised (scripts/build-image-variants.py) instead of using next/image.
+ * next/image with intrinsic dimensions from the manifest (no layout shift), AVIF/WebP and
+ * responsive sizes. `priority` only for the page's LCP image.
  */
 export default function Img({
   src,
@@ -21,21 +21,6 @@ export default function Img({
   sizes?: string;
   priority?: boolean;
 }) {
-  const entry = MANIFEST[src];
-  const srcSet = entry?.small ? `${entry.small} 640w, ${src} ${entry.w}w` : undefined;
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={src}
-      srcSet={srcSet}
-      sizes={srcSet ? sizes : undefined}
-      alt={alt}
-      width={entry?.w}
-      height={entry?.h}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : undefined}
-      className={className}
-    />
-  );
+  const e = MANIFEST[src] ?? { w: 1200, h: 1200 };
+  return <Image src={src} alt={alt} width={e.w} height={e.h} sizes={sizes} priority={priority} quality={78} className={className} />;
 }

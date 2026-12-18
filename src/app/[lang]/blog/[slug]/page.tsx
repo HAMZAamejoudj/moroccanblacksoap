@@ -138,7 +138,7 @@ export default async function ArticlePage({ params }: Params) {
               </section>
             ) : null}
 
-            <aside className="mt-16 rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-8 md:p-10">
+            <aside className="mt-16 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-8 md:p-10">
               <h2 className="display text-[1.9rem]">{a.cta.title}</h2>
               <p className="mt-3 text-[var(--color-muted)]">{a.cta.text}</p>
               <Link href={href(a.cta.href, lang)} className="btn btn-primary mt-6">

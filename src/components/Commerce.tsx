@@ -8,8 +8,8 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
     <ol className={`grid gap-8 sm:grid-cols-2 ${steps.length > 5 ? 'lg:grid-cols-6' : 'lg:grid-cols-5'}`}>
       {steps.map((s, i) => (
         <li key={s.title} className="relative border-t border-[var(--color-ink)] pt-5">
-          <span aria-hidden className="absolute -top-[5px] start-0 size-2.5 rounded-full bg-[var(--color-olive)]" />
-          <span className="text-sm font-semibold text-[var(--color-olive)]">0{i + 1}</span>
+          <span aria-hidden className="absolute -top-[5px] start-0 size-2.5 rounded-full bg-[var(--color-accent)]" />
+          <span className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</span>
           <p className="mt-2 font-semibold">{s.title}</p>
           <p className="mt-1.5 text-[0.93rem] text-[var(--color-muted)]">{s.text}</p>
         </li>
@@ -37,7 +37,7 @@ export function DocumentsList({ ui }: { ui: UI }) {
   return (
     <ul className="grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2">
       {(['coa', 'sds', 'spec', 'origin'] as const).map((k) => (
-        <li key={k} className="bg-[var(--color-paper)] p-6">
+        <li key={k} className="bg-[var(--color-surface)] p-6">
           <p className="font-semibold">{ui.docs[k]}</p>
           <p className="mt-1.5 text-[0.93rem] text-[var(--color-muted)]">{ui.docs[`${k}Desc` as const]}</p>
         </li>
@@ -69,7 +69,7 @@ export function QuoteSection({
 }) {
   return (
     <section id={id} className="container-site mt-24 scroll-mt-28" aria-labelledby={`${id}-h`}>
-      <div className="grid gap-10 rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-6 md:p-12 lg:grid-cols-12">
+      <div className="grid gap-10 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <h2 id={`${id}-h`} className="display text-[2.1rem]">{title}</h2>
           <p className="mt-4 text-[var(--color-muted)]">{text}</p>

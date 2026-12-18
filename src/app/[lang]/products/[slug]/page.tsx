@@ -61,7 +61,7 @@ function Dashes({ items, lang }: { items: string[]; lang: ReturnType<typeof asLo
     <ul className="space-y-2.5">
       {items.map((it) => (
         <li key={it} className="flex gap-3">
-          <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-[var(--color-olive)]" />
+          <span aria-hidden className="mt-[0.8em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
           <span>
             <Inline text={it} lang={lang} />
           </span>
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: Params) {
       {/* Two-column presentation: gallery / commercial summary */}
       <section className="container-site grid gap-10 pt-8 lg:grid-cols-12 lg:gap-14">
         <div className="lg:col-span-7">
-          <div className="aspect-square overflow-hidden rounded-sm bg-[var(--color-paper)]">
+          <div className="aspect-square overflow-hidden rounded-sm bg-[var(--color-surface)]">
             <Img src={c.image} alt={pc.imageAlt} priority sizes="(min-width: 1024px) 55vw, 100vw" className="img-cover" />
           </div>
           <div className="mt-4 grid grid-cols-2 gap-4">
@@ -208,7 +208,7 @@ export default async function ProductPage({ params }: Params) {
           <ol className="space-y-4">
             {pc.usage.map((s, i) => (
               <li key={s} className="grid grid-cols-[2.5rem_1fr] gap-2">
-                <span className="display text-[1.5rem] leading-none text-[var(--color-olive)]">{i + 1}</span>
+                <span className="display text-[1.5rem] leading-none text-[var(--color-accent)]">{i + 1}</span>
                 <span>{s}</span>
               </li>
             ))}
@@ -259,7 +259,7 @@ export default async function ProductPage({ params }: Params) {
 
       {/* Quotation */}
       <section id="quote" className="container-site mt-16 scroll-mt-28" aria-labelledby="quote-h">
-        <div className="grid gap-10 rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-6 md:p-12 lg:grid-cols-12">
+        <div className="grid gap-10 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="quote-h" className="display text-[2rem]">{ui.product.askQuote}</h2>
             <p className="mt-4 text-[var(--color-muted)]">{ui.product.askQuoteText}</p>

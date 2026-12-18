@@ -104,13 +104,13 @@ export default async function ProductsPage({ params }: LangParams) {
               [ui.labels.documents, f.docs],
             ].map(([k, v]) => (
               <div key={k} className="grid gap-2 border-b border-[var(--color-line)] py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-olive)]">{k}</dt>
+                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{k}</dt>
                 <dd className="text-[0.98rem]">{v}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="self-end rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-8 md:p-10">
+        <div className="self-end rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-8 md:p-10">
           <h2 className="display text-[1.9rem]">{p.serviceTitle}</h2>
           <p className="mt-4 text-[var(--color-muted)]">
             <Inline text={p.serviceText} lang={lang} />

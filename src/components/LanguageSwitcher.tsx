@@ -35,13 +35,13 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
         aria-haspopup="true"
         aria-label={`${label}: ${LOCALE_META[lang].label}`}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-sand)]"
+        className="flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-[var(--color-ink)] hover:bg-[var(--color-tint)]"
       >
         <Globe aria-hidden className="size-4" strokeWidth={1.6} />
         {LOCALE_META[lang].short}
       </button>
       {open ? (
-        <ul className="absolute end-0 top-12 z-50 min-w-44 overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-paper)] py-1 shadow-lg shadow-black/5">
+        <ul className="absolute end-0 top-12 z-50 min-w-44 overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] py-1 shadow-lg shadow-black/5">
           {LOCALES.map((l) => (
             <li key={l}>
               <Link
@@ -50,8 +50,8 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
                 lang={LOCALE_META[l].htmlLang}
                 aria-current={l === lang ? 'true' : undefined}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-between gap-4 px-4 py-2.5 text-sm hover:bg-[var(--color-stone)] ${
-                  l === lang ? 'font-bold text-[var(--color-olive-deep)]' : 'text-[var(--color-ink)]'
+                className={`flex items-center justify-between gap-4 px-4 py-2.5 text-sm hover:bg-[var(--color-bg)] ${
+                  l === lang ? 'font-bold text-[var(--color-night)]' : 'text-[var(--color-ink)]'
                 }`}
               >
                 <span>{LOCALE_META[l].label}</span>

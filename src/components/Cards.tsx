@@ -26,7 +26,7 @@ export function ProductCard({
 }) {
   return (
     <article className="group relative flex flex-col">
-      <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[var(--color-paper)]">
+      <div className="aspect-[4/5] overflow-hidden rounded-sm bg-[var(--color-surface)]">
         <Img
           src={image}
           alt={imageAlt}
@@ -42,8 +42,8 @@ export function ProductCard({
           </Link>
         </h3>
         <p className="mt-2 text-[0.88rem] text-[var(--color-muted)] sm:text-[0.95rem]">{tagline}</p>
-        {meta ? <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-olive)]">{meta}</p> : null}
-        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-olive-deep)]">
+        {meta ? <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{meta}</p> : null}
+        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-night)]">
           {cta}
           <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
         </span>
@@ -75,7 +75,7 @@ export function ArticleCard({
 }) {
   return (
     <article className="group relative flex flex-col">
-      <div className="aspect-[16/9] overflow-hidden rounded-sm bg-[var(--color-sand)]">
+      <div className="aspect-[16/9] overflow-hidden rounded-sm bg-[var(--color-tint)]">
         <Img
           src={image}
           alt={imageAlt}
@@ -83,7 +83,7 @@ export function ArticleCard({
           className="img-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
         />
       </div>
-      <p className="mt-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-olive)]">
+      <p className="mt-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
         <span>{category}</span>
         <span aria-hidden className="h-px w-5 bg-[var(--color-line)]" />
         <span className="font-semibold normal-case tracking-normal text-[var(--color-muted)]">{minutes}</span>
@@ -94,7 +94,7 @@ export function ArticleCard({
         </Link>
       </h3>
       <p className="mt-3 text-[0.95rem] text-[var(--color-muted)]">{excerpt}</p>
-      <span className="mt-4 text-sm font-semibold text-[var(--color-olive-deep)] underline decoration-[var(--color-line)] underline-offset-4">
+      <span className="mt-4 text-sm font-semibold text-[var(--color-night)] underline decoration-[var(--color-line)] underline-offset-4">
         {cta}
       </span>
     </article>

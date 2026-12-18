@@ -63,7 +63,7 @@ export default async function AboutPage({ params }: LangParams) {
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {p.quality.map((q, i) => (
             <li key={q} className="border-t border-[var(--color-ink)] pt-5">
-              <span className="display text-[2.2rem] leading-none text-[var(--color-olive)]">0{i + 1}</span>
+              <span className="display text-[2.2rem] leading-none text-[var(--color-accent)]">0{i + 1}</span>
               <p className="mt-3 text-[0.95rem]">{q}</p>
             </li>
           ))}
@@ -85,7 +85,7 @@ export default async function AboutPage({ params }: LangParams) {
             ))}
           </ul>
         </div>
-        <aside className="self-start rounded-sm border border-[var(--color-line)] bg-[var(--color-paper)] p-8 lg:col-span-5 lg:col-start-8">
+        <aside className="self-start rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-8 lg:col-span-5 lg:col-start-8">
           <h2 className="display text-[1.8rem]">{p.contactTitle}</h2>
           <dl className="mt-6 space-y-4 text-[0.95rem]">
             <div><dt className="font-semibold">{ui.siteName}</dt><dd className="text-[var(--color-muted)]">{ui.footer.operatedBy}</dd></div>
