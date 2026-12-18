@@ -11,6 +11,9 @@ import a7 from './articles/bulk-vs-retail-ready-black-soap';
 import a8 from './articles/private-label-black-soap-launch-guide';
 import a9 from './articles/hammam-products-for-professional-spas';
 import a10 from './articles/black-soap-quality-documentation-guide';
+import d1 from './articles/how-to-recognise-authentic-moroccan-black-soap';
+import d2 from './articles/hammam-ritual-step-by-step-for-spas';
+import d3 from './articles/private-label-black-soap-sample-to-first-order';
 
-const content = { ui, pages, products, articles: [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10] };
+const content = { ui, pages, products, articles: [a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, d1, d2, d3] };
 export default content;

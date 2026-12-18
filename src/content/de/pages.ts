@@ -2,39 +2,35 @@ import type { Pages } from '../en/pages';
 
 const pages: Pages = {
   "home": {
-    "metaTitle": "Marokkanische schwarze Seife Großhandel & Private Label",
-    "metaDescription": "Marokkanische schwarze Seife (savon beldi) für Hamams, Spas und Kosmetikmarken: Großhandel ab 5 kg, Private Label ab 50 Stück, Unterlagen auf Anfrage.",
+    "metaTitle": "Marokkanische schwarze Seife: Großhandel & Private Label",
+    "metaDescription": "Authentische marokkanische schwarze Seife (savon beldi) für Hamams, Spas und Marken. Großhandel ab 5 kg, Private Label ab 50–100 Stück, CoA und SDB.",
     "eyebrow": "Die Kunst des marokkanischen Hamams",
-    "h1": "Authentische marokkanische schwarze Seife für Ihr Unternehmen.",
-    "lead": "Traditionelle Beldi-Seife für professionelle Hamams, Spas, Kosmetikmarken, Großhändler und Private-Label-Kollektionen – vorbereitet, dokumentiert und versandt aus Marrakesch.",
-    "heroImageAlt": "Glänzende schwarze Beldi-Seifenpaste tropft von einem Holzlöffel in einen Tiegel, beleuchtet von einer marokkanischen Laterne",
-    "heroCaption": "Beldi-Seifenpaste – Olivenöl und Oliven, gereift zu einem weichen Gel.",
+    "h1": "Authentische marokkanische schwarze Seife – Großhandel & Private Label",
+    "lead": "Traditionelle Beldi-Seife für Hamams, Spas, Kosmetikmarken und Distributoren – vorbereitet, dokumentiert und versandt aus Marrakesch.",
+    "heroImageAlt": "Nahaufnahme glänzender marokkanischer schwarzer Seifenpaste mit goldenen Schlieren",
+    "heroCaption": "Schwarze Seifenpaste mit Eukalyptus, fotografiert in unserem Lager in Marrakesch.",
     "trust": [
       {
-        "title": "Aus Marokko",
-        "text": "Traditionelle Beldi-Paste aus Oliven"
+        "title": "Mindestmenge ab 5 kg",
+        "text": "Seifenpaste als lose Ware"
       },
       {
-        "title": "Großhandel",
-        "text": "Ab 5 kg"
+        "title": "CoA & SDB je Charge",
+        "text": "Dazu INCI-Datenblatt und Ursprungszeugnis"
       },
       {
-        "title": "Private Label",
-        "text": "Ab 50 Stück"
+        "title": "Private Label ab 50–100 Stück",
+        "text": "Ihr Etikett auf unseren Tiegeln"
       },
       {
-        "title": "Unterlagen",
-        "text": "CoA, SDB, INCI-Datenblatt"
-      },
-      {
-        "title": "Internationaler Versand",
-        "text": "Luft- und Seefracht"
+        "title": "Weltweiter Versand",
+        "text": "Kurier, Luft- und Seefracht"
       }
     ],
     "collection": {
-      "eyebrow": "Die Kollektion",
-      "title": "Fünf schwarze Seifen und ein individueller Service",
-      "text": "Eine traditionelle Olivenbasis, fünf fertige Seifen und ein Entwicklungsservice für Marken, die ihre eigene Rezeptur benötigen."
+      "eyebrow": "Das Sortiment",
+      "title": "Acht schwarze Seifen und ein Rezepturservice",
+      "text": "Eine traditionelle Basis aus Oliven, acht fertige Seifen – klassisch, mit Duft und angereichert – und ein Entwicklungsservice für Marken, die eine eigene Rezeptur benötigen."
     },
     "ritual": {
       "eyebrow": "Das Ritual",
@@ -43,20 +39,20 @@ const pages: Pages = {
       "imageAlt": "Therapeutin trägt schwarze Seife bei einer Kundin auf, die auf einer beheizten Marmorplatte im Hamam liegt",
       "steps": [
         {
-          "title": "Aufwärmen",
-          "text": "Der Körper wärmt sich zehn bis fünfzehn Minuten im Dampfbad auf, bis die Haut feucht und geschmeidig ist."
+          "title": "Haut erwärmen",
+          "text": "Zehn bis fünfzehn Minuten im Dampfbad oder unter einer warmen Dusche, bis die Haut feucht und geschmeidig ist."
         },
         {
-          "title": "Reinigen",
-          "text": "Eine dünne Schicht schwarze Seife wird auf dem Körper verteilt und einige Minuten in der warmen, feuchten Luft belassen."
+          "title": "5–10 Minuten einwirken lassen",
+          "text": "Eine dünne Schicht schwarze Seife auf die feuchte Haut auftragen und einwirken lassen, solange die Luft warm und feucht bleibt."
         },
         {
           "title": "Abspülen",
-          "text": "Die Seife wird mit warmem Wasser vollständig abgespült – zurück bleibt saubere, geschmeidige Haut."
+          "text": "Die Seife wird vollständig mit warmem Wasser abgespült."
         },
         {
-          "title": "Peeling",
-          "text": "Der Kessa-Handschuh wird mit festen, langen Zügen geführt. Der Handschuh – nicht die Seife – entfernt die gelösten Hautschüppchen."
+          "title": "Kessa-Handschuh",
+          "text": "Lange, kräftige Striche mit dem Kessa-Handschuh – das Peeling übernimmt der Handschuh, nicht die Seife."
         }
       ],
       "note": "Verzichten Sie auf das Peeling bei gereizter, verletzter oder sonnenverbrannter Haut, und passen Sie den Druck an jeden Gast an.",
@@ -163,11 +159,11 @@ const pages: Pages = {
       "items": [
         {
           "q": "Welche schwarzen Seifen liefern Sie?",
-          "a": "Natürliche Beldi-Seife, Eukalyptus, Arganöl, Rose und Orangenblüte sowie schwarze Seife mit Rhassoul-Tonerde – dazu individuelle Rezepturen für Private Label. Siehe [alle Produkte](/products)."
+          "a": "Natur-Beldi, Klassisch Grün, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila – dazu individuelle Rezepturen für Private Label. Siehe [alle Produkte](/products)."
         },
         {
           "q": "Wie hoch ist die Mindestbestellmenge?",
-          "a": "Seife als lose Ware ab 5 kg. Private Label ab 50 Stück in unseren Standardtiegeln; individuelle Verpackung ab 100 Stück; individuelle Rezepturen werden projektbezogen kalkuliert."
+          "a": "Großhandel beginnt ab 5 kg Seife. Private Label beginnt je nach Tiegel und Etikett ab 50–100 Stück; individuelle Rezepturen werden projektbezogen kalkuliert."
         },
         {
           "q": "Welche Verpackungen gibt es?",
@@ -175,7 +171,11 @@ const pages: Pages = {
         },
         {
           "q": "Kann ich zuerst Muster erhalten?",
-          "a": "Ja. Muster mit 250–500 g sind auf Anfrage erhältlich; die Konditionen werden mit Ihrem Angebot bestätigt."
+          "a": "Ja, Muster sind auf Anfrage erhältlich; Größe und Konditionen werden mit Ihrem Angebot bestätigt."
+        },
+        {
+          "q": "Kann ich mehrere Seifen in einer Bestellung kombinieren?",
+          "a": "Ja. Sie können alle unsere Seifen – zum Beispiel Natur, Grün, Eukalyptus, Aker Fassi und Nila – in einer Sendung kombinieren. Jede Seife wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
         },
         {
           "q": "Welche Unterlagen stellen Sie bereit?",
@@ -190,52 +190,83 @@ const pages: Pages = {
     "finalCta": {
       "title": "Sagen Sie uns, was Sie brauchen. Wir antworten mit einem klaren Angebot.",
       "text": "Produkt, Menge, Verpackung und Bestimmungsort genügen für den Anfang. Wir antworten aus Marrakesch, in der Regel innerhalb von 1–2 Werktagen."
+    },
+    "sourcing": {
+      "eyebrow": "Vom Olivenhain bis zum Export",
+      "title": "Wie jede Charge zu Ihnen gelangt",
+      "text": "Kurze, nachvollziehbare Schritte – jede Charge behält ihre Nummer von der Werkstatt bis in Ihr Lager.",
+      "steps": [
+        {
+          "title": "Olivenhaine",
+          "text": "Olivenöl und Oliventrester aus marokkanischen Oliven bilden die Basis jeder Seife."
+        },
+        {
+          "title": "Kooperativen",
+          "text": "Partnerwerkstätten und Kooperativen stellen die Paste auf traditionelle Weise her, langsam verseift und gereift."
+        },
+        {
+          "title": "Prüfung in Marrakesch",
+          "text": "Von jeder Charge wird eine Probe genommen; sie wird nummeriert und in Farbe, Textur und Geruch mit unserer Referenz verglichen."
+        },
+        {
+          "title": "Export",
+          "text": "Verpackt in versiegelten Behältern mit CoA, SDB und Exportunterlagen, dann versandt per Kurier, Luft- oder Seefracht."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Großhandelspreise",
+      "title": "Großhandelspreise und Verpackung",
+      "text": "Die Preise gelten pro Kilogramm und hängen von Variante, Verpackung und Lieferbedingungen ab.",
+      "headers": {
+        "quantity": "Menge",
+        "price": "Preis pro kg (USD)",
+        "packaging": "Verpackung"
+      },
+      "packaging": [
+        "HDPE-Beutel, verkaufsfertig",
+        "Verkaufsschachteln oder Kartons",
+        "Großkartons à 25–50 kg",
+        "Flexible Großgebinde"
+      ],
+      "customQuote": "Individuelles Angebot",
+      "note": "Muster sind erhältlich, bevor Sie sich für eine Mengenstaffel entscheiden. Nennen Sie uns das Bestimmungsland, und wir kalkulieren FOB, CIF oder DDP.",
+      "packagingTitle": "So wird verpackt",
+      "packagingItems": [
+        "Lebensmittelechte HDPE-Eimer und -Beutel für Hersteller",
+        "Packungen à 1–5 kg für Boutiquen und Onlineshops",
+        "Kartons à 25–50 kg für Großhandel und Spa-Nachfüllung",
+        "Vollständig gebrandete Tiegel und Etiketten für Private Label"
+      ]
+    },
+    "privateLabelShowcase": {
+      "eyebrow": "Private Label",
+      "title": "Unsere Seife, Ihre Marke",
+      "text": "Wählen Sie eine Seife und einen Tiegel; wir füllen ab, bringen Ihr Etikett an und versenden mit Chargenunterlagen.",
+      "before": "Vorher – unsere Standardtiegel",
+      "after": "Nachher – Ihr Etikett",
+      "beforeAlt": "Reihe gefüllter Tiegel mit schwarzer Seife vor der Etikettierung",
+      "afterAlt": "Private-Label-Tiegel mit schwarzer Seife und farbigen Etiketten"
+    },
+    "documents": {
+      "eyebrow": "Unterlagen & Qualität",
+      "title": "Was jede Charge begleitet",
+      "text": "Jede Charge wird nummeriert und vor dem Verpacken mit unserer Referenz verglichen. Diese Unterlagen sind für jede Bestellung erhältlich:",
+      "button": "Datenblatt anfordern"
     }
   },
   "products": {
     "metaTitle": "Marokkanische schwarze Seife: Sortiment für den Großhandel",
-    "metaDescription": "Fünf marokkanische schwarze Seifen – natur, Eukalyptus, Arganöl, Rose & Orangenblüte, Rhassoul – plus eigene Rezepturen. Ab 5 kg, Private Label ab 50 Stück.",
+    "metaDescription": "Acht marokkanische schwarze Seifen – Natur, Grün, Eukalyptus, Rose, Argan, Rhassoul, Aker Fassi, Nila – plus eigene Rezepturen. Großhandel ab 5 kg.",
     "eyebrow": "Produkte",
     "title": "Die Kollektion marokkanischer schwarzer Seife",
-    "lead": "Jede Seife basiert auf derselben traditionellen Beldi-Paste aus Oliven. Sie unterscheiden sich durch eine einzige Zugabe – einen Duft, ein Öl oder eine Tonerde –, sodass Sie nach Einsatzzweck, Positionierung und Markt wählen können.",
+    "lead": "Jede Seife basiert auf derselben traditionellen Beldi-Paste aus Oliven. Sie unterscheiden sich durch eine einzige Zugabe – einen Duft, ein Öl, eine Tonerde oder eine traditionelle Farbe –, sodass Sie nach Einsatzzweck, Positionierung und Markt wählen können.",
     "compareTitle": "Das Sortiment im Vergleich",
     "compareHead": [
       "Seife",
-      "Zugabe",
-      "Duft",
+      "Familie",
+      "Hauptzutat",
       "Besonders geeignet für"
-    ],
-    "compareRows": [
-      [
-        "Natürliche Beldi-Seife",
-        "Keine",
-        "Mild nach Olive",
-        "Traditionelles Hamam, Hersteller, parfümfreie Sortimente"
-      ],
-      [
-        "Schwarze Seife mit Eukalyptus",
-        "Ätherisches Eukalyptusöl",
-        "Frisch, kampferartig",
-        "Dampfbäder, „frische“ Spa-Behandlungen"
-      ],
-      [
-        "Schwarze Seife mit Arganöl",
-        "Arganöl",
-        "Olive, leicht nussige Note",
-        "Premium-Einzelhandel, Geschenksets"
-      ],
-      [
-        "Rose und Orangenblüte",
-        "Blumiger Duft",
-        "Rose, Orangenblüte",
-        "Geschenke, Boutiquen, saisonale Sortimente"
-      ],
-      [
-        "Schwarze Seife mit Rhassoul",
-        "Rhassoul-Tonerde",
-        "Olive und mineralisch",
-        "Tonerde-Rituale, mineralische Sortimente"
-      ]
     ],
     "serviceTitle": "Sie suchen etwas anderes?",
     "serviceText": "Unser Service für individuelle Rezepturen passt die Beldi-Basis an Ihr Briefing für Private Label an.",
@@ -510,7 +541,7 @@ const pages: Pages = {
       },
       {
         "title": "Muster",
-        "text": "Prüfen Sie bei Bedarf Textur und Duft anhand von Mustern mit 250–500 g."
+        "text": "Prüfen Sie bei Bedarf zuerst Textur und Duft anhand von Mustern."
       },
       {
         "title": "Vorbereitung",
@@ -521,7 +552,7 @@ const pages: Pages = {
         "text": "Expresskurier, Luft- oder Seefracht, mit Chargenunterlagen."
       }
     ],
-    "pricesTitle": "Richtpreise für den Großhandel",
+    "pricesTitle": "Großhandelspreise",
     "pricesHead": [
       "Menge",
       "Richtpreis (USD/kg)"
@@ -733,7 +764,7 @@ const pages: Pages = {
     "metaDescription": "Unser Team in Marrakesch ist auf ein Produkt spezialisiert: marokkanische schwarze Seife für Hamams, Spas und Marken. So beziehen, prüfen und versenden wir.",
     "eyebrow": "Über uns",
     "h1": "Ein Team in Marrakesch, das sich der marokkanischen schwarzen Seife widmet",
-    "lead": "Wir sind auf ein traditionelles Produkt spezialisiert – Beldi-Seife – und beliefern damit Hamams, Spas, Kosmetikmarken, Händler und Distributoren im Ausland. Diese Website wird von Moroccan Organica betrieben.",
+    "lead": "Wir sind auf ein traditionelles Produkt spezialisiert – Beldi-Seife – und beliefern damit Hamams, Spas, Kosmetikmarken, Händler und Distributoren im Ausland. Moroccan Black Soap ist eine Marke von Moroccan Organica.",
     "heroImageAlt": "Dampferfülltes traditionelles Hamam mit grünen Zellige-Fliesen, einer Kupferschale und schwarzer Seife",
     "storyTitle": "Warum schwarze Seife",
     "story": [
@@ -797,7 +828,7 @@ const pages: Pages = {
           },
           {
             "q": "Welche Rezepturen bieten Sie an?",
-            "a": "Natürliche Beldi-Seife, Eukalyptus, Arganöl, Rose und Orangenblüte sowie Rhassoul-Tonerde – dazu individuelle Rezepturen für Private Label."
+            "a": "Natur-Beldi, Klassisch Grün, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila – dazu individuelle Rezepturen für Private Label."
           },
           {
             "q": "Wie lange ist sie haltbar?",
@@ -814,11 +845,11 @@ const pages: Pages = {
           },
           {
             "q": "Wie hoch ist die Mindestmenge für Private Label?",
-            "a": "50 Stück für Tiegel zum Etikettieren, 100 Stück für individuelle Verpackung; individuelle Rezepturen werden projektbezogen kalkuliert (in der Regel 200–500 Stück)."
+            "a": "Ab 50–100 Stück: 50 für sofort etikettierbare Tiegel, 100 für individuelle Verpackung; individuelle Rezepturen werden projektbezogen kalkuliert (in der Regel 200–500 Stück)."
           },
           {
             "q": "Kann ich verschiedene Seifen in einer Bestellung kombinieren?",
-            "a": "Ja. Jede Seife wird separat verpackt und etikettiert, mit eigener Chargennummer."
+            "a": "Ja. Kombinieren Sie alle unsere acht Seifen – einschließlich der neuen grünen Seife sowie Aker Fassi und Nila – in einer Sendung. Jede wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
           },
           {
             "q": "Veröffentlichen Sie Preise?",
@@ -826,7 +857,7 @@ const pages: Pages = {
           },
           {
             "q": "Kann ich Muster erhalten?",
-            "a": "Ja, Muster mit 250–500 g auf Anfrage. Die Konditionen (Kosten und Versand) werden mit Ihrem Angebot bestätigt."
+            "a": "Ja, Muster sind auf Anfrage erhältlich. Größe und Konditionen (Kosten und Versand) werden mit Ihrem Angebot bestätigt."
           }
         ]
       },
@@ -910,7 +941,7 @@ const pages: Pages = {
       "quality": "Qualität & Werbeaussagen"
     },
     "guideTitle": "Marokkanische schwarze Seife im Großhandel: der B2B-Leitfaden",
-    "guideText": "Unser Überblick für Spas, Marken und Distributoren, die Beldi-Seife in größeren Mengen einkaufen."
+    "guideText": "Unser Überblick für Spas, Marken und Distributoren, die Beldi-Seife in größeren Mengen einkaufen – hier starten."
   },
   "privacy": {
     "metaTitle": "Datenschutzerklärung",

@@ -1,79 +1,146 @@
 import type { ProductContent } from '../types';
 
+/*
+ * Contenu produit en français (référence : en/products.ts). Les valeurs commençant par « TODO(HAMZA): » sont
+ * des informations à confirmer par le propriétaire : affichées en pastille sur les préversions, remplacées par
+ * un texte neutre « sur demande » en production.
+ */
+
+const MOQ = "Dès 5 kg (en gros) · dès 50–100 pièces (marque blanche)";
+const PACK = "Seaux de 2, 5, 10 et 25 kg · pots de 100 g, 200 g, 250 g, 500 g et 1 kg";
+const BASE = "Huile d’olive et pulpe d’olive, saponifiées à l’hydroxyde de potassium (savon mou au potassium)";
+const INCI = "TODO(HAMZA): déclaration INCI tirée de la fiche technique";
+const SHELF = "TODO(HAMZA): durée de conservation / durée d’utilisation après ouverture tirée de la fiche technique";
+
 const products: ProductContent[] = [
   {
     slug: 'natural-beldi-soap',
     name: "Savon beldi naturel",
     tagline: "La qualité de référence : pâte de savon à l’olive, sans parfum ajouté.",
     intro:
-      "Notre savon noir marocain traditionnel, non parfumé — la qualité que hammams et formulateurs utilisent comme référence. Une pâte de savon à l’olive, sombre, à l’odeur naturelle douce, livrée en seaux en vrac dès 5 kg ou en pots pour la vente au détail et la marque blanche.",
+      "Savon noir marocain traditionnel, non parfumé — la qualité que hammams et formulateurs utilisent comme référence. Livré en seaux dès 5 kg ou en pots pour la vente au détail et la marque blanche.",
     metaTitle: "Savon beldi naturel en gros | Savon noir sans parfum",
     metaDescription:
-      "Savon noir marocain traditionnel sans parfum (savon beldi) en seaux dès 5 kg et en pots marque blanche dès 50 pièces. COA, FDS et fiche INCI sur demande.",
-    imageAlt: "Pot de savon beldi naturel, pâte de savon sombre à l’olive, avec olives vertes et feuilles d’olivier",
+      "Savon noir marocain sans parfum (savon beldi) pour hammams, spas et formulateurs. Seaux dès 5 kg, marque blanche dès 50–100 pièces, COA et FDS.",
+    imageAlt: "Pot de savon beldi naturel de Moroccan Black Soap, pâte de savon sombre à l’olive, avec des olives vertes",
     galleryAlts: [
-      "Pâte de savon beldi prélevée dans un pot avec une cuillère en bois, montrant sa texture brillante, proche du miel",
+      "Pâte de savon beldi prélevée dans un pot avec une cuillère en bois, montrant sa texture brillante",
       "Olives noires, huile d’olive et pâte de savon noir dans des bols en terre cuite sur une table en bois",
     ],
+    tags: ["Nettoyant", "Douceur", "Sans parfum"],
     overview: [
-      "Le savon beldi naturel est le savon noir marocain dans sa forme la plus simple : huile d’olive et pulpe d’olive saponifiées en un savon mou au potassium, puis affinées jusqu’à obtenir une pâte épaisse et facile à étaler. Rien n’est ajouté pour le parfum ou la couleur ; la teinte brun foncé et l’odeur douce, légèrement végétale, proviennent des olives elles-mêmes.",
-      "Sans parfum, c’est la qualité que nous recommandons lorsque vous avez besoin d’une base neutre : un hammam qui souhaite l’expérience traditionnelle, un formulateur qui prévoit d’ajouter ses propres actifs, ou un revendeur qui veut un savon noir « original » à côté des versions parfumées.",
-      "Il se comporte au hammam comme un vrai savon beldi : il s’étale facilement sur une peau chaude et humide, mousse peu et se rince proprement, laissant la peau prête pour le gant kessa.",
+      "Le savon beldi naturel est le savon noir marocain dans sa forme la plus simple : huile d’olive et pulpe d’olive saponifiées en un savon mou au potassium, puis laissées à maturer jusqu’à obtenir une pâte épaisse et facile à étaler.",
+      "Rien n’est ajouté pour le parfum ou la couleur. La teinte sombre et l’odeur douce, légèrement végétale, proviennent des olives elles-mêmes.",
+      "C’est la qualité à choisir lorsque vous avez besoin d’une base neutre : un hammam qui souhaite l’expérience traditionnelle, un formulateur qui ajoute ses propres ingrédients, ou un revendeur qui veut un « original » à côté des versions parfumées.",
     ],
-    identity: [
-      { label: "Type de produit", value: "Pâte de savon mou au potassium (savon noir marocain, savon beldi)" },
-      { label: "Base", value: "Huile d’olive et pulpe d’olive, saponifiées à l’hydroxyde de potassium (entièrement réagi dans le savon fini)" },
-      { label: "Ingrédients ajoutés", value: "Aucun — ni parfum, ni colorant, ni huile essentielle" },
-      { label: "Déclaration INCI", value: "Indiquée sur la fiche technique fournie avec votre devis" },
+    keyPoints: [
+      "Savon traditionnel au potassium à l’huile d’olive, en pâte souple",
+      "Sans parfum, colorant ni huile essentielle ajoutés",
+      "S’étale facilement sur une peau chaude et humide et se rince proprement",
+      "Base de tous les autres savons de notre gamme",
     ],
-    character: [
-      { label: "Texture", value: "Pâte-gel épaisse et lisse ; s’assouplit rapidement à l’eau chaude" },
-      { label: "Aspect", value: "Brun ambré foncé à presque noir, légèrement brillant" },
-      { label: "Parfum", value: "Odeur naturelle d’olive, douce, sans parfum ajouté" },
-      { label: "Mousse", value: "Faible — caractéristique du savon beldi traditionnel" },
-    ],
-    difference:
-      "Tous les autres savons de notre gamme partent de cette même base à l’olive. Le savon beldi naturel est la version sans ajout : choisissez-le si vous recherchez le profil sensoriel traditionnel, si vos clients ou vos praticiens préfèrent les produits sans parfum, ou si vous comptez personnaliser le savon vous-même.",
-    traditional:
-      "Dans les foyers marocains comme dans les hammams publics, le savon noir nature s’applique après que le corps s’est réchauffé dans la salle de vapeur ; on le laisse poser quelques minutes, on rince, puis on frotte énergiquement au gant kessa. C’est le savon que la plupart des Marocains reconnaissent comme le « sabon beldi ».",
-    applications: [
-      "Savon cabine pour les soins traditionnels de hammam et de bain de vapeur",
-      "Base pour gels douche, gommages ou coffrets hammam dans votre propre formulation (sous réserve de votre évaluation de la sécurité)",
-      "Produit de référence « original » sans parfum dans une gamme de vente au détail ou e-commerce",
-      "Rituels spa en hôtel ou riad, pour une clientèle susceptible d’être sensible aux parfums",
-    ],
+    idealFor: ["Hammams traditionnels et salles de vapeur", "Formulateurs et marques de cosmétiques", "Gammes de vente au détail sans parfum", "Spas d’hôtels et de riads"],
     usage: [
-      "Réchauffez et humidifiez la peau, idéalement après 10–15 minutes en salle de vapeur ou sous une douche chaude.",
-      "Appliquez une fine couche de savon sur le corps avec les mains, en évitant les yeux.",
-      "Laissez poser quelques minutes tant que la peau reste chaude et humide.",
-      "Rincez abondamment à l’eau chaude, puis exfoliez au gant kessa si vous le souhaitez.",
-      "Rincez de nouveau et appliquez une huile ou un soin hydratant pour le corps.",
+      "Réchauffez la peau 10–15 minutes en salle de vapeur ou sous une douche chaude.",
+      "Appliquez une fine couche sur la peau humide, en évitant les yeux ; laissez poser quelques minutes (généralement 5–10).",
+      "Rincez abondamment à l’eau chaude.",
+      "Exfoliez au gant kessa si vous le souhaitez, rincez de nouveau et hydratez.",
     ],
     precautions: [
-      "Usage externe uniquement. Éviter le contact avec les yeux ; en cas de contact, rincer abondamment à l’eau.",
-      "Comme tout vrai savon, il est alcalin. Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil.",
-      "Les personnes à la peau sensible ou réactive doivent d’abord faire un essai sur une petite zone.",
+      "Usage externe uniquement. Éviter les yeux ; en cas de contact, rincer abondamment à l’eau.",
+      "Comme tout vrai savon, il est alcalin : ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil.",
+      "En cas de peau sensible, faire d’abord un essai sur une petite zone.",
       "Tenir hors de portée des enfants.",
     ],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Olive (huile et pulpe) — sans ajout" },
+      { label: "Couleur", value: "Brun ambré foncé à presque noir" },
+      { label: "Parfum", value: "Odeur naturelle d’olive, douce, sans parfum ajouté" },
+      { label: "Texture", value: "Pâte-gel épaisse et lisse ; peu moussante" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
+    ],
+    difference:
+      "Tous les autres savons de notre gamme partent de cette base. Choisissez-le pour le profil sensoriel traditionnel, pour un positionnement sans parfum, ou si vous comptez personnaliser le savon vous-même.",
+    traditional:
+      "Dans les foyers marocains comme dans les hammams publics, le savon noir nature s’applique après que le corps s’est réchauffé dans la vapeur ; on le laisse poser quelques minutes, on rince, puis on frotte énergiquement au gant kessa.",
     bulkFormats: ["Seaux professionnels de 2, 5, 10 et 25 kg", "Cartons de 25–50 kg et fûts pour les volumes conteneur"],
     retailFormats: ["Pots de 100 g, 200 g, 250 g, 500 g et 1 kg", "Sans étiquette pour les reconditionneurs, ou avec votre étiquette en marque blanche"],
-    privateLabel:
-      "Disponible en produit prêt à personnaliser dès 50 pièces sur nos pots standard. Votre étiquette, notre savon : le moyen le plus simple de lancer une ligne en marque blanche.",
+    privateLabel: "Prêt à personnaliser dès 50 pièces sur nos pots standard : votre étiquette, notre savon.",
     storage:
-      "Gardez le couvercle fermé, stockez au frais et au sec, à l’abri de la lumière directe du soleil, et ne laissez jamais d’eau pénétrer dans le contenant — utilisez une spatule propre et sèche. La durée de conservation est indiquée sur la fiche technique.",
+      "Gardez le couvercle fermé, stockez au frais et au sec, à l’abri du soleil, et ne laissez jamais d’eau pénétrer dans le contenant — utilisez une spatule propre et sèche.",
     faq: [
-      {
-        q: "Le savon beldi naturel contient-il un parfum ou une huile essentielle ?",
-        a: "Non. Sa seule odeur provient des matières premières issues de l’olive. Si vous souhaitez une version parfumée, découvrez nos savons à l’eucalyptus, à la rose et fleur d’oranger ou à l’huile d’argan, ou renseignez-vous sur une formulation sur mesure.",
-      },
+      { q: "Le savon beldi naturel contient-il un parfum ?", a: "Non. Sa seule odeur provient des matières premières issues de l’olive." },
       {
         q: "Est-ce la même chose que le savon noir africain ?",
-        a: "Non. Le savon beldi marocain est une pâte molle à l’huile d’olive. Le savon noir d’Afrique de l’Ouest est généralement un savon solide ou friable, fabriqué avec de la cendre de plantain ou de cabosse de cacao et des huiles de palme ou de karité. Notre article [Savon beldi ou savon noir africain](/blog/beldi-soap-vs-african-black-soap) détaille les différences.",
+        a: "Non. Le savon beldi est une pâte molle à l’huile d’olive ; le savon noir d’Afrique de l’Ouest est généralement un pain solide fabriqué avec de la cendre végétale. Voir [Savon beldi ou savon noir africain](/blog/beldi-soap-vs-african-black-soap).",
       },
-      {
-        q: "Quelle est la commande minimum ?",
-        a: "L’approvisionnement en gros commence à 5 kg. Les pots en marque blanche commencent à 50 pièces sur nos conditionnements standard.",
-      },
+      { q: "Quelle est la commande minimum ?", a: "L’approvisionnement en gros commence à 5 kg ; la marque blanche à 50–100 pièces selon le pot et l’étiquette." },
+    ],
+  },
+  {
+    slug: 'green-black-soap',
+    name: "Savon noir vert classique",
+    tagline: "Le savon beldi vert bien connu des hammams marocains, à la note herbacée fraîche.",
+    intro:
+      "Le savon beldi vert classique qu’utilisent de nombreux hammams marocains : la même base à l’olive que notre version naturelle, avec une teinte verte et une note herbacée fraîche que les clients reconnaissent immédiatement.",
+    metaTitle: "Savon noir vert en gros | Savon beldi marocain classique",
+    metaDescription:
+      "Savon noir marocain vert classique pour hammams et revendeurs : base à l’olive, note herbacée fraîche. En gros dès 5 kg, marque blanche dès 50–100 pièces.",
+    imageAlt: "Pâte de savon noir marocain vert classique de Moroccan Black Soap",
+    galleryAlts: ["Gros plan sur une pâte de savon beldi vert", "Savon noir vert dans un décor de hammam"],
+    tags: ["Nettoyant", "Fraîcheur herbacée", "Classique du hammam"],
+    overview: [
+      "Dans de nombreux hammams et souks marocains, le savon noir n’est pas noir du tout, mais vert. C’est la qualité que nous proposons aux acheteurs qui recherchent cet aspect familier.",
+      "Il part du même savon au potassium à l’huile et à la pulpe d’olive que notre savon beldi naturel : la texture, l’usage et le rinçage sont donc identiques. Ce qui change, c’est la couleur et une note herbacée fraîche.",
+      "L’origine de la teinte verte varie selon les producteurs — plantes ou extrait d’eucalyptus, olives vertes, ou colorant cosmétique. Pour votre étiquette et vos allégations, nous indiquons la cause exacte sur la fiche technique avant votre commande.",
+      "Il convient aux hammams qui veulent le savon que leurs clients connaissent du Maroc, et aux gammes de vente au détail qui souhaitent un « beldi vert » reconnaissable à côté de la version naturelle sombre.",
+    ],
+    keyPoints: [
+      "Le savon beldi vert connu des hammams marocains",
+      "Même base à l’olive et même pâte souple que notre version naturelle",
+      "Note herbacée fraîche",
+      "Origine de la couleur documentée sur la fiche technique",
+    ],
+    idealFor: ["Hammams et spas proposant un rituel marocain traditionnel", "Gammes de vente au détail recherchant le savon vert familier", "Coffrets hammam avec gant kessa", "Distributeurs servant les marchés marocain et moyen-oriental"],
+    usage: [
+      "Réchauffez la peau 10–15 minutes en salle de vapeur ou sous une douche chaude.",
+      "Appliquez une fine couche sur la peau humide, en évitant les yeux ; laissez poser quelques minutes (généralement 5–10).",
+      "Rincez abondamment à l’eau chaude.",
+      "Exfoliez au gant kessa si vous le souhaitez, rincez et hydratez.",
+    ],
+    precautions: [
+      "Usage externe uniquement ; éviter les yeux.",
+      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.",
+      "Si la couleur verte provient d’huiles essentielles ou d’extraits, l’étiquette doit mentionner les allergènes à déclarer.",
+      "Tenir hors de portée des enfants.",
+    ],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Origine de la couleur verte", value: "TODO(HAMZA): extrait de plantes ou d’eucalyptus, olives vertes ou colorant cosmétique ?" },
+      { label: "Couleur", value: "Vert olive à vert herbe" },
+      { label: "Parfum", value: "Note herbacée fraîche" },
+      { label: "Texture", value: "Pâte-gel souple, comme la version naturelle" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
+    ],
+    difference:
+      "Par rapport au savon beldi naturel, seules la couleur et la note herbacée changent. Choisissez le vert si vos clients attendent l’aspect classique du savon de hammam marocain ; choisissez le naturel pour une pâte sans parfum et sans modification.",
+    traditional:
+      "Le savon beldi vert se vend dans les souks et s’utilise dans les hammams de quartier partout au Maroc, exactement comme la version sombre : sur la peau chaude, avant le gant kessa.",
+    bulkFormats: ["Seaux professionnels de 2, 5, 10 et 25 kg", "Cartons et fûts pour les volumes plus importants"],
+    retailFormats: ["Pots de 100 g à 1 kg", "Sans étiquette ou avec votre étiquette en marque blanche"],
+    privateLabel: "Prêt à personnaliser dès 50 pièces sur pots standard. Une autre teinte ou un autre parfum relève d’une formulation sur mesure, chiffrée par projet.",
+    storage: "Conservez fermé, au frais et au sec, à l’abri du soleil, pour que la couleur et le parfum restent stables. Utilisez une spatule sèche.",
+    faq: [
+      { q: "Pourquoi ce savon noir est-il vert ?", a: "En raison de l’ingrédient qui le colore. Nous précisons lequel sur la fiche technique avant votre commande." },
+      { q: "Agit-il différemment du savon sombre ?", a: "Non. C’est la même base de savon à l’olive ; seuls la couleur et le parfum diffèrent." },
+      { q: "Puis-je commander le vert et le naturel dans le même envoi ?", a: "Oui. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot." },
     ],
   },
   {
@@ -81,147 +148,63 @@ const products: ProductContent[] = [
     name: "Savon noir à l’eucalyptus",
     tagline: "Pâte beldi à l’olive et huile essentielle d’eucalyptus — le favori des salles de vapeur.",
     intro:
-      "Savon noir marocain traditionnel à l’huile essentielle d’eucalyptus, au parfum frais et camphré qui s’épanouit dans la chaleur du hammam. Un second soin très apprécié des spas qui proposent déjà la version naturelle.",
+      "Savon noir traditionnel à l’huile essentielle d’eucalyptus, au parfum frais et camphré qui s’épanouit dans la chaleur du hammam. Le second soin très apprécié des spas qui proposent déjà la version naturelle.",
     metaTitle: "Savon noir à l’eucalyptus en gros | Savon de hammam",
     metaDescription:
-      "Savon noir marocain à l’huile essentielle d’eucalyptus pour hammams, spas et revendeurs. Seaux dès 5 kg, marque blanche dès 50 pièces. Documents sur demande.",
-    imageAlt: "Pot de savon noir à l’eucalyptus entouré de feuilles d’eucalyptus fraîches",
+      "Savon noir marocain à l’huile essentielle d’eucalyptus pour salles de vapeur, spas et revendeurs. Seaux dès 5 kg, marque blanche dès 50–100 pièces, COA, FDS.",
+    imageAlt: "Pot de savon noir à l’eucalyptus de Moroccan Black Soap, avec des feuilles d’eucalyptus fraîches",
     galleryAlts: [
-      "Pot étiqueté de savon noir marocain à l’eucalyptus à côté d’un gant de hammam orange",
-      "Praticienne appliquant du savon noir sur une cliente allongée sur une table en marbre chauffée de hammam",
+      "Gros plan sur une pâte de savon noir à l’eucalyptus, brun brillant aux reflets dorés",
+      "Pot étiqueté de savon noir à l’eucalyptus à côté d’un gant de hammam orange",
     ],
+    tags: ["Nettoyant", "Parfum frais", "Salle de vapeur"],
     overview: [
-      "Le savon noir à l’eucalyptus part de la même pâte beldi à l’olive que notre version naturelle. L’huile essentielle d’eucalyptus est ajoutée en fin de fabrication et donne au savon un parfum net, frais et légèrement camphré.",
-      "C’est son parfum qui le distingue. Dans la chaleur et l’humidité du hammam, il se perçoit sans s’imposer ; de nombreux spas le proposent ainsi comme option « fraîcheur » ou « signature » à côté du soin au savon beldi nature.",
-      "La texture et l’utilisation restent les mêmes : une pâte souple, peu moussante, appliquée sur la peau chaude, rincée, puis suivie du gant kessa.",
+      "Le savon noir à l’eucalyptus part de la même pâte beldi à l’olive que notre version naturelle. L’huile essentielle d’eucalyptus est ajoutée en fin de fabrication.",
+      "C’est son parfum qui le distingue : dans la chaleur et l’humidité du hammam, il se perçoit sans s’imposer ; de nombreux spas le proposent ainsi comme option « fraîcheur » ou signature.",
+      "La texture et l’utilisation restent les mêmes — une pâte souple, peu moussante, appliquée sur la peau chaude, rincée, puis suivie du gant kessa.",
     ],
-    identity: [
-      { label: "Type de produit", value: "Pâte de savon mou au potassium (savon noir marocain)" },
-      { label: "Base", value: "Huile d’olive et pulpe d’olive, saponifiées" },
-      { label: "Ingrédient ajouté", value: "Huile essentielle d’eucalyptus" },
-      { label: "Allergènes du parfum", value: "Les huiles essentielles contiennent naturellement des allergènes ; ceux à déclarer figurent sur la fiche technique" },
-      { label: "Déclaration INCI", value: "Indiquée sur la fiche technique fournie avec votre devis" },
+    keyPoints: [
+      "Pâte beldi à l’olive et huile essentielle d’eucalyptus",
+      "Parfum frais et camphré qui se développe dans la vapeur",
+      "Même texture et même usage que la version naturelle",
+      "Informations sur les allergènes pour votre étiquette sur demande",
     ],
-    character: [
-      { label: "Texture", value: "Pâte lisse et épaisse, au toucher identique à la version naturelle" },
-      { label: "Aspect", value: "Brun foncé, brillant" },
-      { label: "Parfum", value: "Eucalyptus frais et camphré sur une légère note d’olive" },
-      { label: "Intensité du parfum", value: "Équilibrée pour un usage en salle de vapeur ; ajustable dans un projet en marque blanche" },
-    ],
-    difference:
-      "Par rapport au savon beldi naturel, seule l’huile essentielle d’eucalyptus change : le choix porte donc sur l’expérience sensorielle et le positionnement, pas sur le pouvoir lavant. Il ne convient pas aux clients ni aux marchés qui exigent des produits sans parfum.",
-    traditional:
-      "Les Marocains parfument depuis longtemps les produits du hammam avec des plantes locales. L’eucalyptus pousse largement au Maroc, et son arôme frais est aujourd’hui étroitement associé à la salle de vapeur.",
-    applications: [
-      "Soin signature ou « fraîcheur » à la carte d’un spa ou du hammam d’un hôtel",
-      "Savon cabine pour salles de vapeur et centres de bien-être",
-      "Pot de vente au détail pour une clientèle qui préfère un savon noir parfumé",
-      "Coffrets cadeaux associant savon et gant kessa",
-    ],
+    idealFor: ["Salles de vapeur et centres de bien-être", "Soins signature ou « fraîcheur » en spa", "Pots parfumés pour la vente au détail", "Coffrets cadeaux avec gant kessa"],
     usage: [
       "Réchauffez la peau en salle de vapeur ou sous une douche chaude.",
-      "Appliquez une fine couche sur la peau humide, en évitant le visage et les yeux.",
-      "Laissez poser quelques minutes tant que la peau reste chaude.",
+      "Appliquez une fine couche sur la peau humide, en évitant le visage et les yeux ; laissez poser quelques minutes (généralement 5–10).",
       "Rincez bien, puis exfoliez au gant kessa si vous le souhaitez.",
       "Terminez par un rinçage et une huile ou un lait pour le corps.",
     ],
     precautions: [
-      "Contient de l’huile essentielle d’eucalyptus : éviter le visage et les yeux, et ne pas utiliser chez les bébés et les jeunes enfants.",
-      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil. Faire un essai sur une petite zone en cas de peau sensible.",
+      "Contient de l’huile essentielle d’eucalyptus : éviter le visage et les yeux ; ne pas utiliser chez les bébés et les jeunes enfants.",
+      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.",
       "Usage externe uniquement. Tenir hors de portée des enfants.",
     ],
-    bulkFormats: ["Seaux professionnels de 2, 5, 10 et 25 kg", "Cartons et fûts pour les volumes plus importants"],
-    retailFormats: ["Pots de 100 g à 1 kg", "Sans étiquette ou avec votre étiquette en marque blanche"],
-    privateLabel:
-      "Prêt à personnaliser dès 50 pièces sur pots standard. Une autre intensité de parfum ou un mélange d’huiles essentielles relève d’une formulation sur mesure, chiffrée par projet.",
-    storage:
-      "Refermez le couvercle après chaque utilisation pour préserver le parfum, conservez au frais et au sec, à l’abri du soleil, et ne laissez pas d’eau entrer dans le contenant. La durée de conservation est indiquée sur la fiche technique.",
-    faq: [
-      {
-        q: "L’eucalyptus modifie-t-il le pouvoir lavant du savon ?",
-        a: "Non. Le lavage est assuré par le savon à l’olive lui-même. L’eucalyptus change le parfum et l’expérience, c’est pourquoi les spas le proposent comme un soin distinct.",
-      },
-      {
-        q: "Pouvez-vous rendre le parfum d’eucalyptus plus intense ou plus léger ?",
-        a: "Oui, dans les limites de l’évaluation de la sécurité du produit, sous forme de formulation sur mesure en marque blanche. Contactez-nous en précisant votre marché cible.",
-      },
-      {
-        q: "Puis-je commander du savon naturel et du savon à l’eucalyptus dans le même envoi ?",
-        a: "Oui. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot et ses documents.",
-      },
-    ],
-  },
-  {
-    slug: 'argan-oil-black-soap',
-    name: "Savon noir à l’huile d’argan",
-    tagline: "Pâte beldi à l’olive et huile d’argan du Maroc, pour les gammes premium.",
-    intro:
-      "Savon noir marocain enrichi en huile d’argan — l’association que recherchent de nombreux acheteurs pour construire une gamme « rituel marocain ». Même pâte traditionnelle, même usage, avec l’huile cosmétique la plus célèbre du Maroc dans la liste des ingrédients.",
-    metaTitle: "Savon noir à l’huile d’argan en gros | Marque blanche",
-    metaDescription:
-      "Savon noir marocain à l’huile d’argan pour la vente premium, les coffrets cadeaux et la boutique des spas. En gros dès 5 kg ; marque blanche dès 50 pièces.",
-    imageAlt: "Pot de savon noir à l’huile d’argan avec des noix d’argan et une goutte d’huile",
-    galleryAlts: [
-      "Pot ouvert de savon noir marocain à l’huile d’argan, étiquette en anglais et en arabe, à côté de noix d’argan",
-      "Savon noir en pots de plusieurs tailles et seau en vrac, avec un gant kessa et des noix d’argan",
-    ],
-    overview: [
-      "Le savon noir à l’huile d’argan associe la pâte beldi à l’olive à l’huile d’argan, pressée à partir des amandons de l’arganier qui pousse dans le sud-ouest du Maroc.",
-      "Cet ajout concerne surtout l’histoire du produit et sa liste d’ingrédients : l’huile d’argan est l’ingrédient marocain que les consommateurs connaissent déjà le mieux, et elle trouve naturellement sa place dans les pots premium, les coffrets cadeaux et les kits hammam. Le savon conserve sa texture souple, peu moussante, et son usage habituel au hammam.",
-      "Pour votre étiquette, la teneur en huile d’argan et sa déclaration INCI figurent sur la fiche technique, afin que vos allégations restent exactes et cohérentes d’un lot à l’autre.",
-    ],
-    identity: [
-      { label: "Type de produit", value: "Pâte de savon mou au potassium (savon noir marocain)" },
-      { label: "Base", value: "Huile d’olive et pulpe d’olive, saponifiées" },
-      { label: "Ingrédient ajouté", value: "Huile d’argan (Argania spinosa kernel oil)" },
-      { label: "Déclaration INCI", value: "Indiquée sur la fiche technique fournie avec votre devis" },
-    ],
-    character: [
-      { label: "Texture", value: "Pâte souple et lisse" },
-      { label: "Aspect", value: "Brun ambré foncé" },
-      { label: "Parfum", value: "Odeur douce d’olive avec une légère note de fruit sec" },
-      { label: "Positionnement", value: "Vente premium, cadeaux, boutiques de spa" },
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Huile essentielle d’eucalyptus" },
+      { label: "Teneur en huile essentielle d’eucalyptus", value: "TODO(HAMZA): pourcentage d’huile essentielle d’eucalyptus" },
+      { label: "Allergènes du parfum", value: "TODO(HAMZA): liste des allergènes du parfum (à mentionner sur l’étiquette selon la réglementation de l’UE)" },
+      { label: "Couleur", value: "Brun brillant aux reflets dorés" },
+      { label: "Parfum", value: "Eucalyptus frais et camphré sur une légère note d’olive" },
+      { label: "Texture", value: "Pâte lisse et épaisse" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
     ],
     difference:
-      "Le lavage et l’usage sont les mêmes que pour le savon beldi naturel. Ce qui change, c’est la présence d’huile d’argan dans la formule et sur l’étiquette, qui soutient un positionnement premium et typiquement marocain. Nous n’affirmons pas que l’huile ajoutée rend le savon plus hydratant ; si vous souhaitez faire une telle allégation, elle doit reposer sur vos propres justificatifs.",
-    traditional:
-      "Au hammam marocain, savon noir et huile d’argan constituent généralement deux étapes distinctes : le savon avant le gant kessa, l’huile après. Les réunir dans un même pot est un format de produit moderne.",
-    applications: [
-      "Pots pour la vente premium en magasin et en ligne",
-      "Coffrets cadeaux hammam avec gant kessa et huile pour le corps",
-      "Boutiques de spa, pour les clients qui souhaitent prolonger le soin chez eux",
-      "Produits d’accueil hôteliers et programmes boutique",
-    ],
-    usage: [
-      "Appliquez une fine couche sur la peau chaude et humide, en évitant les yeux.",
-      "Laissez poser quelques minutes, puis rincez abondamment à l’eau chaude.",
-      "Exfoliez au gant kessa si vous le souhaitez, puis rincez de nouveau.",
-      "Terminez par de l’huile d’argan ou un soin hydratant pour un rituel complet.",
-    ],
-    precautions: [
-      "Usage externe uniquement ; éviter le contact avec les yeux.",
-      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; faire un essai sur une petite zone en cas de peau sensible.",
-      "Les personnes ayant une allergie connue aux fruits à coque doivent vérifier la liste des ingrédients et demander conseil avant utilisation.",
-    ],
-    bulkFormats: ["Seaux de 2, 5, 10 et 25 kg pour l’usage cabine et le réassort en spa"],
-    retailFormats: ["Pots de 100 g, 200 g, 250 g et 500 g", "Conditionnement en coffret cadeau pour les projets en marque blanche"],
-    privateLabel:
-      "L’un des produits les plus demandés en marque blanche. Prêt à personnaliser dès 50 pièces ; un pourcentage précis d’huile d’argan ou une huile d’argan certifiée bio relève d’une formulation sur mesure, chiffrée par projet.",
-    storage:
-      "Conservez fermé, au frais et au sec, à l’abri de la lumière et de la chaleur, qui peuvent accélérer le vieillissement des huiles ajoutées. Utilisez une spatule sèche. La durée de conservation est indiquée sur la fiche technique.",
+      "Par rapport au savon beldi naturel, seule l’huile essentielle d’eucalyptus change — un choix d’expérience sensorielle et de positionnement, pas de pouvoir lavant. Ne convient pas aux gammes sans parfum.",
+    traditional: "L’eucalyptus pousse largement au Maroc, et son arôme frais est aujourd’hui étroitement associé à la salle de vapeur du hammam.",
+    bulkFormats: ["Seaux professionnels de 2, 5, 10 et 25 kg", "Cartons et fûts pour les volumes plus importants"],
+    retailFormats: ["Pots de 100 g à 1 kg", "Sans étiquette ou avec votre étiquette en marque blanche"],
+    privateLabel: "Prêt à personnaliser dès 50 pièces. Une autre intensité de parfum ou un autre mélange relève d’une formulation sur mesure, chiffrée par projet.",
+    storage: "Refermez le couvercle après chaque utilisation pour préserver le parfum ; conservez au frais, au sec et à l’abri du soleil.",
     faq: [
-      {
-        q: "Quelle quantité d’huile d’argan le savon contient-il ?",
-        a: "Le pourcentage figure sur la fiche technique jointe à votre devis. Si votre étiquette nécessite une teneur précise, nous pouvons la chiffrer en formulation sur mesure.",
-      },
-      {
-        q: "L’huile d’argan est-elle certifiée bio ?",
-        a: "Nous ne revendiquons aucune certification biologique sur ce site. Si votre marché exige une huile d’argan certifiée bio, dites-le-nous : nous vous confirmerons ce qui peut être documenté pour ce produit précis avant votre commande.",
-      },
-      {
-        q: "Puis-je le vendre comme savon pour le visage ?",
-        a: "Le savon noir est traditionnellement un produit pour le corps. Si vous souhaitez le commercialiser pour le visage, l’évaluation de la sécurité de votre produit et votre étiquetage doivent couvrir cet usage.",
-      },
+      { q: "L’eucalyptus modifie-t-il le pouvoir lavant du savon ?", a: "Non. Le lavage est assuré par le savon à l’olive ; l’eucalyptus change le parfum et l’expérience." },
+      { q: "Pouvez-vous rendre le parfum plus intense ou plus léger ?", a: "Oui, dans les limites de l’évaluation de la sécurité du produit, sous forme de formulation sur mesure." },
+      { q: "Puis-je combiner savon à l’eucalyptus et savon naturel dans une commande ?", a: "Oui. Chaque savon est conditionné séparément, avec son propre numéro de lot et ses documents." },
     ],
   },
   {
@@ -229,72 +212,105 @@ const products: ProductContent[] = [
     name: "Savon noir rose et fleur d’oranger",
     tagline: "Un savon beldi floral pour les coffrets cadeaux, boutiques et collections saisonnières.",
     intro:
-      "Savon noir traditionnel à l’olive aux notes florales de rose et de fleur d’oranger — deux parfums profondément liés à la culture beauté marocaine. Conçu pour les rayons, les coffrets cadeaux et les boutiques de spa en quête d’une alternative florale plus douce.",
-    metaTitle: "Savon noir rose et fleur d’oranger | Gros et marque blanche",
+      "Savon noir traditionnel à l’olive aux notes de rose et de fleur d’oranger — deux parfums profondément liés à la culture beauté marocaine. Conçu pour les rayons, les coffrets cadeaux et les boutiques de spa.",
+    metaTitle: "Savon noir rose et fleur d’oranger | En gros",
     metaDescription:
-      "Savon noir marocain floral à la rose et à la fleur d’oranger pour coffrets cadeaux, boutiques et marque blanche. En gros dès 5 kg, pots dès 50 pièces.",
-    imageAlt: "Pot de savon noir rose et fleur d’oranger avec pétales de rose et fleurs d’oranger",
-    galleryAlts: [
-      "Coffret cadeau de quatre pots de savon noir marocain dans du papier froissé, avec une carte produit",
-      "Cinq pots de savon noir marocain aux parfums différents alignés sur une étagère en bois",
-    ],
+      "Savon noir marocain floral à la rose et à la fleur d’oranger pour coffrets cadeaux, boutiques et marque blanche. En gros dès 5 kg, pots dès 50–100 pièces.",
+    imageAlt: "Pot de savon noir rose et fleur d’oranger de Moroccan Black Soap, avec pétales de rose et fleurs d’oranger",
+    galleryAlts: ["Gros plan sur une pâte de savon noir rose et fleur d’oranger", "Coffret cadeau de quatre pots de savon noir marocain dans du papier froissé"],
+    tags: ["Nettoyant", "Parfum floral", "Cadeau"],
     overview: [
-      "Ce savon conserve la base beldi à l’olive et y ajoute un profil floral construit autour de la rose et de la fleur d’oranger, deux des parfums les plus reconnaissables de la beauté marocaine, des vallées des roses du Sud à l’eau de fleur d’oranger présente dans chaque foyer.",
+      "Ce savon conserve la base beldi à l’olive et y ajoute un profil floral construit autour de la rose et de la fleur d’oranger, deux des parfums les plus reconnaissables de la beauté marocaine.",
       "Il est pensé pour des produits achetés autant pour leur parfum et leur présentation que pour leur usage : coffrets cadeaux, cadeaux de mariage et d’accueil, présentoirs de boutique et collections saisonnières.",
       "Le parfum est dosé pour que le produit reste, à l’usage, un savon noir — une pâte souple pour le hammam, et non un gel douche parfumé.",
     ],
-    identity: [
-      { label: "Type de produit", value: "Pâte de savon mou au potassium (savon noir marocain)" },
-      { label: "Base", value: "Huile d’olive et pulpe d’olive, saponifiées" },
-      { label: "Ingrédients ajoutés", value: "Senteur rose et fleur d’oranger — les ingrédients exacts (eau florale, huile essentielle ou parfum) sont indiqués sur la fiche technique" },
-      { label: "Allergènes du parfum", value: "Listés sur la fiche technique lorsqu’ils dépassent les seuils d’étiquetage" },
-    ],
-    character: [
-      { label: "Texture", value: "Pâte souple" },
-      { label: "Aspect", value: "Brun foncé" },
-      { label: "Parfum", value: "Rose florale avec une note fraîche de fleur d’oranger" },
-      { label: "Positionnement", value: "Cadeaux, boutiques, collections saisonnières et hôtellerie" },
-    ],
-    difference:
-      "Son profil floral en fait le savon le plus orienté « vente au détail » de notre gamme. C’est le choix naturel à côté de produits à la rose ou à la fleur d’oranger, et le moins adapté à un positionnement sans parfum ou dermo-cosmétique.",
-    traditional:
-      "L’eau de rose et l’eau de fleur d’oranger font partie du quotidien de la beauté et de l’hospitalité marocaines. Associer leurs parfums au savon noir est une interprétation contemporaine de cet héritage.",
-    applications: [
-      "Coffrets et paniers cadeaux",
-      "Présentoirs beauté en boutique et en grand magasin",
-      "Cadeaux de mariage, d’hôtel et d’entreprise",
-      "Option de soin floral à la carte d’un spa",
-    ],
+    keyPoints: ["Base beldi à l’olive au profil floral rose et fleur d’oranger", "Pensé pour la vente au détail et les cadeaux", "Même usage au hammam que la version naturelle", "Ingrédients parfumants indiqués sur la fiche technique"],
+    idealFor: ["Coffrets et paniers cadeaux", "Boutiques et concept stores", "Cadeaux de mariage, d’hôtel et d’entreprise", "Une option florale à la carte d’un spa"],
     usage: [
       "Appliquez sur la peau chaude et humide ; le parfum se développe avec la chaleur et l’humidité.",
-      "Laissez poser quelques minutes, en évitant les yeux.",
+      "Laissez poser quelques minutes (généralement 5–10), en évitant les yeux.",
       "Rincez abondamment, puis passez au gant kessa si vous le souhaitez.",
       "Hydratez la peau après le dernier rinçage.",
     ],
-    precautions: [
-      "Contient des ingrédients parfumants : faire un essai sur une petite zone en cas de peau sensible ou réactive.",
-      "Usage externe uniquement ; éviter le contact avec les yeux.",
-      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil.",
+    precautions: ["Contient des ingrédients parfumants : faire d’abord un essai en cas de peau sensible.", "Usage externe uniquement ; éviter les yeux.", "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil."],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "TODO(HAMZA): origine de la rose et de la fleur d’oranger — eau florale, huile essentielle ou parfum ?" },
+      { label: "Allergènes du parfum", value: "TODO(HAMZA): liste des allergènes du parfum (à mentionner sur l’étiquette selon la réglementation de l’UE)" },
+      { label: "Couleur", value: "Brun foncé" },
+      { label: "Parfum", value: "Rose florale avec une note fraîche de fleur d’oranger" },
+      { label: "Texture", value: "Pâte souple" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
     ],
+    difference: "Le savon le plus orienté « vente au détail » de la gamme. Le choix naturel à côté de produits à la rose ou à la fleur d’oranger ; le moins adapté à un positionnement sans parfum.",
+    traditional: "L’eau de rose et l’eau de fleur d’oranger font partie du quotidien de la beauté et de l’hospitalité marocaines ; associer leurs parfums au savon noir est une interprétation contemporaine de cet héritage.",
     bulkFormats: ["Seaux de 2, 5, 10 et 25 kg"],
     retailFormats: ["Pots de 100 g à 1 kg", "Coffrets cadeaux pour les projets en marque blanche"],
-    privateLabel:
-      "Prêt à personnaliser dès 50 pièces. Une version uniquement rose ou uniquement fleur d’oranger relève d’une formulation sur mesure, chiffrée par projet.",
-    storage:
-      "Gardez le pot bien fermé pour préserver les notes florales, conservez au frais et au sec, à l’abri du soleil direct, et ne laissez pas d’eau entrer dans le pot. La durée de conservation est indiquée sur la fiche technique.",
+    privateLabel: "Prêt à personnaliser dès 50 pièces. Une version uniquement rose ou uniquement fleur d’oranger relève d’une formulation sur mesure, chiffrée par projet.",
+    storage: "Gardez le pot bien fermé pour préserver les notes florales ; conservez au frais et au sec, à l’abri du soleil direct.",
     faq: [
-      {
-        q: "Est-il fabriqué avec de la vraie rose et de la vraie fleur d’oranger ?",
-        a: "Les ingrédients parfumants exacts sont indiqués sur la fiche technique. Nous les décrivons avec précision sur ce document plutôt que sur une étiquette marketing, afin que votre liste INCI et vos allégations correspondent au produit.",
-      },
-      {
-        q: "Puis-je avoir uniquement la rose ou uniquement la fleur d’oranger ?",
-        a: "Oui, sous forme de formulation sur mesure en marque blanche. Indiquez-nous le parfum visé et votre marché.",
-      },
-      {
-        q: "Fournissez-vous des coffrets cadeaux ?",
-        a: "Des coffrets cadeaux peuvent être intégrés à un projet en marque blanche. Envoyez-nous votre idée et la quantité, nous vous ferons un devis.",
-      },
+      { q: "Est-il fabriqué avec de la vraie rose et de la vraie fleur d’oranger ?", a: "Les ingrédients parfumants exacts sont indiqués sur la fiche technique, afin que votre liste INCI et vos allégations correspondent au produit." },
+      { q: "Puis-je avoir uniquement la rose ou uniquement la fleur d’oranger ?", a: "Oui, sous forme de formulation sur mesure en marque blanche." },
+      { q: "Fournissez-vous des coffrets cadeaux ?", a: "Des coffrets cadeaux peuvent être intégrés à un projet en marque blanche ; envoyez-nous votre idée et la quantité." },
+    ],
+  },
+  {
+    slug: 'argan-oil-black-soap',
+    name: "Savon noir à l’huile d’argan",
+    tagline: "Pâte beldi à l’olive et huile d’argan du Maroc, pour les gammes premium.",
+    intro:
+      "Savon noir enrichi en huile d’argan — l’association que recherchent de nombreux acheteurs pour construire une gamme « rituel marocain ». Même pâte traditionnelle, même usage, avec l’huile cosmétique la plus célèbre du Maroc dans la liste des ingrédients.",
+    metaTitle: "Savon noir à l’huile d’argan en gros | Savon beldi",
+    metaDescription:
+      "Savon noir marocain à l’huile d’argan pour la vente premium, les coffrets cadeaux et les boutiques de spa. En gros dès 5 kg, marque blanche 50–100 pièces.",
+    imageAlt: "Pot de savon noir à l’huile d’argan de Moroccan Black Soap, avec des noix d’argan",
+    galleryAlts: ["Gros plan sur une pâte de savon noir à l’huile d’argan, ambre doré", "Pot ouvert de savon noir à l’huile d’argan à côté de noix d’argan"],
+    tags: ["Nettoyant", "Douceur", "Premium"],
+    overview: [
+      "Le savon noir à l’huile d’argan associe la pâte beldi à l’olive à l’huile d’argan, pressée à partir des amandons de l’arganier du sud-ouest du Maroc.",
+      "Cet ajout concerne surtout l’histoire du produit et sa liste d’ingrédients : l’huile d’argan est l’ingrédient marocain que les consommateurs connaissent déjà le mieux, et elle trouve sa place dans les pots premium, les coffrets cadeaux et les kits hammam.",
+      "La pâte est plus claire et plus dorée que la version naturelle, avec la même texture souple et le même usage au hammam. La teneur en huile d’argan figure sur la fiche technique, pour que votre étiquette reste exacte d’un lot à l’autre.",
+    ],
+    keyPoints: ["Pâte beldi à l’olive et huile d’argan", "Pâte ambre doré", "Un argument fort pour la vente et les cadeaux", "Teneur en huile d’argan documentée pour votre étiquette"],
+    idealFor: ["Vente premium en magasin et en ligne", "Coffrets cadeaux hammam avec gant kessa", "Boutiques de spa", "Programmes de produits d’accueil hôteliers"],
+    usage: [
+      "Appliquez une fine couche sur la peau chaude et humide, en évitant les yeux.",
+      "Laissez poser quelques minutes (généralement 5–10), puis rincez abondamment.",
+      "Exfoliez au gant kessa si vous le souhaitez, puis rincez de nouveau.",
+      "Terminez par de l’huile d’argan ou un soin hydratant.",
+    ],
+    precautions: [
+      "Usage externe uniquement ; éviter les yeux.",
+      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.",
+      "Les personnes allergiques aux fruits à coque doivent vérifier la liste des ingrédients et demander conseil avant utilisation.",
+    ],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Huile d’argan (Argania spinosa kernel oil)" },
+      { label: "Teneur en huile d’argan", value: "TODO(HAMZA): pourcentage d’huile d’argan" },
+      { label: "Origine de l’huile d’argan / coopérative", value: "TODO(HAMZA): origine de l’huile d’argan et coopérative" },
+      { label: "Couleur", value: "Ambre doré" },
+      { label: "Parfum", value: "Odeur douce d’olive avec une légère note de fruit sec" },
+      { label: "Texture", value: "Pâte souple et lisse" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
+    ],
+    difference:
+      "Le lavage et l’usage sont les mêmes que pour le savon beldi naturel. Ce qui change, c’est l’huile d’argan dans la formule et sur l’étiquette. Nous n’affirmons pas que l’huile rend le savon plus hydratant ; une telle allégation doit reposer sur vos propres justificatifs.",
+    traditional: "Au hammam marocain, savon noir et huile d’argan constituent généralement deux étapes — le savon avant le gant kessa, l’huile après. Les réunir dans un même pot est un format moderne.",
+    bulkFormats: ["Seaux de 2, 5, 10 et 25 kg pour l’usage cabine et le réassort en spa"],
+    retailFormats: ["Pots de 100 g, 200 g, 250 g et 500 g", "Conditionnement en coffret cadeau pour les projets en marque blanche"],
+    privateLabel: "L’un des produits les plus demandés en marque blanche. Prêt à personnaliser dès 50 pièces ; un pourcentage précis d’huile d’argan relève d’une formulation sur mesure.",
+    storage: "Conservez fermé, au frais et au sec, à l’abri de la lumière et de la chaleur, qui peuvent accélérer le vieillissement des huiles ajoutées. Utilisez une spatule sèche.",
+    faq: [
+      { q: "Quelle quantité d’huile d’argan le savon contient-il ?", a: "Le pourcentage figure sur la fiche technique jointe à votre devis." },
+      { q: "L’huile d’argan est-elle certifiée bio ?", a: "Nous ne revendiquons aucune certification biologique sur ce site. Si votre marché l’exige, interrogez-nous : nous vous confirmerons ce qui peut être documenté pour ce produit précis." },
+      { q: "Puis-je le vendre comme savon pour le visage ?", a: "Le savon noir est traditionnellement un produit pour le corps ; l’évaluation de la sécurité de votre produit et votre étiquetage doivent couvrir tout usage sur le visage." },
     ],
   },
   {
@@ -302,72 +318,164 @@ const products: ProductContent[] = [
     name: "Savon noir au rhassoul",
     tagline: "Pâte beldi et argile de rhassoul (ghassoul) du Maroc — deux incontournables du hammam réunis.",
     intro:
-      "Savon noir marocain mélangé au rhassoul, l’argile minérale du Moyen Atlas également utilisée au hammam. Une pâte plus dense et plus terreuse, pour les soins autour de l’argile et les gammes au positionnement minéral.",
+      "Savon noir mélangé au rhassoul, l’argile minérale du Moyen Atlas également utilisée au hammam. Une pâte plus dense et plus terreuse, pour les soins autour de l’argile et les gammes minérales.",
     metaTitle: "Savon noir au rhassoul (ghassoul) en gros | Hammam",
     metaDescription:
-      "Savon noir marocain mélangé à l’argile de rhassoul (ghassoul) pour les soins de hammam et les gammes corps minérales. En gros dès 5 kg, pots dès 50 pièces.",
-    imageAlt: "Pot de savon noir au rhassoul à côté de morceaux et de poudre d’argile de rhassoul",
-    galleryAlts: [
-      "Bol de savon noir avec une cuillère en bois, un gant kessa noir et des olives",
-      "Bras exfolié au gant kessa noir dans un hammam",
-    ],
+      "Savon noir marocain à l’argile de rhassoul (ghassoul) pour les soins de hammam et les gammes corps minérales. En gros dès 5 kg, marque blanche 50–100.",
+    imageAlt: "Pot de savon noir au rhassoul de Moroccan Black Soap, à côté de morceaux d’argile",
+    galleryAlts: ["Gros plan sur une pâte de savon noir au rhassoul", "Bol de savon noir avec une cuillère en bois, un gant kessa noir et des olives"],
+    tags: ["Nettoyant", "Minéral", "Rituel à l’argile"],
     overview: [
-      "Le rhassoul (aussi écrit ghassoul) est une argile extraite dans la région du Moyen Atlas, au Maroc. Au hammam, on le mélange traditionnellement à de l’eau — souvent de l’eau de rose ou de fleur d’oranger — pour l’utiliser en masque pour le corps ou les cheveux.",
-      "Dans ce savon, le rhassoul est incorporé à la pâte beldi à l’olive. L’argile donne plus de corps à la pâte, avec un toucher et une odeur légèrement terreux, et permet à un spa ou à une marque de réunir deux ingrédients emblématiques du hammam dans un seul produit.",
-      "Il s’utilise comme les autres savons noirs — appliqué sur la peau chaude, rincé, puis suivi du gant kessa — et s’intègre naturellement aux soins autour de l’argile.",
+      "Le rhassoul (aussi écrit ghassoul) est une argile extraite dans le Moyen Atlas. Au hammam, on le mélange traditionnellement à de l’eau pour l’utiliser en masque pour le corps ou les cheveux.",
+      "Dans ce savon, le rhassoul est incorporé à la pâte beldi à l’olive. L’argile donne plus de corps à la pâte, avec un toucher terreux, et permet à un spa ou à une marque de réunir deux ingrédients du hammam dans un seul produit.",
+      "Il s’utilise comme les autres savons noirs et s’intègre naturellement aux soins autour de l’argile.",
     ],
-    identity: [
-      { label: "Type de produit", value: "Pâte de savon mou au potassium avec argile" },
-      { label: "Base", value: "Huile d’olive et pulpe d’olive, saponifiées" },
-      { label: "Ingrédient ajouté", value: "Argile de rhassoul (ghassoul) du Maroc" },
-      { label: "Déclaration INCI", value: "Indiquée sur la fiche technique fournie avec votre devis" },
-    ],
-    character: [
-      { label: "Texture", value: "Pâte plus dense, au corps fin d’argile" },
-      { label: "Aspect", value: "Brun, au ton mat et terreux" },
-      { label: "Parfum", value: "Olive et minéral, sans parfum ajouté" },
-      { label: "Rinçage", value: "Rincer abondamment — les particules d’argile demandent un peu plus d’eau" },
-    ],
-    difference:
-      "C’est le seul savon de notre gamme contenant un ingrédient minéral. Il convient aux soins centrés sur l’argile et aux univers produits « minéraux ». Sa texture plus dense le rend un peu moins fluide que la version naturelle ; nous n’affirmons pas qu’il détoxifie ni qu’il purifie au-delà d’un lavage normal.",
-    traditional:
-      "Le rhassoul est utilisé dans les hammams marocains depuis des générations, généralement en masque séparé. Savon noir et rhassoul se retrouvent souvent lors d’une même visite au hammam, d’où l’idée de les associer.",
-    applications: [
-      "Rituels de hammam et cartes de spa autour de l’argile",
-      "Gammes de soins du corps au thème minéral ou terre",
-      "Pots de vente au détail à côté du rhassoul seul et des gants kessa",
-      "Soins signature des spas d’hôtels et de riads",
-    ],
+    keyPoints: ["Pâte beldi à l’olive et argile de rhassoul", "Texture plus dense et plus terreuse", "Savon et argile réunis dans un seul produit", "Sans parfum ajouté"],
+    idealFor: ["Rituels de hammam autour de l’argile", "Gammes de soins du corps minérales", "Vente au détail à côté du rhassoul seul et des gants kessa", "Soins signature des spas d’hôtels et de riads"],
     usage: [
       "Appliquez une fine couche sur la peau chaude et humide, en évitant les yeux.",
-      "Laissez poser quelques minutes tant que la peau reste chaude.",
-      "Rincez abondamment à l’eau chaude jusqu’à ce qu’il ne reste plus d’argile.",
+      "Laissez poser quelques minutes (généralement 5–10) tant que la peau reste chaude.",
+      "Rincez abondamment jusqu’à ce qu’il ne reste plus d’argile.",
       "Exfoliez au gant kessa si vous le souhaitez, rincez, puis hydratez.",
     ],
-    precautions: [
-      "Usage externe uniquement ; éviter le contact avec les yeux.",
-      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; faire d’abord un essai sur peau sensible.",
-      "Bien rincer douches et sols — les résidus d’argile peuvent rendre les surfaces glissantes.",
+    precautions: ["Usage externe uniquement ; éviter les yeux.", "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.", "Bien rincer les sols — les résidus d’argile peuvent rendre les surfaces glissantes."],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Argile de rhassoul (ghassoul) du Maroc" },
+      { label: "Teneur en rhassoul", value: "TODO(HAMZA): pourcentage d’argile de rhassoul" },
+      { label: "Couleur", value: "Brun, au ton mat et terreux" },
+      { label: "Parfum", value: "Olive et minéral, sans parfum ajouté" },
+      { label: "Texture", value: "Pâte plus dense, au corps fin d’argile" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
     ],
+    difference: "Le seul savon de la gamme contenant une argile minérale. Sa texture plus dense le rend un peu moins fluide que la version naturelle. Nous n’affirmons pas qu’il détoxifie ni qu’il purifie au-delà d’un lavage normal.",
+    traditional: "Le rhassoul est utilisé dans les hammams marocains depuis des générations, généralement en masque séparé ; savon et argile se retrouvent souvent lors d’une même visite.",
     bulkFormats: ["Seaux de 2, 5, 10 et 25 kg"],
     retailFormats: ["Pots de 100 g à 1 kg"],
-    privateLabel:
-      "Prêt à personnaliser dès 50 pièces sur pots standard. Une autre proportion d’argile relève d’une formulation sur mesure, chiffrée par projet.",
-    storage:
-      "Conservez fermé, au frais et au sec ; l’argile peut absorber l’humidité, n’ajoutez donc jamais d’eau dans le pot. Mélangez doucement avec une spatule sèche si un peu d’huile apparaît en surface. La durée de conservation est indiquée sur la fiche technique.",
+    privateLabel: "Prêt à personnaliser dès 50 pièces. Une autre proportion d’argile relève d’une formulation sur mesure.",
+    storage: "Conservez fermé, au frais et au sec ; l’argile peut absorber l’humidité, n’ajoutez donc jamais d’eau dans le pot.",
     faq: [
-      {
-        q: "Est-ce la même chose qu’un masque au rhassoul ?",
-        a: "Non. C’est un savon qui contient de l’argile. Un masque au rhassoul est de l’argile pure mélangée à de l’eau et laissée sur la peau. Certains spas proposent les deux dans un même rituel.",
-      },
-      {
-        q: "L’argile rend-elle le savon « détox » ?",
-        a: "Nous ne faisons aucune allégation détox. Le savon nettoie la peau comme tout savon ; l’argile modifie sa texture et son profil sensoriel.",
-      },
-      {
-        q: "Vendez-vous l’argile de rhassoul seule ?",
-        a: "Ce site est consacré au savon noir. Si vous avez besoin de rhassoul seul pour un soin, interrogez notre équipe et nous vous dirons ce que nous pouvons fournir.",
-      },
+      { q: "Est-ce la même chose qu’un masque au rhassoul ?", a: "Non. C’est un savon qui contient de l’argile ; un masque au rhassoul est de l’argile pure mélangée à de l’eau." },
+      { q: "L’argile rend-elle le savon « détox » ?", a: "Nous ne faisons aucune allégation détox. Le savon nettoie comme tout savon ; l’argile modifie sa texture et son toucher." },
+      { q: "Vendez-vous le rhassoul seul ?", a: "Ce site est consacré au savon noir ; interrogez notre équipe au sujet du rhassoul seul." },
+    ],
+  },
+  {
+    slug: 'aker-fassi-black-soap',
+    name: "Savon noir à l’aker fassi",
+    tagline: "Savon beldi à l’aker fassi, la poudre de beauté rouge traditionnelle de Fès.",
+    intro:
+      "Savon noir à l’aker fassi, la poudre de beauté rouge de Fès que les fournisseurs décrivent comme composée de pétales de coquelicot et d’écorce de grenade. Une pâte rosée porteuse d’une histoire de rituel, pensée pour les gammes cadeaux et la vente au détail.",
+    metaTitle: "Savon noir à l’aker fassi en gros | Savon beldi",
+    metaDescription:
+      "Savon noir marocain à l’aker fassi, poudre rouge traditionnelle de Fès : pâte rosée pour coffrets et vente au détail. En gros dès 5 kg, marque blanche 50–100.",
+    imageAlt: "Gros plan sur une pâte de savon noir rouge à l’aker fassi de Moroccan Black Soap",
+    galleryAlts: ["Pot de savon noir à l’aker fassi", "Savon noir à l’aker fassi dans une mise en scène cadeau"],
+    tags: ["Nettoyant", "Couleur rosée", "Histoire de rituel"],
+    overview: [
+      "L’aker fassi — littéralement « le rouge de Fès » — est une poudre de beauté marocaine traditionnelle. Les fournisseurs la décrivent généralement comme composée de pétales de coquelicot et d’écorce de grenade ; elle se vend depuis longtemps dans les souks de Fès pour les rituels de beauté.",
+      "Incorporée à notre pâte beldi à l’olive, elle donne au savon une couleur rouge profond, rosée. La texture et l’usage au hammam restent ceux du savon noir.",
+      "Son attrait est visuel et culturel : une couleur saisissante et une histoire ancrée à Fès, ce qui en fait un choix naturel pour les coffrets cadeaux, les gammes de boutique et les collections en marque blanche qui veulent aller au-delà du savon sombre classique.",
+      "Nous décrivons ce que contient le pot et comment l’utiliser. Nous ne faisons aucune allégation sur la couleur, le teint ou l’éclat de la peau.",
+    ],
+    keyPoints: ["Pâte beldi à l’olive et aker fassi", "Couleur rouge profond, rosée", "Un ingrédient traditionnel de Fès à l’histoire forte", "Composition et analyse des métaux lourds documentées sur le COA"],
+    idealFor: ["Gammes cadeaux et boutiques", "Collections en marque blanche en plusieurs couleurs", "Rituels de hammam autour de l’histoire de Fès", "Concept stores et e-commerce"],
+    usage: [
+      "Appliquez une fine couche sur la peau chaude et humide, en évitant les yeux.",
+      "Laissez poser quelques minutes (généralement 5–10).",
+      "Rincez abondamment à l’eau chaude.",
+      "Exfoliez au gant kessa si vous le souhaitez, rincez et hydratez.",
+    ],
+    precautions: [
+      "Usage externe uniquement ; éviter les yeux.",
+      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.",
+      "La couleur rouge peut laisser de légères traces sur les serviettes ou les joints — bien rincer.",
+      "Tenir hors de portée des enfants.",
+    ],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Aker fassi (poudre rouge traditionnelle de Fès)" },
+      { label: "Composition / INCI de l’aker fassi", value: "TODO(HAMZA): composition et INCI de l’aker fassi" },
+      { label: "Analyse des métaux lourds (plomb, cadmium) sur le COA", value: "TODO(HAMZA): analyse des métaux lourds (plomb, cadmium) sur le COA" },
+      { label: "Couleur", value: "Rouge profond à brun rougeâtre" },
+      { label: "Parfum", value: "TODO(HAMZA): description du parfum" },
+      { label: "Texture", value: "Pâte souple et brillante" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
+    ],
+    difference: "Avec la nila, le savon le plus coloré de la gamme. Choisissez-le pour son aspect et son histoire liée à Fès ; il nettoie comme tous les autres savons noirs de notre collection.",
+    traditional: "L’aker fassi fait partie de la beauté marocaine depuis des générations, en particulier à Fès. L’associer au savon noir réunit deux traditions du hammam dans un même pot.",
+    bulkFormats: ["Seaux de 2, 5, 10 et 25 kg"],
+    retailFormats: ["Pots de 100 g à 1 kg", "Coffrets cadeaux pour les projets en marque blanche"],
+    privateLabel: "Prêt à personnaliser dès 50–100 pièces. Idéal au sein d’une collection en marque blanche en plusieurs couleurs.",
+    storage: "Conservez fermé, au frais et au sec, à l’abri du soleil pour que la couleur reste stable. Utilisez une spatule sèche.",
+    faq: [
+      { q: "Qu’est-ce que l’aker fassi ?", a: "Une poudre de beauté rouge traditionnelle de Fès, généralement décrite par les fournisseurs comme composée de pétales de coquelicot et d’écorce de grenade. La composition exacte de la nôtre est indiquée sur la fiche technique." },
+      { q: "L’aker fassi modifie-t-il la couleur de la peau ?", a: "Nous ne faisons aucune allégation sur la couleur ou le teint de la peau. Le savon nettoie comme tout savon noir ; l’aker fassi lui donne sa couleur et son histoire." },
+      { q: "Est-il analysé pour les métaux lourds ?", a: "Les pigments naturels doivent être contrôlés pour le plomb et le cadmium. Demandez-nous le certificat d’analyse (COA) du lot que vous achetez." },
+    ],
+  },
+  {
+    slug: 'nila-black-soap',
+    name: "Savon noir à la nila (indigo)",
+    tagline: "Savon beldi à la nila bleue du Maroc, pour une vente au détail et des coffrets qui se remarquent.",
+    intro:
+      "Savon noir à la nila, le bleu marocain bien connu du hammam. Sa couleur bleu-noir singulière en fait un produit qui se démarque en rayon et dans les coffrets cadeaux.",
+    metaTitle: "Savon noir à la nila en gros | Savon beldi bleu",
+    metaDescription:
+      "Savon noir marocain à la nila bleue : pâte bleu-noir singulière pour la vente au détail et les coffrets. En gros dès 5 kg, marque blanche 50–100 pièces.",
+    imageAlt: "Gros plan sur une pâte de savon noir bleu-noir à la nila de Moroccan Black Soap",
+    galleryAlts: ["Pot de savon noir à la nila", "Savon noir à la nila dans un décor de hammam"],
+    tags: ["Nettoyant", "Couleur bleu-noir", "Ingrédient du hammam"],
+    overview: [
+      "La nila — le bleu marocain — se vend dans les souks de tout le pays et est familière à quiconque connaît le hammam. Son bleu profond est reconnaissable entre tous.",
+      "Incorporée à la pâte beldi à l’olive, elle donne au savon une couleur bleu-noir brillante qui se remarque en rayon ou dans un coffret cadeau. La texture et l’usage restent ceux du savon noir.",
+      "Le mot « nila » recouvre différentes matières : certaines sont des poudres végétales d’Indigofera, d’autres des pigments minéraux. L’origine détermine le nom INCI et l’étiquette ; nous la confirmons donc sur la fiche technique avant votre commande.",
+      "Nous décrivons la couleur du savon, pas un effet sur la peau : nous ne faisons aucune allégation de blanchiment, d’éclaircissement ou de teint.",
+    ],
+    keyPoints: ["Pâte beldi à l’olive et nila bleue", "Couleur bleu-noir brillante et singulière", "Un ingrédient reconnu du hammam marocain", "Origine et INCI de la nila confirmés sur la fiche technique"],
+    idealFor: ["Vente au détail en magasin et en ligne", "Coffrets cadeaux et collections en plusieurs couleurs", "Lignes en marque blanche", "Hammams proposant un rituel « bleu »"],
+    usage: [
+      "Appliquez une fine couche sur la peau chaude et humide, en évitant les yeux.",
+      "Laissez poser quelques minutes (généralement 5–10).",
+      "Rincez abondamment à l’eau chaude.",
+      "Utilisez une serviette foncée ; exfoliez au gant kessa si vous le souhaitez, rincez et hydratez.",
+    ],
+    precautions: [
+      "Usage externe uniquement ; éviter les yeux.",
+      "Ne pas utiliser sur une peau lésée, irritée ou brûlée par le soleil ; en cas de peau sensible, faire d’abord un essai.",
+      "La couleur bleue peut teinter temporairement les serviettes ou la peau — bien rincer.",
+      "Tenir hors de portée des enfants.",
+    ],
+    specs: [
+      { label: "Base", value: BASE },
+      { label: "Ingrédient clé", value: "Nila bleue du Maroc" },
+      { label: "Origine de la nila", value: "TODO(HAMZA): poudre végétale d’Indigofera ou pigment minéral ? (détermine l’INCI)" },
+      { label: "Autres ingrédients", value: "TODO(HAMZA): votre photo était décrite comme « aker fassi + nila » — ce savon contient-il aussi de l’aker fassi ?" },
+      { label: "Peut teinter temporairement serviettes/peau", value: "TODO(HAMZA): confirmer s’il peut teinter temporairement les serviettes ou la peau" },
+      { label: "Couleur", value: "Bleu-noir brillant" },
+      { label: "Parfum", value: "TODO(HAMZA): description du parfum" },
+      { label: "Texture", value: "Pâte souple et brillante" },
+      { label: "INCI", value: INCI },
+      { label: "Conditionnements", value: PACK },
+      { label: "Minimum de commande", value: MOQ },
+      { label: "Durée de conservation", value: SHELF },
+    ],
+    difference: "Avec l’aker fassi, le savon le plus coloré de la gamme. Choisissez-le pour son aspect singulier ; il nettoie comme tous les autres savons noirs de notre collection.",
+    traditional: "La nila est un classique du hammam et du souk marocains. L’associer au savon noir réunit deux ingrédients familiers du hammam.",
+    bulkFormats: ["Seaux de 2, 5, 10 et 25 kg"],
+    retailFormats: ["Pots de 100 g à 1 kg", "Coffrets cadeaux pour les projets en marque blanche"],
+    privateLabel: "Prêt à personnaliser dès 50–100 pièces. Idéal à côté de l’aker fassi et du savon naturel dans une collection de couleurs.",
+    storage: "Conservez fermé, au frais et au sec, à l’abri du soleil. Utilisez une spatule sèche et ne laissez pas d’eau entrer dans le pot.",
+    faq: [
+      { q: "Qu’est-ce que la nila ?", a: "Un colorant bleu marocain utilisé au hammam. Selon le fournisseur, il s’agit d’une poudre végétale (Indigofera) ou d’un pigment minéral ; la nôtre est précisée sur la fiche technique." },
+      { q: "La nila éclaircit-elle la peau ?", a: "Nous ne faisons aucune allégation de blanchiment, d’éclaircissement ou de teint. La nila donne sa couleur au savon." },
+      { q: "Tache-t-elle les serviettes ?", a: "Les savons fortement colorés peuvent laisser des traces temporaires. Rincez bien et utilisez des serviettes foncées ; nous confirmons le comportement de notre lot sur demande." },
     ],
   },
   {
@@ -375,72 +483,51 @@ const products: ProductContent[] = [
     name: "Formulations de savon noir sur mesure",
     tagline: "Un service de développement : votre parfum, vos actifs et votre emballage sur une base beldi authentique.",
     intro:
-      "Un service et non un produit en stock : nous adaptons la base beldi à l’olive à votre cahier des charges — huiles essentielles, ajouts botaniques, intensité du parfum, emballage — et la produisons sous votre marque après validation des échantillons.",
+      "Un service et non un produit en stock : nous adaptons la base beldi à l’olive à votre cahier des charges — huiles essentielles, ajouts botaniques, intensité du parfum, couleur, emballage — et la produisons sous votre marque après validation des échantillons.",
     metaTitle: "Savon noir sur mesure | Formulation en marque blanche",
     metaDescription:
-      "Créez votre savon noir marocain : parfums, enrichissements et emballages sur mesure sur une base beldi authentique. Échantillons d’abord, devis par projet.",
-    imageAlt: "Huit pots de formulations de savon noir sur mesure aux couleurs et textures différentes",
+      "Créez votre savon noir marocain : parfums, ajouts, couleurs et emballages sur mesure sur une base beldi authentique. Échantillons d’abord, devis par projet.",
+    imageAlt: "Huit pots de formulations de savon noir sur mesure de différentes couleurs, par Moroccan Black Soap",
     galleryAlts: [
       "Mains gantées remplissant un pot de savon noir sur une balance de précision",
       "Opératrice apposant des étiquettes sur des pots de savon noir sur une table de conditionnement",
     ],
+    tags: ["Votre formule", "Échantillons d’abord", "Marque blanche"],
     overview: [
       "La formulation sur mesure s’adresse aux marques qui ont besoin de ce que notre gamme standard ne propose pas : un mélange précis d’huiles essentielles, un ajout botanique, une autre intensité de parfum, ou une version sans parfum pour une allégation particulière.",
-      "Nous partons toujours d’une pâte beldi authentique à l’olive. Chaque modification est évaluée au regard de la stabilité et de ce dont l’évaluation de la sécurité de votre produit aura besoin, puis réalisée sous forme d’échantillons. Vous validez texture, parfum et emballage avant toute production en volume.",
-      "Chaque projet étant différent, nous ne publions ni spécifications, ni prix, ni délais fixes pour le sur-mesure. Ils sont confirmés par écrit après le cahier des charges et la série d’échantillons.",
+      "Nous partons toujours d’une pâte beldi authentique à l’olive. Chaque modification est évaluée au regard de la stabilité et de ce dont l’évaluation de la sécurité de votre produit aura besoin, puis réalisée sous forme d’échantillons que vous validez avant toute production en volume.",
+      "Chaque projet étant différent, les spécifications, les prix et les délais sont confirmés par écrit après le cahier des charges et la série d’échantillons.",
     ],
-    identity: [
-      { label: "Type de service", value: "Adaptation de formule et production en marque blanche" },
+    keyPoints: ["Base beldi authentique à l’olive", "Parfum, ajouts, couleur et emballage adaptés à vos besoins", "Séries d’échantillons avant production", "Fiche technique pour votre formule"],
+    idealFor: ["Marques à la recherche d’un parfum signature", "Positionnement sans parfum ou attentif aux allergènes", "Groupes de spas souhaitant un savon exclusif", "Revendeurs constituant une collection multi-parfums"],
+    usage: [
+      "Envoyez votre cahier des charges : marché, canal, parfum ou ajouts, taille de pot, quantité, langues de l’étiquette.",
+      "Nous confirmons la faisabilité et proposons une base et des options.",
+      "Vous recevez des échantillons et validez texture, parfum et emballage.",
+      "Vous validez la maquette et l’INCI de votre étiquette ; nous produisons, contrôlons le lot et préparons les documents d’export.",
+    ],
+    precautions: [
+      "L’évaluation de la sécurité de votre produit et sa notification réglementaire sur votre marché (par exemple la personne responsable et le CPNP dans l’UE) restent sous votre responsabilité ; nous fournissons les informations techniques nécessaires.",
+      "Certaines huiles essentielles font l’objet de limites d’usage ; nous vous indiquerons si une demande ne peut pas être produite telle quelle.",
+    ],
+    specs: [
       { label: "Base", value: "Pâte de savon beldi authentique à l’olive" },
-      { label: "Modifications possibles", value: "Huiles essentielles, intensité du parfum, ajouts botaniques, argile, emballage et étiquetage" },
-      { label: "Livrables", value: "Échantillons validés, puis production avec documentation de lot" },
-    ],
-    character: [
+      { label: "Modifications possibles", value: "Huiles essentielles, intensité du parfum, ajouts botaniques, argile, couleur, emballage et étiquetage" },
       { label: "Quantité minimum", value: "Chiffrée par projet — généralement 200–500 pièces" },
       { label: "Série d’échantillons", value: "Oui, avant tout engagement de production" },
       { label: "Calendrier", value: "Confirmé après validation des échantillons" },
       { label: "Documents", value: "Fiche technique (avec INCI), COA par lot, FDS" },
     ],
-    difference:
-      "Nos cinq savons standard peuvent être proposés en marque blanche dès 50 pièces, sans modification de formule. La formulation sur mesure n’est la bonne voie que lorsque la formule elle-même doit changer — elle demande plus de temps et des quantités plus importantes.",
-    traditional:
-      "Les familles marocaines ont toujours adapté le savon noir avec des plantes locales comme l’eucalyptus. La formulation sur mesure reprend cette idée avec des recettes documentées et reproductibles.",
-    applications: [
-      "Marques qui recherchent un parfum signature absent de notre gamme",
-      "Positionnement sans parfum ou attentif aux allergènes nécessitant une formule spécifique",
-      "Groupes de spas souhaitant un savon de soin exclusif",
-      "Revendeurs constituant une collection multi-parfums sous une seule marque",
-    ],
-    usage: [
-      "Envoyez votre cahier des charges : marché cible, canal de vente, parfum ou ajouts, taille de pot, quantité et langues de l’étiquette.",
-      "Nous confirmons la faisabilité et proposons une base et des options.",
-      "Vous recevez des échantillons et validez texture, parfum et emballage.",
-      "Vous validez la maquette et la déclaration INCI de votre étiquette.",
-      "Nous produisons, contrôlons le lot, conditionnons et préparons les documents d’export.",
-    ],
-    precautions: [
-      "L’évaluation de la sécurité de votre produit et sa notification réglementaire sur votre marché (par exemple la personne responsable et le CPNP dans l’UE) restent sous votre responsabilité ; nous fournissons les informations techniques nécessaires.",
-      "Certaines huiles essentielles font l’objet de limites ou de restrictions d’usage ; nous vous indiquerons si une demande ne peut pas être produite telle quelle.",
-    ],
+    difference: "Nos savons standard peuvent être proposés en marque blanche dès 50–100 pièces, sans modification de formule. La formulation sur mesure n’est la bonne voie que lorsque la formule elle-même doit changer.",
+    traditional: "Les familles marocaines ont toujours adapté le savon noir avec des plantes locales. La formulation sur mesure reprend cette idée avec des recettes documentées et reproductibles.",
     bulkFormats: ["Les formules validées peuvent aussi être livrées en seaux pour l’usage cabine en spa"],
     retailFormats: ["Pots de 100 g à 1 kg en plastique ou en verre, avec votre étiquette ; cartons et calages sur demande"],
-    privateLabel:
-      "La formulation sur mesure est toujours produite sous votre marque. Les quantités et les délais sont confirmés après la série d’échantillons.",
-    storage:
-      "Les conditions de stockage et la durée de conservation sont définies pour chaque formule validée sur sa fiche technique.",
+    privateLabel: "Toujours produite sous votre marque. Les quantités et les délais sont confirmés après la série d’échantillons.",
+    storage: "Les conditions de stockage et la durée de conservation sont définies pour chaque formule validée sur sa fiche technique.",
     faq: [
-      {
-        q: "Quel est le minimum pour une formulation sur mesure ?",
-        a: "Cela dépend de la modification et de l’emballage. La plupart des projets démarrent entre 200 et 500 pièces ; nous le confirmons par écrit après réception de votre cahier des charges.",
-      },
-      {
-        q: "Pouvez-vous reproduire un savon que je vends déjà ?",
-        a: "Nous pouvons travailler vers une cible décrite dans votre cahier des charges ou un échantillon que vous nous envoyez, mais nous ne produisons que ce que nous pouvons documenter et reproduire. Nous vous dirons honnêtement ce qui est possible.",
-      },
-      {
-        q: "À qui appartient la formule ?",
-        a: "La propriété et l’exclusivité sont convenues par écrit au démarrage du projet.",
-      },
+      { q: "Quel est le minimum pour une formulation sur mesure ?", a: "La plupart des projets démarrent entre 200 et 500 pièces ; nous le confirmons par écrit après réception de votre cahier des charges." },
+      { q: "Pouvez-vous reproduire un savon que je vends déjà ?", a: "Nous pouvons travailler vers une cible décrite dans votre cahier des charges, mais nous ne produisons que ce que nous pouvons documenter et reproduire." },
+      { q: "À qui appartient la formule ?", a: "La propriété et l’exclusivité sont convenues par écrit au démarrage du projet." },
     ],
   },
 ];

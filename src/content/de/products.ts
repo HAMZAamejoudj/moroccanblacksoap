@@ -1,79 +1,145 @@
 import type { ProductContent } from '../types';
 
+/*
+ * Deutsche Produktinhalte (Referenz: en/products.ts). Werte, die mit "TODO(HAMZA):" beginnen, sind Angaben,
+ * die der Inhaber bestätigen muss.
+ */
+
+const MOQ = "Ab 5 kg (Großhandel) · ab 50–100 Stück (Private Label)";
+const PACK = "Eimer mit 2, 5, 10 und 25 kg · Tiegel mit 100 g, 200 g, 250 g, 500 g und 1 kg";
+const BASE = "Olivenöl und Olivenfruchtfleisch, verseift mit Kaliumhydroxid (weiche Kaliseife)";
+const INCI = "TODO(HAMZA): INCI-Deklaration aus dem technischen Datenblatt";
+const SHELF = "TODO(HAMZA): Haltbarkeit / Verwendbarkeit nach dem Öffnen laut technischem Datenblatt";
+
 const products: ProductContent[] = [
   {
     slug: "natural-beldi-soap",
     name: "Natürliche Beldi-Seife",
     tagline: "Die Referenzqualität: Olivenseifenpaste ohne zugesetzten Duft.",
     intro:
-      "Unsere unparfümierte, traditionelle marokkanische schwarze Seife – die Qualität, die Hamams und Hersteller als Ausgangspunkt nutzen. Eine dunkle Olivenseifenpaste mit mildem Eigengeruch, geliefert als lose Ware in Eimern ab 5 kg oder in Verkaufs- und Private-Label-Tiegeln.",
+      "Unparfümierte, traditionelle marokkanische schwarze Seife – die Qualität, die Hamams und Hersteller als Ausgangspunkt nutzen. Geliefert in Eimern ab 5 kg oder in Verkaufs- und Private-Label-Tiegeln.",
     metaTitle: "Natürliche Beldi-Seife Großhandel | ohne Parfüm",
     metaDescription:
-      "Traditionelle marokkanische schwarze Seife (savon beldi) ohne Parfüm: Eimer ab 5 kg, Private-Label-Tiegel ab 50 Stück. CoA, SDB und INCI-Datenblatt auf Anfrage.",
-    imageAlt: "Tiegel mit natürlicher Beldi-Seife, einer dunklen Olivenseifenpaste, mit grünen Oliven und Olivenblättern",
+      "Marokkanische schwarze Seife (savon beldi) ohne Parfüm für Hamams, Spas und Hersteller. Eimer ab 5 kg, Private Label ab 50–100 Stück, CoA und SDB.",
+    imageAlt: "Tiegel mit natürlicher Beldi-Seife von Moroccan Black Soap, dunkle Olivenseifenpaste mit grünen Oliven",
     galleryAlts: [
-      "Beldi-Seifenpaste wird mit einem Holzlöffel aus einem Tiegel gehoben und zeigt ihre glänzende, honigartige Textur",
+      "Beldi-Seifenpaste wird mit einem Holzlöffel aus einem Tiegel gehoben und zeigt ihre glänzende Textur",
       "Schwarze Oliven, Olivenöl und schwarze Seifenpaste in Tonschalen auf einem Holztisch",
     ],
+    tags: ["Reinigung", "Geschmeidigkeit", "Ohne Duftstoff"],
     overview: [
-      "Natürliche Beldi-Seife ist marokkanische schwarze Seife in ihrer einfachsten Form: Olivenöl und Olivenfruchtfleisch, zu einer weichen Kaliseife verseift und gereift, bis eine dicke, streichfähige Paste entsteht. Für Duft oder Farbe wird nichts zugesetzt; der dunkelbraune Farbton und der milde, leicht pflanzliche Geruch stammen von den Oliven selbst.",
-      "Da sie keinen Duftstoff enthält, empfehlen wir diese Qualität, wenn Sie einen neutralen Ausgangspunkt benötigen: für ein Hamam, das das traditionelle Erlebnis bieten möchte, für Hersteller, die eigene Wirkstoffe ergänzen wollen, oder für Händler, die neben duftenden Varianten eine „originale“ schwarze Seife anbieten möchten.",
-      "Im Hamam verhält sie sich so, wie Beldi-Seife es soll: Sie lässt sich auf warmer, feuchter Haut leicht verteilen, schäumt wenig und lässt sich sauber abspülen – die Haut ist danach bereit für den Kessa-Handschuh.",
+      "Natürliche Beldi-Seife ist marokkanische schwarze Seife in ihrer einfachsten Form: Olivenöl und Olivenfruchtfleisch, zu einer weichen Kaliseife verseift und gereift, bis eine dicke, streichfähige Paste entsteht.",
+      "Für Duft oder Farbe wird nichts zugesetzt. Der dunkle Farbton und der milde, leicht pflanzliche Geruch stammen von den Oliven selbst.",
+      "Wählen Sie diese Qualität, wenn Sie einen neutralen Ausgangspunkt benötigen: für ein Hamam, das das traditionelle Erlebnis bieten möchte, für Hersteller, die eigene Inhaltsstoffe ergänzen, oder für Händler, die neben duftenden Varianten ein „Original“ anbieten möchten.",
     ],
-    identity: [
-      { label: "Produktart", value: "Weiche Kaliseifenpaste (marokkanische schwarze Seife, savon beldi)" },
-      { label: "Basis", value: "Olivenöl und Olivenfruchtfleisch, verseift mit Kaliumhydroxid (in der fertigen Seife vollständig abreagiert)" },
-      { label: "Zugesetzte Inhaltsstoffe", value: "Keine – kein Duftstoff, Farbstoff oder ätherisches Öl zugesetzt" },
-      { label: "INCI-Deklaration", value: "Angegeben im technischen Datenblatt, das Sie mit Ihrem Angebot erhalten" },
+    keyPoints: [
+      "Traditionelle Kaliseife aus Olivenöl, weiche Paste",
+      "Ohne zugesetzten Duftstoff, Farbstoff oder ätherisches Öl",
+      "Lässt sich auf warmer, feuchter Haut leicht verteilen und sauber abspülen",
+      "Basis aller anderen Seifen unseres Sortiments",
     ],
-    character: [
-      { label: "Textur", value: "Dicke, glatte Gelpaste; wird mit warmem Wasser schnell weich" },
-      { label: "Aussehen", value: "Dunkles Bernsteinbraun bis fast Schwarz, leicht glänzend" },
-      { label: "Duft", value: "Milder, natürlicher Olivengeruch, ohne Parfüm" },
-      { label: "Schaum", value: "Gering – typisch für traditionelle Beldi-Seife" },
-    ],
-    difference:
-      "Alle anderen Seifen unseres Sortiments basieren auf genau dieser Olivenbasis. Die natürliche Beldi-Seife ist die Version ohne Zugaben: Wählen Sie sie, wenn Sie das traditionelle sensorische Profil wünschen, wenn Ihre Kunden oder Therapeuten parfümfreie Produkte bevorzugen oder wenn Sie die Seife selbst weiterentwickeln möchten.",
-    traditional:
-      "In marokkanischen Haushalten und öffentlichen Hamams wird schlichte schwarze Seife aufgetragen, nachdem sich der Körper im Dampfbad aufgewärmt hat, einige Minuten belassen, abgespült und anschließend mit festen Zügen des Kessa-Handschuhs abgerieben. Diese Seife würden die meisten Marokkaner als „sabon beldi“ erkennen.",
-    applications: [
-      "Seife für traditionelle Hamam- und Dampfbadbehandlungen",
-      "Basis für Duschpflege, Peelings oder Hamam-Sets in Ihrer eigenen Rezeptur (vorbehaltlich Ihrer Sicherheitsbewertung)",
-      "Unparfümiertes „Original“ als Referenzprodukt im Einzel- oder Onlinehandel",
-      "Spa-Rituale in Hotels und Riads, deren Gäste empfindlich auf Duftstoffe reagieren können",
-    ],
+    idealFor: ["Traditionelle Hamams und Dampfbäder", "Hersteller und Kosmetikmarken", "Parfümfreie Handelssortimente", "Spas in Hotels und Riads"],
     usage: [
-      "Die Haut aufwärmen und befeuchten, idealerweise nach 10–15 Minuten im Dampfbad oder unter einer warmen Dusche.",
-      "Eine dünne Schicht Seife mit den Händen auf den Körper auftragen, Augen aussparen.",
-      "Einige Minuten einwirken lassen, während die Haut warm und feucht bleibt.",
-      "Gründlich mit warmem Wasser abspülen, danach auf Wunsch mit dem Kessa-Handschuh ein Peeling machen.",
-      "Erneut abspülen und ein Körperöl oder eine Feuchtigkeitspflege auftragen.",
+      "Die Haut 10–15 Minuten im Dampfbad oder unter einer warmen Dusche aufwärmen.",
+      "Eine dünne Schicht auf die feuchte Haut auftragen, Augen aussparen; einige Minuten (in der Regel 5–10) einwirken lassen.",
+      "Gründlich mit warmem Wasser abspülen.",
+      "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen, erneut abspülen und eine Feuchtigkeitspflege auftragen.",
     ],
     precautions: [
       "Nur zur äußerlichen Anwendung. Kontakt mit den Augen vermeiden; falls es dazu kommt, mit reichlich Wasser ausspülen.",
-      "Wie alle echten Seifen ist sie alkalisch. Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden.",
-      "Menschen mit empfindlicher oder reaktiver Haut sollten zuerst an einer kleinen Stelle testen.",
+      "Wie alle echten Seifen ist sie alkalisch: nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden.",
+      "Bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
       "Außerhalb der Reichweite von Kindern aufbewahren.",
     ],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Olive (Öl und Fruchtfleisch) – ohne Zugaben" },
+      { label: "Farbe", value: "Dunkles Bernsteinbraun bis fast Schwarz" },
+      { label: "Duft", value: "Milder, natürlicher Olivengeruch, ohne Parfüm" },
+      { label: "Textur", value: "Dicke, glatte Gelpaste; schaumarm" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference:
+      "Alle anderen Seifen unseres Sortiments basieren auf dieser Grundlage. Wählen Sie sie für das traditionelle sensorische Profil, für eine parfümfreie Positionierung oder wenn Sie die Seife selbst weiterentwickeln möchten.",
+    traditional:
+      "In marokkanischen Haushalten und öffentlichen Hamams wird schlichte schwarze Seife aufgetragen, nachdem sich der Körper im Dampf aufgewärmt hat, einige Minuten belassen, abgespült und anschließend mit festen Zügen des Kessa-Handschuhs abgerieben.",
     bulkFormats: ["Profi-Eimer mit 2, 5, 10 und 25 kg", "Kartons mit 25–50 kg und Fässer für Containermengen"],
     retailFormats: ["Tiegel mit 100 g, 200 g, 250 g, 500 g und 1 kg", "Unetikettiert für Umfüller oder mit Ihrem Etikett als Private Label"],
-    privateLabel:
-      "Als Produkt zum Etikettieren ab 50 Stück in unseren Standardtiegeln erhältlich. Ihr Etikett, unsere Seife: der einfachste Weg zu einer eigenen Private-Label-Linie.",
+    privateLabel: "Zum Etikettieren ab 50 Stück in unseren Standardtiegeln: Ihr Etikett, unsere Seife.",
     storage:
-      "Deckel geschlossen halten, kühl, trocken und vor direktem Sonnenlicht geschützt lagern und niemals Wasser in den Behälter gelangen lassen – verwenden Sie einen sauberen, trockenen Spatel. Die Angabe zur Haltbarkeit finden Sie im technischen Datenblatt.",
+      "Deckel geschlossen halten, kühl, trocken und vor Sonnenlicht geschützt lagern und niemals Wasser in den Behälter gelangen lassen – verwenden Sie einen sauberen, trockenen Spatel.",
     faq: [
-      {
-        q: "Enthält die natürliche Beldi-Seife Duftstoffe oder ätherische Öle?",
-        a: "Nein. Ihr Geruch stammt allein von den Oliven-Rohstoffen. Wenn Sie eine duftende Variante benötigen, sehen Sie sich unsere Seifen mit Eukalyptus, Rose und Orangenblüte oder Arganöl an oder fragen Sie nach einer individuellen Rezeptur.",
-      },
+      { q: "Enthält die natürliche Beldi-Seife Duftstoffe?", a: "Nein. Ihr Geruch stammt allein von den Oliven-Rohstoffen." },
       {
         q: "Ist sie dasselbe wie afrikanische schwarze Seife?",
-        a: "Nein. Marokkanische Beldi-Seife ist eine weiche Olivenölpaste. Afrikanische schwarze Seife aus Westafrika ist meist eine feste oder bröckelige Seife aus Kochbananen- oder Kakaoschalenasche mit Palm- oder Sheaöl. Unser Artikel [Beldi-Seife vs. afrikanische schwarze Seife](/blog/beldi-soap-vs-african-black-soap) erklärt die Unterschiede.",
+        a: "Nein. Beldi-Seife ist eine weiche Olivenölpaste; westafrikanische schwarze Seife ist meist ein fester Riegel aus Pflanzenasche. Siehe [Beldi-Seife vs. afrikanische schwarze Seife](/blog/beldi-soap-vs-african-black-soap).",
       },
-      {
-        q: "Wie hoch ist die Mindestbestellmenge?",
-        a: "Lose Ware ab 5 kg. Private-Label-Tiegel ab 50 Stück in unserer Standardverpackung.",
-      },
+      { q: "Wie hoch ist die Mindestbestellmenge?", a: "Großhandel ab 5 kg; Private Label je nach Tiegel und Etikett ab 50–100 Stück." },
+    ],
+  },
+  {
+    slug: "green-black-soap",
+    name: "Klassische grüne schwarze Seife",
+    tagline: "Die bekannte grüne Beldi-Seife marokkanischer Hamams, mit frischer Kräuternote.",
+    intro:
+      "Die klassische grüne Beldi-Seife, die viele marokkanische Hamams verwenden: dieselbe Olivenbasis wie unsere Naturvariante, mit grünem Farbton und einer frischen Kräuternote, die Kunden sofort wiedererkennen.",
+    metaTitle: "Grüne schwarze Seife Großhandel | Klassische Beldi",
+    metaDescription:
+      "Klassische grüne marokkanische schwarze Seife für Hamams und Handel: Olivenbasis, frische Kräuternote. Großhandel ab 5 kg, Private Label ab 50–100 Stück.",
+    imageAlt: "Klassische grüne marokkanische schwarze Seifenpaste von Moroccan Black Soap",
+    galleryAlts: ["Nahaufnahme grüner Beldi-Seifenpaste", "Grüne schwarze Seife in einem Hamam-Ambiente"],
+    tags: ["Reinigung", "Kräuterfrische", "Hamam-Klassiker"],
+    overview: [
+      "In vielen marokkanischen Hamams und auf vielen Märkten ist schwarze Seife gar nicht schwarz, sondern grün. Diese Qualität liefern wir an Einkäufer, die genau diese vertraute Optik wünschen.",
+      "Sie basiert auf derselben Kaliseife aus Olivenöl und Olivenfruchtfleisch wie unsere natürliche Beldi-Seife; Textur, Anwendung und Abspülen sind daher gleich. Anders sind die Farbe und eine frische Kräuternote.",
+      "Was den grünen Farbton verursacht, ist von Hersteller zu Hersteller verschieden – Kräuter- oder Eukalyptusextrakt, grüne Oliven oder ein kosmetischer Farbstoff. Für Ihr Etikett und Ihre Aussagen nennen wir die genaue Ursache vor Ihrer Bestellung im technischen Datenblatt.",
+      "Sie eignet sich für Hamams, die die Seife anbieten möchten, die ihre Gäste aus Marokko kennen, und für Handelssortimente, die neben der dunklen Naturvariante eine erkennbare „grüne Beldi“ führen möchten.",
+    ],
+    keyPoints: [
+      "Die grüne Beldi-Seife, bekannt aus marokkanischen Hamams",
+      "Gleiche Olivenbasis und weiche Paste wie unsere Naturvariante",
+      "Frische Kräuternote",
+      "Ursache der Farbe im technischen Datenblatt dokumentiert",
+    ],
+    idealFor: ["Hamams und Spas mit traditionellem marokkanischem Ritual", "Handelssortimente, die die vertraute grüne Seife suchen", "Hamam-Geschenksets mit Kessa-Handschuh", "Distributoren für marokkanische und nahöstliche Märkte"],
+    usage: [
+      "Die Haut 10–15 Minuten im Dampfbad oder unter einer warmen Dusche aufwärmen.",
+      "Eine dünne Schicht auf die feuchte Haut auftragen, Augen aussparen; einige Minuten (in der Regel 5–10) einwirken lassen.",
+      "Gründlich mit warmem Wasser abspülen.",
+      "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen, abspülen und eine Feuchtigkeitspflege auftragen.",
+    ],
+    precautions: [
+      "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
+      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
+      "Stammt die grüne Farbe aus ätherischen Ölen oder Extrakten, muss das Etikett alle deklarationspflichtigen Allergene aufführen.",
+      "Außerhalb der Reichweite von Kindern aufbewahren.",
+    ],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Ursache der grünen Farbe", value: "TODO(HAMZA): Kräuter- oder Eukalyptusextrakt, grüne Oliven oder ein kosmetischer Farbstoff?" },
+      { label: "Farbe", value: "Oliv- bis Kräutergrün" },
+      { label: "Duft", value: "Frische Kräuternote" },
+      { label: "Textur", value: "Weiche Gelpaste, wie die Naturvariante" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference:
+      "Im Vergleich zur natürlichen Beldi-Seife ändern sich nur die Farbe und die Kräuternote. Wählen Sie Grün, wenn Ihre Kunden die klassische Optik marokkanischer Hamamseife erwarten; wählen Sie Natur für eine parfümfreie, unveränderte Paste.",
+    traditional:
+      "Grüne Beldi-Seife wird in ganz Marokko in den Souks verkauft und in den Hamams der Viertel genauso verwendet wie die dunkle Variante: auf warmer Haut, vor dem Kessa-Handschuh.",
+    bulkFormats: ["Profi-Eimer mit 2, 5, 10 und 25 kg", "Kartons und Fässer für größere Mengen"],
+    retailFormats: ["Tiegel von 100 g bis 1 kg", "Unetikettiert oder mit Ihrem Etikett als Private Label"],
+    privateLabel: "Zum Etikettieren ab 50 Stück in Standardtiegeln. Ein anderer Farbton oder Duft ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
+    storage: "Geschlossen, kühl, trocken und vor Sonnenlicht geschützt lagern, damit Farbe und Duft stabil bleiben. Einen trockenen Spatel verwenden.",
+    faq: [
+      { q: "Warum ist diese schwarze Seife grün?", a: "Wegen des Inhaltsstoffs, der sie färbt. Welcher das genau ist, bestätigen wir vor Ihrer Bestellung im technischen Datenblatt." },
+      { q: "Wirkt sie anders als die dunkle Seife?", a: "Nein. Es ist dieselbe Olivenseifenbasis; der Unterschied liegt in Farbe und Duft." },
+      { q: "Kann ich grüne und natürliche Seife in einer Sendung bestellen?", a: "Ja. Jede Seife wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert." },
     ],
   },
   {
@@ -81,147 +147,63 @@ const products: ProductContent[] = [
     name: "Schwarze Seife mit Eukalyptus",
     tagline: "Beldi-Olivenpaste mit ätherischem Eukalyptusöl – der Klassiker im Dampfbad.",
     intro:
-      "Traditionelle marokkanische schwarze Seife mit ätherischem Eukalyptusöl und einem frischen, kampferartigen Duft, der sich in der Wärme des Dampfbads entfaltet. Eine beliebte zweite Behandlung für Spas, die bereits die Naturvariante anbieten.",
+      "Traditionelle schwarze Seife mit ätherischem Eukalyptusöl und einem frischen, kampferartigen Duft, der sich in der Wärme des Dampfbads entfaltet. Die beliebte zweite Behandlung für Spas, die bereits die Naturvariante anbieten.",
     metaTitle: "Schwarze Seife mit Eukalyptus | Hamamseife Großhandel",
     metaDescription:
-      "Marokkanische schwarze Seife mit ätherischem Eukalyptusöl für Dampfbad, Spa und Handel. Eimer ab 5 kg, Private-Label-Tiegel ab 50 Stück. Unterlagen auf Anfrage.",
-    imageAlt: "Tiegel mit schwarzer Seife mit Eukalyptus, umgeben von frischen Eukalyptusblättern",
+      "Marokkanische schwarze Seife mit ätherischem Eukalyptusöl für Dampfbad, Spa und Handel. Eimer ab 5 kg, Private Label ab 50–100 Stück, CoA und SDB.",
+    imageAlt: "Tiegel mit schwarzer Seife mit Eukalyptus von Moroccan Black Soap mit frischen Eukalyptusblättern",
     galleryAlts: [
-      "Etikettierter Tiegel marokkanischer schwarzer Seife mit Eukalyptus neben einem orangefarbenen Hamam-Handschuh",
-      "Therapeutin trägt schwarze Seife bei einer Kundin auf, die auf einer warmen Marmorplatte im Hamam liegt",
+      "Nahaufnahme schwarzer Seifenpaste mit Eukalyptus, glänzend braun mit goldenen Schlieren",
+      "Etikettierter Tiegel schwarzer Seife mit Eukalyptus neben einem orangefarbenen Hamam-Handschuh",
     ],
+    tags: ["Reinigung", "Frischer Duft", "Dampfbad"],
     overview: [
-      "Die schwarze Seife mit Eukalyptus basiert auf derselben Beldi-Olivenpaste wie unsere Naturvariante. Beim Finish wird ätherisches Eukalyptusöl zugesetzt, das der Seife einen klaren, frischen, leicht kampferartigen Duft verleiht.",
-      "Der Duft ist das, was diese Seife ausmacht. In der Wärme und Feuchtigkeit eines Hamams ist er wahrnehmbar, ohne aufdringlich zu sein – deshalb führen viele Spas sie als „frische“ oder „Signature“-Option neben der klassischen Beldi-Behandlung.",
-      "Textur und Anwendung bleiben unverändert: eine weiche, schaumarme Paste, die auf warme Haut aufgetragen, abgespült und von einem Peeling mit dem Kessa-Handschuh gefolgt wird.",
+      "Die schwarze Seife mit Eukalyptus basiert auf derselben Beldi-Olivenpaste wie unsere Naturvariante. Beim Finish wird ätherisches Eukalyptusöl zugesetzt.",
+      "Der Duft ist das, was sie ausmacht: In der Wärme und Feuchtigkeit eines Hamams ist er wahrnehmbar, ohne aufdringlich zu sein – deshalb führen viele Spas sie als „frische“ oder „Signature“-Option.",
+      "Textur und Anwendung bleiben unverändert – eine weiche, schaumarme Paste, die auf warme Haut aufgetragen, abgespült und vom Kessa-Handschuh gefolgt wird.",
     ],
-    identity: [
-      { label: "Produktart", value: "Weiche Kaliseifenpaste (marokkanische schwarze Seife)" },
-      { label: "Basis", value: "Olivenöl und Olivenfruchtfleisch, verseift" },
-      { label: "Zugesetzter Inhaltsstoff", value: "Ätherisches Eukalyptusöl" },
-      { label: "Duftstoffallergene", value: "Ätherische Öle enthalten natürlich vorkommende Allergene; die deklarationspflichtigen sind im technischen Datenblatt aufgeführt" },
-      { label: "INCI-Deklaration", value: "Angegeben im technischen Datenblatt, das Sie mit Ihrem Angebot erhalten" },
+    keyPoints: [
+      "Beldi-Olivenpaste mit ätherischem Eukalyptusöl",
+      "Frischer, kampferartiger Duft, der sich im Dampf entfaltet",
+      "Gleiche Textur und Anwendung wie die Naturvariante",
+      "Allergenangaben für Ihr Etikett auf Anfrage",
     ],
-    character: [
-      { label: "Textur", value: "Glatte, dicke Paste, im Hautgefühl identisch mit der Naturvariante" },
-      { label: "Aussehen", value: "Dunkelbraun, glänzend" },
-      { label: "Duft", value: "Frischer, kampferartiger Eukalyptus über einer zarten Olivennote" },
-      { label: "Duftintensität", value: "Auf den Einsatz im Dampfbad abgestimmt; im Private-Label-Projekt anpassbar" },
-    ],
-    difference:
-      "Im Vergleich zur natürlichen Beldi-Seife ändert sich nur das ätherische Eukalyptusöl – die Wahl betrifft also das sensorische Erlebnis und die Positionierung, nicht die Reinigungsleistung. Für Kunden oder Märkte, die parfümfreie Produkte verlangen, ist sie nicht geeignet.",
-    traditional:
-      "In Marokko werden Hamamprodukte seit Langem mit heimischen Pflanzen beduftet. Eukalyptus wächst in Marokko weit verbreitet, und sein frisches Aroma ist eng mit dem Dampfbad verbunden.",
-    applications: [
-      "Signature- oder „frische“ Behandlung auf der Hamam-Karte eines Spas oder Hotels",
-      "Seife für Dampfbäder und Wellnesszentren",
-      "Verkaufstiegel für Kunden, die eine duftende schwarze Seife bevorzugen",
-      "Geschenksets aus Seife und Kessa-Handschuh",
-    ],
+    idealFor: ["Dampfbäder und Wellnesszentren", "Signature- oder „frische“ Spa-Behandlungen", "Duftende Verkaufstiegel", "Geschenksets mit Kessa-Handschuh"],
     usage: [
       "Die Haut im Dampfbad oder unter einer warmen Dusche aufwärmen.",
-      "Eine dünne Schicht auf die feuchte Haut auftragen, Gesicht und Augen aussparen.",
-      "Einige Minuten einwirken lassen, während die Haut warm bleibt.",
+      "Eine dünne Schicht auf die feuchte Haut auftragen, Gesicht und Augen aussparen; einige Minuten (in der Regel 5–10) einwirken lassen.",
       "Gut abspülen, danach auf Wunsch mit dem Kessa-Handschuh ein Peeling machen.",
       "Zum Abschluss abspülen und ein Körperöl oder eine Lotion auftragen.",
     ],
     precautions: [
-      "Enthält ätherisches Eukalyptusöl: Gesicht und Augen aussparen, nicht bei Babys oder Kleinkindern anwenden.",
-      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden. Bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
+      "Enthält ätherisches Eukalyptusöl: Gesicht und Augen aussparen; nicht für Babys oder Kleinkinder.",
+      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
       "Nur zur äußerlichen Anwendung. Außerhalb der Reichweite von Kindern aufbewahren.",
     ],
-    bulkFormats: ["Profi-Eimer mit 2, 5, 10 und 25 kg", "Kartons und Fässer für größere Mengen"],
-    retailFormats: ["Tiegel von 100 g bis 1 kg", "Unetikettiert oder mit Ihrem Etikett als Private Label"],
-    privateLabel:
-      "Zum Etikettieren ab 50 Stück in Standardtiegeln. Eine andere Duftintensität oder eine Mischung ätherischer Öle ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
-    storage:
-      "Deckel nach jeder Verwendung schließen, damit der Duft nicht nachlässt; kühl, trocken und vor Sonnenlicht geschützt lagern und kein Wasser in den Behälter gelangen lassen. Die Haltbarkeit ist im technischen Datenblatt angegeben.",
-    faq: [
-      {
-        q: "Verändert Eukalyptus die Reinigungswirkung der Seife?",
-        a: "Nein. Die Reinigung kommt von der Olivenseife selbst. Eukalyptus verändert Duft und Erlebnis – deshalb bieten Spas sie als eigene Behandlung an.",
-      },
-      {
-        q: "Können Sie den Eukalyptusduft stärker oder schwächer machen?",
-        a: "Ja, im Rahmen der Sicherheitsbewertung des Produkts, als individuelle Rezeptur für Private Label. Nennen Sie uns dazu Ihren Zielmarkt.",
-      },
-      {
-        q: "Kann ich Natur- und Eukalyptusseife in derselben Sendung bestellen?",
-        a: "Ja. Jede Seife wird separat verpackt und etikettiert, mit eigener Chargennummer und eigenen Unterlagen.",
-      },
-    ],
-  },
-  {
-    slug: "argan-oil-black-soap",
-    name: "Schwarze Seife mit Arganöl",
-    tagline: "Beldi-Olivenpaste mit marokkanischem Arganöl für Premium-Sortimente.",
-    intro:
-      "Marokkanische schwarze Seife mit zugesetztem Arganöl – die Kombination, die viele Einkäufer für ein Sortiment rund um das „marokkanische Ritual“ suchen. Gleiche traditionelle Paste, gleiche Anwendung, mit dem bekanntesten Kosmetiköl Marokkos auf der Inhaltsstoffliste.",
-    metaTitle: "Schwarze Seife mit Arganöl | Großhandel & Private Label",
-    metaDescription:
-      "Marokkanische schwarze Seife mit Arganöl für Premium-Handel, Geschenksets und Spas. Lose Ware ab 5 kg, Private Label ab 50 Stück. Unterlagen auf Anfrage.",
-    imageAlt: "Tiegel mit schwarzer Seife mit Arganöl, Arganfrüchten und einem Tropfen Öl",
-    galleryAlts: [
-      "Geöffneter Tiegel marokkanischer schwarzer Seife mit Arganöl, Etikett auf Englisch und Arabisch, neben Arganfrüchten",
-      "Schwarze Seife in Tiegeln verschiedener Größen und ein Großgebinde-Eimer mit Kessa-Handschuh und Arganfrüchten",
-    ],
-    overview: [
-      "Die schwarze Seife mit Arganöl verbindet die Beldi-Olivenpaste mit Arganöl, das aus den Kernen des im Südwesten Marokkos wachsenden Arganbaums gepresst wird.",
-      "Die Zugabe betrifft vor allem die Produktgeschichte und die Inhaltsstoffliste: Arganöl ist die marokkanische Zutat, die die meisten Verbraucher bereits kennen, und passt daher selbstverständlich in Premium-Tiegel, Geschenkboxen und Hamam-Sets. Die Seife behält ihre weiche, schaumarme Textur und die übliche Anwendung im Hamam.",
-      "Für Ihr Etikett sind der Arganölanteil und seine INCI-Deklaration im technischen Datenblatt angegeben, sodass Ihre Aussagen von Charge zu Charge korrekt und einheitlich bleiben.",
-    ],
-    identity: [
-      { label: "Produktart", value: "Weiche Kaliseifenpaste (marokkanische schwarze Seife)" },
-      { label: "Basis", value: "Olivenöl und Olivenfruchtfleisch, verseift" },
-      { label: "Zugesetzter Inhaltsstoff", value: "Arganöl (Argania spinosa kernel oil)" },
-      { label: "INCI-Deklaration", value: "Angegeben im technischen Datenblatt, das Sie mit Ihrem Angebot erhalten" },
-    ],
-    character: [
-      { label: "Textur", value: "Weiche, glatte Paste" },
-      { label: "Aussehen", value: "Dunkles Bernsteinbraun" },
-      { label: "Duft", value: "Milder Olivengeruch mit leicht nussiger Note" },
-      { label: "Positionierung", value: "Premium-Einzelhandel, Geschenke, Spa-Verkaufstheken" },
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Ätherisches Eukalyptusöl" },
+      { label: "Anteil ätherisches Eukalyptusöl in %", value: "TODO(HAMZA): Anteil des ätherischen Eukalyptusöls in Prozent" },
+      { label: "Duftstoffallergene", value: "TODO(HAMZA): Liste der Duftstoffallergene (nach EU-Vorschriften auf dem Etikett anzugeben)" },
+      { label: "Farbe", value: "Glänzend braun mit goldenen Schlieren" },
+      { label: "Duft", value: "Frischer, kampferartiger Eukalyptus über einer zarten Olivennote" },
+      { label: "Textur", value: "Glatte, dicke Paste" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
     ],
     difference:
-      "Reinigung und Anwendung entsprechen der natürlichen Beldi-Seife. Neu ist das Arganöl in der Rezeptur und auf dem Etikett, was eine hochwertige, ausgeprägt marokkanische Positionierung unterstützt. Wir behaupten nicht, dass das zugesetzte Öl die Seife feuchtigkeitsspendender macht; wenn Sie eine solche Aussage treffen möchten, benötigen Sie dafür eigene Belege.",
-    traditional:
-      "Im marokkanischen Hamam sind schwarze Seife und Arganöl in der Regel zwei getrennte Schritte: die Seife vor dem Kessa-Handschuh, das Öl danach. Beides in einem Tiegel zu vereinen, ist ein modernes Produktformat.",
-    applications: [
-      "Premium-Tiegel für Einzel- und Onlinehandel",
-      "Hamam-Geschenksets mit Kessa-Handschuh und Körperöl",
-      "Spa-Verkaufstheken für Gäste, die die Behandlung zu Hause fortsetzen möchten",
-      "Gästeartikel- und Boutique-Programme in Hotels",
-    ],
-    usage: [
-      "Eine dünne Schicht auf warme, feuchte Haut auftragen, Augen aussparen.",
-      "Einige Minuten einwirken lassen, dann gründlich mit warmem Wasser abspülen.",
-      "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen und erneut abspülen.",
-      "Anschließend Arganöl oder eine Feuchtigkeitspflege für ein vollständiges Ritual auftragen.",
-    ],
-    precautions: [
-      "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
-      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
-      "Menschen mit bekannter Nussallergie sollten die Inhaltsstoffliste prüfen und sich vor der Anwendung beraten lassen.",
-    ],
-    bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg für Spa-Behandlungen und zum Nachfüllen"],
-    retailFormats: ["Tiegel mit 100 g, 200 g, 250 g und 500 g", "Verpackung in Geschenkboxen bei Private-Label-Projekten"],
-    privateLabel:
-      "Eines der meistgefragten Private-Label-Produkte. Zum Etikettieren ab 50 Stück; ein bestimmter Arganölanteil oder zertifiziertes Bio-Arganöl ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
-    storage:
-      "Geschlossen, kühl und trocken lagern, geschützt vor Licht und Wärme, die zugesetzte Öle schneller altern lassen können. Einen trockenen Spatel verwenden. Die Haltbarkeit ist im technischen Datenblatt angegeben.",
+      "Im Vergleich zur natürlichen Beldi-Seife ändert sich nur das ätherische Eukalyptusöl – eine Wahl des sensorischen Erlebnisses und der Positionierung, nicht der Reinigung. Nicht für parfümfreie Sortimente geeignet.",
+    traditional: "Eukalyptus wächst in Marokko weit verbreitet, und sein frisches Aroma ist eng mit dem Dampfbad des Hamams verbunden.",
+    bulkFormats: ["Profi-Eimer mit 2, 5, 10 und 25 kg", "Kartons und Fässer für größere Mengen"],
+    retailFormats: ["Tiegel von 100 g bis 1 kg", "Unetikettiert oder mit Ihrem Etikett als Private Label"],
+    privateLabel: "Zum Etikettieren ab 50 Stück. Eine andere Duftintensität oder Mischung ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
+    storage: "Deckel nach jeder Verwendung schließen, damit der Duft nicht nachlässt; kühl, trocken und vor Sonnenlicht geschützt lagern.",
     faq: [
-      {
-        q: "Wie viel Arganöl enthält die Seife?",
-        a: "Der Anteil ist im technischen Datenblatt angegeben, das Sie mit Ihrem Angebot erhalten. Benötigt Ihr Etikett einen bestimmten Anteil, kalkulieren wir ihn als individuelle Rezeptur.",
-      },
-      {
-        q: "Ist das Arganöl bio-zertifiziert?",
-        a: "Auf dieser Website beanspruchen wir keine Bio-Zertifizierung. Wenn Ihr Markt zertifiziertes Bio-Arganöl verlangt, sagen Sie es uns – wir bestätigen vor Ihrer Bestellung, was sich für genau dieses Produkt belegen lässt.",
-      },
-      {
-        q: "Kann ich sie als Gesichtsseife verkaufen?",
-        a: "Schwarze Seife ist traditionell ein Körperprodukt. Wenn Sie sie für das Gesicht vermarkten möchten, müssen Ihre Sicherheitsbewertung und Ihr Etikett diese Anwendung abdecken.",
-      },
+      { q: "Verändert Eukalyptus die Reinigungswirkung der Seife?", a: "Nein. Die Reinigung kommt von der Olivenseife; Eukalyptus verändert Duft und Erlebnis." },
+      { q: "Können Sie den Duft stärker oder schwächer machen?", a: "Ja, im Rahmen der Sicherheitsbewertung des Produkts, als individuelle Rezeptur." },
+      { q: "Kann ich Eukalyptus- und Naturseife in einer Bestellung kombinieren?", a: "Ja. Jede Seife wird separat verpackt, mit eigener Chargennummer und eigenen Unterlagen." },
     ],
   },
   {
@@ -229,72 +211,105 @@ const products: ProductContent[] = [
     name: "Schwarze Seife mit Rose und Orangenblüte",
     tagline: "Eine blumige Beldi-Seife für Geschenk-, Boutique- und Saisonsortimente.",
     intro:
-      "Traditionelle schwarze Olivenseife mit blumigen Noten von Rose und Orangenblüte – zwei Düfte, die eng mit der marokkanischen Schönheitskultur verbunden sind. Entwickelt für Verkaufsregale, Geschenksets und Spa-Boutiquen, die eine sanftere, blumige Alternative suchen.",
-    metaTitle: "Schwarze Seife Rose & Orangenblüte | Private Label",
+      "Traditionelle schwarze Olivenseife mit Noten von Rose und Orangenblüte – zwei Düfte, die eng mit der marokkanischen Schönheitskultur verbunden sind. Entwickelt für Verkaufsregale, Geschenksets und Spa-Boutiquen.",
+    metaTitle: "Schwarze Seife Rose & Orangenblüte | Großhandel",
     metaDescription:
-      "Blumige marokkanische schwarze Seife mit Rose und Orangenblüte für Geschenksets, Boutiquen und Private Label. Lose Ware ab 5 kg, Tiegel ab 50 Stück. Unterlagen.",
-    imageAlt: "Tiegel mit schwarzer Seife mit Rose und Orangenblüte, rosa Rosenblättern und Orangenblüten",
-    galleryAlts: [
-      "Geschenkbox mit vier Tiegeln marokkanischer schwarzer Seife in Knitterpapier und einer Produktkarte",
-      "Fünf Tiegel marokkanischer schwarzer Seife in verschiedenen Duftrichtungen, aufgereiht auf einem Holzregal",
-    ],
+      "Blumige marokkanische schwarze Seife mit Rose und Orangenblüte für Geschenksets, Boutiquen und Private Label. Großhandel ab 5 kg, Tiegel ab 50–100 Stück.",
+    imageAlt: "Tiegel mit schwarzer Seife mit Rose und Orangenblüte von Moroccan Black Soap mit Rosenblättern und Orangenblüten",
+    galleryAlts: ["Nahaufnahme schwarzer Seifenpaste mit Rose und Orangenblüte", "Geschenkbox mit vier Tiegeln marokkanischer schwarzer Seife in Knitterpapier"],
+    tags: ["Reinigung", "Blumiger Duft", "Geschenk"],
     overview: [
-      "Diese Seife behält die Beldi-Olivenbasis und ergänzt ein blumiges Profil rund um Rose und Orangenblüte – zwei der bekanntesten Düfte der marokkanischen Schönheitspflege, von den Rosentälern des Südens bis zum Orangenblütenwasser, das in jedem Haushalt zu finden ist.",
+      "Diese Seife behält die Beldi-Olivenbasis und ergänzt ein blumiges Profil rund um Rose und Orangenblüte – zwei der bekanntesten Düfte der marokkanischen Schönheitspflege.",
       "Sie ist für Produkte gedacht, die ebenso wegen ihres Dufts und ihrer Optik wie wegen ihrer Anwendung gekauft werden: Geschenkboxen, Hochzeits- und Gastgeschenke, Boutique-Displays und Saisonkollektionen.",
       "Der Duft ist so ausbalanciert, dass das Produkt in der Anwendung klar als schwarze Seife erkennbar bleibt – eine weiche Paste für das Hamam, kein parfümiertes Duschgel.",
     ],
-    identity: [
-      { label: "Produktart", value: "Weiche Kaliseifenpaste (marokkanische schwarze Seife)" },
-      { label: "Basis", value: "Olivenöl und Olivenfruchtfleisch, verseift" },
-      { label: "Zugesetzte Inhaltsstoffe", value: "Duft von Rose und Orangenblüte – die genauen Inhaltsstoffe (Blütenwasser, ätherisches Öl oder Duftstoff) sind im technischen Datenblatt angegeben" },
-      { label: "Duftstoffallergene", value: "Im technischen Datenblatt aufgeführt, wenn sie oberhalb der Kennzeichnungsschwellen enthalten sind" },
-    ],
-    character: [
-      { label: "Textur", value: "Weiche Paste" },
-      { label: "Aussehen", value: "Dunkelbraun" },
-      { label: "Duft", value: "Blumige Rose mit frischer Orangenblütennote" },
-      { label: "Positionierung", value: "Geschenke, Boutiquen, Saison- und Hotelleriesortimente" },
-    ],
-    difference:
-      "Das blumige Profil macht sie zur ausgeprägtesten „Handels“-Seife unseres Sortiments. Sie ist die naheliegende Wahl neben Rosen- oder Orangenblütenprodukten und am wenigsten geeignet für eine parfümfreie oder klinische Positionierung.",
-    traditional:
-      "Rosenwasser und Orangenblütenwasser gehören in Marokko zur alltäglichen Schönheitspflege und Gastfreundschaft. Ihre Düfte mit schwarzer Seife zu verbinden, ist eine zeitgemäße Interpretation dieses Erbes.",
-    applications: [
-      "Geschenkboxen und Präsentkörbe",
-      "Beauty-Displays in Boutiquen und Kaufhäusern",
-      "Hochzeits-, Hotel- und Firmengeschenke",
-      "Eine blumige Behandlungsoption auf der Spa-Karte",
-    ],
+    keyPoints: ["Beldi-Olivenbasis mit blumigem Profil aus Rose und Orangenblüte", "Entwickelt für Handel und Geschenke", "Gleiche Hamam-Anwendung wie die Naturvariante", "Duftinhaltsstoffe im technischen Datenblatt angegeben"],
+    idealFor: ["Geschenkboxen und Präsentkörbe", "Boutiquen und Concept Stores", "Hochzeits-, Hotel- und Firmengeschenke", "Eine blumige Option auf der Spa-Karte"],
     usage: [
       "Auf warme, feuchte Haut auftragen; der Duft entfaltet sich mit Wärme und Feuchtigkeit.",
-      "Einige Minuten einwirken lassen, Augen aussparen.",
-      "Gründlich abspülen, danach auf Wunsch mit dem Kessa-Handschuh fortfahren.",
+      "Einige Minuten (in der Regel 5–10) einwirken lassen, Augen aussparen.",
+      "Gründlich abspülen, danach auf Wunsch den Kessa-Handschuh verwenden.",
       "Nach dem letzten Abspülen eine Feuchtigkeitspflege auftragen.",
     ],
-    precautions: [
-      "Enthält Duftstoffe: bei empfindlicher oder reaktiver Haut zuerst an einer kleinen Stelle testen.",
-      "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
-      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden.",
+    precautions: ["Enthält Duftstoffe: bei empfindlicher Haut zuerst an einer kleinen Stelle testen.", "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.", "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden."],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "TODO(HAMZA): Quelle von Rose und Orangenblüte – Blütenwasser, ätherisches Öl oder Duftstoff?" },
+      { label: "Duftstoffallergene", value: "TODO(HAMZA): Liste der Duftstoffallergene (nach EU-Vorschriften auf dem Etikett anzugeben)" },
+      { label: "Farbe", value: "Dunkelbraun" },
+      { label: "Duft", value: "Blumige Rose mit frischer Orangenblütennote" },
+      { label: "Textur", value: "Weiche Paste" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
     ],
+    difference: "Die ausgeprägteste „Handels“-Seife des Sortiments. Die naheliegende Wahl neben Rosen- oder Orangenblütenprodukten; am wenigsten geeignet für eine parfümfreie Positionierung.",
+    traditional: "Rosenwasser und Orangenblütenwasser gehören in Marokko zur alltäglichen Schönheitspflege und Gastfreundschaft; ihre Düfte mit schwarzer Seife zu verbinden, ist eine zeitgemäße Interpretation dieses Erbes.",
     bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg"],
     retailFormats: ["Tiegel von 100 g bis 1 kg", "Geschenkkartons bei Private-Label-Projekten"],
-    privateLabel:
-      "Zum Etikettieren ab 50 Stück. Eine Variante nur mit Rose oder nur mit Orangenblüte ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
-    storage:
-      "Fest verschlossen halten, damit die blumigen Noten erhalten bleiben, kühl, trocken und vor direkter Sonne geschützt lagern und kein Wasser in den Tiegel gelangen lassen. Die Haltbarkeit ist im technischen Datenblatt angegeben.",
+    privateLabel: "Zum Etikettieren ab 50 Stück. Eine Variante nur mit Rose oder nur mit Orangenblüte ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
+    storage: "Fest verschlossen halten, damit die blumigen Noten erhalten bleiben; kühl, trocken und vor direkter Sonne geschützt lagern.",
     faq: [
-      {
-        q: "Wird sie mit echter Rose und Orangenblüte hergestellt?",
-        a: "Die genauen Duftinhaltsstoffe sind im technischen Datenblatt aufgeführt. Wir beschreiben sie dort präzise statt auf einem Werbeetikett, damit Ihre INCI-Liste und Ihre Aussagen zum Produkt passen.",
-      },
-      {
-        q: "Kann ich nur Rose oder nur Orangenblüte bekommen?",
-        a: "Ja, als individuelle Rezeptur für Private Label. Nennen Sie uns den gewünschten Duft und Ihren Markt.",
-      },
-      {
-        q: "Liefern Sie Geschenkboxen?",
-        a: "Geschenkkartons können Teil eines Private-Label-Projekts sein. Senden Sie uns Ihre Idee und die Menge, und wir erstellen ein Angebot.",
-      },
+      { q: "Wird sie mit echter Rose und Orangenblüte hergestellt?", a: "Die genauen Duftinhaltsstoffe sind im technischen Datenblatt angegeben, damit Ihre INCI-Liste und Ihre Aussagen zum Produkt passen." },
+      { q: "Kann ich nur Rose oder nur Orangenblüte bekommen?", a: "Ja, als individuelle Rezeptur für Private Label." },
+      { q: "Liefern Sie Geschenkboxen?", a: "Geschenkkartons können Teil eines Private-Label-Projekts sein; senden Sie uns Ihre Idee und die Menge." },
+    ],
+  },
+  {
+    slug: "argan-oil-black-soap",
+    name: "Schwarze Seife mit Arganöl",
+    tagline: "Beldi-Olivenpaste mit marokkanischem Arganöl für Premium-Sortimente.",
+    intro:
+      "Schwarze Seife mit zugesetztem Arganöl – die Kombination, die viele Einkäufer für ein Sortiment rund um das „marokkanische Ritual“ suchen. Gleiche traditionelle Paste und Anwendung, mit dem bekanntesten Kosmetiköl Marokkos auf der Inhaltsstoffliste.",
+    metaTitle: "Schwarze Seife mit Arganöl | Großhandel",
+    metaDescription:
+      "Marokkanische schwarze Seife mit Arganöl für Premium-Handel, Geschenksets und Spas. Großhandel ab 5 kg, Private Label ab 50–100 Stück, CoA und SDB.",
+    imageAlt: "Tiegel mit schwarzer Seife mit Arganöl von Moroccan Black Soap mit Arganfrüchten",
+    galleryAlts: ["Nahaufnahme goldbernsteinfarbener schwarzer Seifenpaste mit Arganöl", "Geöffneter Tiegel schwarzer Seife mit Arganöl neben Arganfrüchten"],
+    tags: ["Reinigung", "Geschmeidigkeit", "Premium"],
+    overview: [
+      "Die schwarze Seife mit Arganöl verbindet die Beldi-Olivenpaste mit Arganöl, das aus den Kernen des im Südwesten Marokkos wachsenden Arganbaums gepresst wird.",
+      "Die Zugabe betrifft vor allem die Produktgeschichte und die Inhaltsstoffliste: Arganöl ist die marokkanische Zutat, die die meisten Verbraucher bereits kennen, und passt daher in Premium-Tiegel, Geschenkboxen und Hamam-Sets.",
+      "Die Paste ist heller und goldener als die Naturvariante, mit derselben weichen Textur und Hamam-Anwendung. Der Arganölanteil ist im technischen Datenblatt angegeben, sodass Ihr Etikett von Charge zu Charge korrekt bleibt.",
+    ],
+    keyPoints: ["Beldi-Olivenpaste mit Arganöl", "Goldbernsteinfarbene Paste", "Starke Geschichte für Handel und Geschenke", "Arganölanteil für Ihr Etikett dokumentiert"],
+    idealFor: ["Premium-Einzelhandel und E-Commerce", "Hamam-Geschenksets mit Kessa-Handschuh", "Spa-Verkaufstheken", "Gästeartikel-Programme in Hotels"],
+    usage: [
+      "Eine dünne Schicht auf warme, feuchte Haut auftragen, Augen aussparen.",
+      "Einige Minuten (in der Regel 5–10) einwirken lassen, dann gründlich abspülen.",
+      "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen und erneut abspülen.",
+      "Anschließend Arganöl oder eine Feuchtigkeitspflege auftragen.",
+    ],
+    precautions: [
+      "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
+      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
+      "Menschen mit Nussallergie sollten die Inhaltsstoffliste prüfen und sich vor der Anwendung beraten lassen.",
+    ],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Arganöl (Argania spinosa kernel oil)" },
+      { label: "Arganölanteil in %", value: "TODO(HAMZA): Arganölanteil in Prozent" },
+      { label: "Herkunft des Arganöls / Kooperative", value: "TODO(HAMZA): Herkunft des Arganöls und Kooperative" },
+      { label: "Farbe", value: "Goldbernstein" },
+      { label: "Duft", value: "Milder Olivengeruch mit leicht nussiger Note" },
+      { label: "Textur", value: "Weiche, glatte Paste" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference:
+      "Reinigung und Anwendung entsprechen der natürlichen Beldi-Seife. Neu ist das Arganöl in der Rezeptur und auf dem Etikett. Wir behaupten nicht, dass das Öl die Seife feuchtigkeitsspendender macht; eine solche Aussage erfordert eigene Belege.",
+    traditional: "Im marokkanischen Hamam sind schwarze Seife und Arganöl in der Regel zwei Schritte – die Seife vor dem Kessa-Handschuh, das Öl danach. Beides in einem Tiegel zu vereinen, ist ein modernes Format.",
+    bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg für Spa-Behandlungen und zum Nachfüllen"],
+    retailFormats: ["Tiegel mit 100 g, 200 g, 250 g und 500 g", "Verpackung in Geschenkboxen bei Private-Label-Projekten"],
+    privateLabel: "Eines der meistgefragten Private-Label-Produkte. Zum Etikettieren ab 50 Stück; ein bestimmter Arganölanteil ist eine individuelle Rezeptur.",
+    storage: "Geschlossen, kühl und trocken lagern, geschützt vor Licht und Wärme, die zugesetzte Öle schneller altern lassen können. Einen trockenen Spatel verwenden.",
+    faq: [
+      { q: "Wie viel Arganöl enthält die Seife?", a: "Der Anteil ist im technischen Datenblatt angegeben, das Sie mit Ihrem Angebot erhalten." },
+      { q: "Ist das Arganöl bio-zertifiziert?", a: "Auf dieser Website beanspruchen wir keine Bio-Zertifizierung. Wenn Ihr Markt sie verlangt, fragen Sie uns – wir bestätigen, was sich für genau dieses Produkt belegen lässt." },
+      { q: "Kann ich sie als Gesichtsseife verkaufen?", a: "Schwarze Seife ist traditionell ein Körperprodukt; Ihre Sicherheitsbewertung und Ihr Etikett müssen jede Anwendung im Gesicht abdecken." },
     ],
   },
   {
@@ -302,72 +317,164 @@ const products: ProductContent[] = [
     name: "Schwarze Seife mit Rhassoul-Tonerde",
     tagline: "Beldi-Paste mit marokkanischer Rhassoul-Tonerde (Ghassoul) – zwei Hamam-Klassiker in einem.",
     intro:
-      "Marokkanische schwarze Seife, gemischt mit Rhassoul, der mineralischen Tonerde aus dem Mittleren Atlas, die ebenfalls im Hamam verwendet wird. Eine vollere, erdigere Paste für Tonerde-Behandlungen und mineralisch positionierte Sortimente.",
+      "Schwarze Seife, gemischt mit Rhassoul, der mineralischen Tonerde aus dem Mittleren Atlas, die ebenfalls im Hamam verwendet wird. Eine vollere, erdigere Paste für Tonerde-Behandlungen und mineralische Sortimente.",
     metaTitle: "Schwarze Seife mit Rhassoul | Hamamseife Großhandel",
     metaDescription:
-      "Marokkanische schwarze Seife mit Rhassoul-Tonerde (Ghassoul) für Hamam-Behandlungen und mineralische Körperpflege. Lose Ware ab 5 kg, Tiegel ab 50 Stück.",
-    imageAlt: "Tiegel mit schwarzer Seife mit Rhassoul-Tonerde neben Rhassoul-Stücken und -Pulver",
-    galleryAlts: [
-      "Schale mit schwarzer Seife, Holzlöffel, schwarzem Kessa-Handschuh und Oliven",
-      "Arm wird im Hamam mit einem schwarzen Kessa-Handschuh gepeelt",
-    ],
+      "Marokkanische schwarze Seife mit Rhassoul (Ghassoul) für Hamam-Behandlungen und mineralische Körperpflege. Großhandel ab 5 kg, Private Label ab 50–100.",
+    imageAlt: "Tiegel mit schwarzer Seife mit Rhassoul-Tonerde von Moroccan Black Soap neben Tonerdestücken",
+    galleryAlts: ["Nahaufnahme schwarzer Seife mit Rhassoul-Tonerde", "Schale mit schwarzer Seife, Holzlöffel, schwarzem Kessa-Handschuh und Oliven"],
+    tags: ["Reinigung", "Mineralisch", "Tonerde-Ritual"],
     overview: [
-      "Rhassoul (auch Ghassoul geschrieben) ist eine Tonerde, die in der Region des Mittleren Atlas in Marokko abgebaut wird. Im Hamam wird sie traditionell mit Wasser – oft mit Rosen- oder Orangenblütenwasser – angerührt und als Körper- oder Haarmaske verwendet.",
-      "In dieser Seife ist Rhassoul in die Beldi-Olivenpaste eingearbeitet. Die Tonerde verleiht der Paste mehr Körper sowie ein leicht erdiges Hautgefühl und einen erdigen Geruch – und sie ermöglicht es einem Spa oder einer Marke, zwei typische Hamam-Zutaten in einem Produkt zu vereinen.",
-      "Sie wird wie die anderen schwarzen Seifen angewendet – auf warme Haut aufgetragen, abgespült, gefolgt vom Kessa-Handschuh – und fügt sich selbstverständlich in Tonerde-Behandlungen ein.",
+      "Rhassoul (auch Ghassoul geschrieben) ist eine Tonerde, die im Mittleren Atlas abgebaut wird. Im Hamam wird sie traditionell mit Wasser angerührt und als Körper- oder Haarmaske verwendet.",
+      "In dieser Seife ist Rhassoul in die Beldi-Olivenpaste eingearbeitet. Die Tonerde verleiht der Paste mehr Körper und ein erdiges Hautgefühl – und ermöglicht es einem Spa oder einer Marke, zwei Hamam-Zutaten in einem Produkt zu vereinen.",
+      "Sie wird wie die anderen schwarzen Seifen angewendet und passt zu Tonerde-Behandlungen.",
     ],
-    identity: [
-      { label: "Produktart", value: "Weiche Kaliseifenpaste mit Tonerde" },
-      { label: "Basis", value: "Olivenöl und Olivenfruchtfleisch, verseift" },
-      { label: "Zugesetzter Inhaltsstoff", value: "Rhassoul-Tonerde (Ghassoul) aus Marokko" },
-      { label: "INCI-Deklaration", value: "Angegeben im technischen Datenblatt, das Sie mit Ihrem Angebot erhalten" },
-    ],
-    character: [
-      { label: "Textur", value: "Dichtere Paste mit feinem Tonerde-Körper" },
-      { label: "Aussehen", value: "Braun mit mattem, erdigem Ton" },
-      { label: "Duft", value: "Olive und mineralisch, ohne zugesetztes Parfüm" },
-      { label: "Abspülen", value: "Gründlich abspülen – Tonerdepartikel benötigen etwas mehr Wasser" },
-    ],
-    difference:
-      "Sie ist die einzige Seife unseres Sortiments mit einem mineralischen Inhaltsstoff. Sie eignet sich für Tonerde-Behandlungen und „mineralische“ Produktgeschichten. Durch ihre dichtere Textur ist sie etwas weniger fließfähig als die Naturvariante; wir behaupten nicht, dass sie über die normale Reinigung hinaus entgiftet oder klärt.",
-    traditional:
-      "Rhassoul wird in marokkanischen Hamams seit Generationen verwendet, meist als separate Maske. Schwarze Seife und Rhassoul kommen häufig beim selben Hamambesuch zum Einsatz – das ist die Idee hinter ihrer Kombination.",
-    applications: [
-      "Hamam-Rituale und Spa-Karten rund um Tonerde",
-      "Körperpflegesortimente mit mineralischem oder erdigem Thema",
-      "Verkaufstiegel neben reinem Rhassoul und Kessa-Handschuhen",
-      "Signature-Behandlungen in Hotel- und Riad-Spas",
-    ],
+    keyPoints: ["Beldi-Olivenpaste mit Rhassoul-Tonerde", "Dichtere, erdigere Textur", "Vereint Seife und Tonerde in einem Produkt", "Ohne zugesetztes Parfüm"],
+    idealFor: ["Hamam-Rituale rund um Tonerde", "Mineralische Körperpflegesortimente", "Handel neben reinem Rhassoul und Kessa-Handschuhen", "Signature-Behandlungen in Hotel- und Riad-Spas"],
     usage: [
       "Eine dünne Schicht auf warme, feuchte Haut auftragen, Augen aussparen.",
-      "Einige Minuten einwirken lassen, während die Haut warm bleibt.",
-      "Gründlich mit warmem Wasser abspülen, bis keine Tonerde mehr zurückbleibt.",
+      "Einige Minuten (in der Regel 5–10) einwirken lassen, während die Haut warm bleibt.",
+      "Gründlich abspülen, bis keine Tonerde mehr zurückbleibt.",
+      "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen, abspülen und eine Feuchtigkeitspflege auftragen.",
+    ],
+    precautions: ["Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.", "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.", "Böden gut abspülen – Tonerderückstände können Oberflächen rutschig machen."],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Rhassoul-Tonerde (Ghassoul) aus Marokko" },
+      { label: "Rhassoul-Anteil in %", value: "TODO(HAMZA): Anteil der Rhassoul-Tonerde in Prozent" },
+      { label: "Farbe", value: "Braun mit mattem, erdigem Ton" },
+      { label: "Duft", value: "Olive und mineralisch, ohne Parfüm" },
+      { label: "Textur", value: "Dichtere Paste mit feinem Tonerde-Körper" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference: "Die einzige Seife des Sortiments mit einer mineralischen Tonerde. Durch ihre dichtere Textur ist sie etwas weniger fließfähig als die Naturvariante. Wir behaupten nicht, dass sie über die normale Reinigung hinaus entgiftet oder klärt.",
+    traditional: "Rhassoul wird in marokkanischen Hamams seit Generationen verwendet, meist als separate Maske; Seife und Tonerde kommen oft beim selben Hamambesuch zum Einsatz.",
+    bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg"],
+    retailFormats: ["Tiegel von 100 g bis 1 kg"],
+    privateLabel: "Zum Etikettieren ab 50 Stück. Ein anderer Tonerdeanteil ist eine individuelle Rezeptur.",
+    storage: "Geschlossen, kühl und trocken lagern; die Tonerde kann Feuchtigkeit aufnehmen, daher niemals Wasser in den Tiegel geben.",
+    faq: [
+      { q: "Ist das dasselbe wie eine Rhassoul-Maske?", a: "Nein. Es ist eine Seife, die Tonerde enthält; eine Rhassoul-Maske ist reine, mit Wasser angerührte Tonerde." },
+      { q: "Macht die Tonerde die Seife zu einem „Detox“-Produkt?", a: "Detox-Aussagen treffen wir nicht. Die Seife reinigt wie jede Seife; die Tonerde verändert Textur und Hautgefühl." },
+      { q: "Verkaufen Sie auch reine Rhassoul-Tonerde?", a: "Diese Website konzentriert sich auf schwarze Seife; fragen Sie unser Team nach reinem Rhassoul." },
+    ],
+  },
+  {
+    slug: "aker-fassi-black-soap",
+    name: "Schwarze Seife mit Aker Fassi",
+    tagline: "Beldi-Seife mit Aker Fassi, dem traditionellen roten Schönheitspulver aus Fès.",
+    intro:
+      "Schwarze Seife mit Aker Fassi, dem roten Schönheitspulver aus Fès, das Lieferanten als Mischung aus Mohnblüten und Granatapfelschale beschreiben. Eine rötliche Paste mit Ritualgeschichte, gemacht für Geschenk- und Handelssortimente.",
+    metaTitle: "Schwarze Seife mit Aker Fassi | Großhandel",
+    metaDescription:
+      "Marokkanische schwarze Seife mit Aker Fassi, dem traditionellen roten Pulver aus Fès: rötliche Paste für Geschenk- und Handelssortimente. Ab 5 kg.",
+    imageAlt: "Nahaufnahme roter schwarzer Seifenpaste mit Aker Fassi von Moroccan Black Soap",
+    galleryAlts: ["Tiegel mit schwarzer Seife mit Aker Fassi", "Schwarze Seife mit Aker Fassi in einem Geschenk-Arrangement"],
+    tags: ["Reinigung", "Rötliche Farbe", "Ritualgeschichte"],
+    overview: [
+      "Aker Fassi – wörtlich „das Rot von Fès“ – ist ein traditionelles marokkanisches Schönheitspulver. Lieferanten beschreiben es meist als Mischung aus Mohnblüten und Granatapfelschale; in den Souks von Fès wird es seit Langem für Schönheitsrituale verkauft.",
+      "In unsere Beldi-Olivenpaste eingearbeitet, verleiht es der Seife eine tiefrote, rötliche Farbe. Textur und Hamam-Anwendung bleiben die einer schwarzen Seife.",
+      "Ihr Reiz ist optisch und kulturell: eine auffällige Farbe und eine in Fès verwurzelte Geschichte – damit ist sie die naheliegende Wahl für Geschenkboxen, Boutique-Sortimente und Private-Label-Kollektionen, die mehr bieten möchten als die klassische dunkle Seife.",
+      "Wir beschreiben, was im Tiegel ist und wie es angewendet wird. Aussagen zu Farbe, Ton oder Helligkeit der Haut treffen wir nicht.",
+    ],
+    keyPoints: ["Beldi-Olivenpaste mit Aker Fassi", "Tiefrote, rötliche Farbe", "Eine traditionelle Zutat aus Fès mit starker Geschichte", "Zusammensetzung und Schwermetallprüfung im Analysenzertifikat (CoA) dokumentiert"],
+    idealFor: ["Geschenk- und Boutique-Sortimente", "Private-Label-Kollektionen in mehreren Farben", "Hamam-Rituale mit „Fès“-Geschichte", "Concept Stores und E-Commerce"],
+    usage: [
+      "Eine dünne Schicht auf warme, feuchte Haut auftragen, Augen aussparen.",
+      "Einige Minuten (in der Regel 5–10) einwirken lassen.",
+      "Gründlich mit warmem Wasser abspülen.",
       "Auf Wunsch mit dem Kessa-Handschuh ein Peeling machen, abspülen und eine Feuchtigkeitspflege auftragen.",
     ],
     precautions: [
       "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
-      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst testen.",
-      "Duschen und Böden gut abspülen – Tonerderückstände können Oberflächen rutschig machen.",
+      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
+      "Die rote Farbe kann leichte Spuren auf Handtüchern oder Fugen hinterlassen – gut abspülen.",
+      "Außerhalb der Reichweite von Kindern aufbewahren.",
     ],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Aker Fassi (traditionelles rotes Pulver aus Fès)" },
+      { label: "Zusammensetzung / INCI von Aker Fassi", value: "TODO(HAMZA): Zusammensetzung und INCI von Aker Fassi" },
+      { label: "Schwermetallprüfung (Blei, Cadmium) im CoA", value: "TODO(HAMZA): Schwermetallprüfung (Blei, Cadmium) im Analysenzertifikat" },
+      { label: "Farbe", value: "Tiefrot bis rötlich braun" },
+      { label: "Duft", value: "TODO(HAMZA): Beschreibung des Dufts" },
+      { label: "Textur", value: "Weiche, glänzende Paste" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference: "Neben Nila die farbintensivste Seife des Sortiments. Wählen Sie sie wegen ihrer Optik und ihrer Geschichte aus Fès; sie reinigt wie jede andere schwarze Seife unserer Kollektion.",
+    traditional: "Aker Fassi gehört seit Generationen zur marokkanischen Schönheitspflege, besonders in Fès. Die Verbindung mit schwarzer Seife vereint zwei Hamam-Traditionen in einem Tiegel.",
     bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg"],
-    retailFormats: ["Tiegel von 100 g bis 1 kg"],
-    privateLabel:
-      "Zum Etikettieren ab 50 Stück in Standardtiegeln. Ein anderer Tonerdeanteil ist eine individuelle Rezeptur und wird projektbezogen kalkuliert.",
-    storage:
-      "Geschlossen, kühl und trocken lagern; die Tonerde kann Feuchtigkeit aufnehmen, daher niemals Wasser in den Tiegel geben. Tritt etwas Öl an der Oberfläche aus, vorsichtig mit einem trockenen Spatel umrühren. Die Haltbarkeit ist im technischen Datenblatt angegeben.",
+    retailFormats: ["Tiegel von 100 g bis 1 kg", "Geschenkkartons bei Private-Label-Projekten"],
+    privateLabel: "Zum Etikettieren ab 50–100 Stück. Ideal als Teil einer mehrfarbigen Private-Label-Kollektion.",
+    storage: "Geschlossen, kühl, trocken und vor Sonnenlicht geschützt lagern, damit die Farbe stabil bleibt. Einen trockenen Spatel verwenden.",
     faq: [
-      {
-        q: "Ist das dasselbe wie eine Rhassoul-Maske?",
-        a: "Nein. Es ist eine Seife, die Tonerde enthält. Eine Rhassoul-Maske besteht aus reiner, mit Wasser angerührter Tonerde, die auf der Haut belassen wird. Manche Spas bieten beides im selben Ritual an.",
-      },
-      {
-        q: "Macht die Tonerde die Seife zu einem „Detox“-Produkt?",
-        a: "Detox-Aussagen treffen wir nicht. Die Seife reinigt die Haut wie jede Seife; die Tonerde verändert ihre Textur und ihr sensorisches Profil.",
-      },
-      {
-        q: "Verkaufen Sie auch reine Rhassoul-Tonerde?",
-        a: "Diese Website konzentriert sich auf schwarze Seife. Wenn Sie reines Rhassoul für eine Behandlung benötigen, fragen Sie unser Team – wir sagen Ihnen, was wir liefern können.",
-      },
+      { q: "Was ist Aker Fassi?", a: "Ein traditionelles rotes Schönheitspulver aus Fès, das Lieferanten meist als Mohnblüten und Granatapfelschale beschreiben. Die genaue Zusammensetzung unseres Pulvers ist im technischen Datenblatt angegeben." },
+      { q: "Verändert Aker Fassi die Hautfarbe?", a: "Aussagen zu Hautfarbe oder Hautton treffen wir nicht. Die Seife reinigt wie jede schwarze Seife; Aker Fassi gibt ihr Farbe und Geschichte." },
+      { q: "Wird sie auf Schwermetalle geprüft?", a: "Natürliche Pigmente sollten auf Blei und Cadmium geprüft werden. Fragen Sie uns nach dem Analysenzertifikat (CoA) der Charge, die Sie kaufen." },
+    ],
+  },
+  {
+    slug: "nila-black-soap",
+    name: "Schwarze Seife mit Nila (Indigo)",
+    tagline: "Beldi-Seife mit marokkanischem blauem Nila, für markante Handels- und Geschenksortimente.",
+    intro:
+      "Schwarze Seife mit marokkanischem blauem Nila, einer bekannten Hamam-Zutat. Ihre markante blauschwarze Farbe macht sie zu einem auffälligen Produkt für Verkaufsregale und Geschenksets.",
+    metaTitle: "Schwarze Seife mit Nila Großhandel | Blaue Beldi",
+    metaDescription:
+      "Marokkanische schwarze Seife mit blauem Nila: markante blauschwarze Paste für Handel und Geschenksets. Großhandel ab 5 kg, Private Label ab 50–100 Stück.",
+    imageAlt: "Nahaufnahme blauschwarzer schwarzer Seifenpaste mit Nila von Moroccan Black Soap",
+    galleryAlts: ["Tiegel mit schwarzer Seife mit Nila", "Schwarze Seife mit Nila in einem Hamam-Ambiente"],
+    tags: ["Reinigung", "Blauschwarze Farbe", "Hamam-Zutat"],
+    overview: [
+      "Nila – marokkanisches Blau – wird im ganzen Land in den Souks verkauft und ist jedem vertraut, der das Hamam kennt. Sein tiefes Blau ist unverwechselbar.",
+      "In die Beldi-Olivenpaste eingearbeitet, verleiht es der Seife eine glänzende blauschwarze Farbe, die im Regal oder in einer Geschenkbox auffällt. Textur und Anwendung bleiben die einer schwarzen Seife.",
+      "Der Begriff „Nila“ umfasst verschiedene Materialien: Manche sind Pflanzenpulver aus Indigofera, andere mineralische Pigmente. Die Quelle bestimmt die INCI-Bezeichnung und das Etikett; deshalb bestätigen wir sie vor Ihrer Bestellung im technischen Datenblatt.",
+      "Wir beschreiben die Farbe der Seife, keine Wirkung auf die Haut: Aussagen zu Aufhellung oder Hautton treffen wir nicht.",
+    ],
+    keyPoints: ["Beldi-Olivenpaste mit blauem Nila", "Markante, glänzende blauschwarze Farbe", "Eine bekannte marokkanische Hamam-Zutat", "Quelle und INCI von Nila im technischen Datenblatt bestätigt"],
+    idealFor: ["Verkaufsregale und E-Commerce", "Geschenksets und mehrfarbige Kollektionen", "Private-Label-Linien", "Hamams mit einem „blauen“ Ritual"],
+    usage: [
+      "Eine dünne Schicht auf warme, feuchte Haut auftragen, Augen aussparen.",
+      "Einige Minuten (in der Regel 5–10) einwirken lassen.",
+      "Gründlich mit warmem Wasser abspülen.",
+      "Ein dunkles Handtuch verwenden; auf Wunsch mit dem Kessa-Handschuh ein Peeling machen, abspülen und eine Feuchtigkeitspflege auftragen.",
+    ],
+    precautions: [
+      "Nur zur äußerlichen Anwendung; Kontakt mit den Augen vermeiden.",
+      "Nicht auf verletzter, gereizter oder sonnenverbrannter Haut anwenden; bei empfindlicher Haut zuerst an einer kleinen Stelle testen.",
+      "Die blaue Farbe kann Handtücher oder Haut vorübergehend färben – gut abspülen.",
+      "Außerhalb der Reichweite von Kindern aufbewahren.",
+    ],
+    specs: [
+      { label: "Basis", value: BASE },
+      { label: "Hauptzutat", value: "Marokkanisches blaues Nila" },
+      { label: "Quelle des Nila", value: "TODO(HAMZA): Pflanzenpulver aus Indigofera oder mineralisches Pigment? (bestimmt die INCI)" },
+      { label: "Weitere Inhaltsstoffe", value: "TODO(HAMZA): Ihr Foto wurde als „Aker Fassi + Nila“ beschrieben – enthält diese Seife auch Aker Fassi?" },
+      { label: "Kann Handtücher/Haut vorübergehend färben", value: "TODO(HAMZA): bestätigen, ob sie Handtücher oder Haut vorübergehend färben kann" },
+      { label: "Farbe", value: "Glänzend blauschwarz" },
+      { label: "Duft", value: "TODO(HAMZA): Beschreibung des Dufts" },
+      { label: "Textur", value: "Weiche, glänzende Paste" },
+      { label: "INCI", value: INCI },
+      { label: "Verpackungsgrößen", value: PACK },
+      { label: "Mindestbestellmenge", value: MOQ },
+      { label: "Haltbarkeit", value: SHELF },
+    ],
+    difference: "Neben Aker Fassi die farbintensivste Seife des Sortiments. Wählen Sie sie wegen ihrer markanten Optik; sie reinigt wie jede andere schwarze Seife unserer Kollektion.",
+    traditional: "Nila ist ein Klassiker des marokkanischen Hamams und des Souks. Die Verbindung mit schwarzer Seife vereint zwei vertraute Hamam-Zutaten.",
+    bulkFormats: ["Eimer mit 2, 5, 10 und 25 kg"],
+    retailFormats: ["Tiegel von 100 g bis 1 kg", "Geschenkkartons bei Private-Label-Projekten"],
+    privateLabel: "Zum Etikettieren ab 50–100 Stück. Ideal neben Aker Fassi und Naturseife in einer Farbkollektion.",
+    storage: "Geschlossen, kühl, trocken und vor Sonnenlicht geschützt lagern. Einen trockenen Spatel verwenden und kein Wasser in den Tiegel gelangen lassen.",
+    faq: [
+      { q: "Was ist Nila?", a: "Ein marokkanischer blauer Farbstoff, der im Hamam verwendet wird. Je nach Lieferant ist es ein Pflanzenpulver (Indigofera) oder ein mineralisches Pigment; unseres ist im technischen Datenblatt spezifiziert." },
+      { q: "Hellt Nila die Haut auf?", a: "Aussagen zu Aufhellung oder Hautton treffen wir nicht. Nila gibt der Seife ihre Farbe." },
+      { q: "Färbt sie Handtücher?", a: "Stark gefärbte Seifen können vorübergehende Spuren hinterlassen. Gut abspülen und dunkle Handtücher verwenden; das Verhalten unserer Charge bestätigen wir auf Anfrage." },
     ],
   },
   {
@@ -375,72 +482,52 @@ const products: ProductContent[] = [
     name: "Individuelle Rezepturen für schwarze Seife",
     tagline: "Ein Entwicklungsservice: Ihr Duft, Ihre Zugaben, Ihre Verpackung auf authentischer Beldi-Basis.",
     intro:
-      "Ein Service, kein Lagerprodukt: Wir passen die Beldi-Olivenbasis an Ihr Briefing an – ätherische Öle, pflanzliche Zugaben, Duftintensität, Verpackung – und produzieren nach Musterfreigabe unter Ihrer Marke.",
+      "Ein Service, kein Lagerprodukt: Wir passen die Beldi-Olivenbasis an Ihr Briefing an – ätherische Öle, pflanzliche Zugaben, Duftintensität, Farbe, Verpackung – und produzieren nach Musterfreigabe unter Ihrer Marke.",
     metaTitle: "Individuelle Rezepturen | Schwarze Seife als Private Label",
     metaDescription:
-      "Ihre eigene marokkanische schwarze Seife: individuelle Düfte, Zugaben und Verpackung auf authentischer Beldi-Basis. Musterfreigabe vorab, Angebot je Projekt.",
-    imageAlt: "Acht Tiegel mit individuellen Rezepturen schwarzer Seife in verschiedenen Farben und Texturen",
+      "Ihre eigene marokkanische schwarze Seife: individuelle Düfte, Zugaben, Farben und Verpackung auf Beldi-Basis. Erst Muster, dann Angebot je Projekt.",
+    imageAlt: "Acht Tiegel mit individuellen Rezepturen schwarzer Seife in verschiedenen Farben von Moroccan Black Soap",
     galleryAlts: [
       "Hände in Handschuhen füllen einen Tiegel schwarze Seife auf einer Präzisionswaage ab",
       "Mitarbeiter bringt an einem Packtisch Etiketten auf Tiegel mit schwarzer Seife an",
     ],
+    tags: ["Ihre Rezeptur", "Erst Muster", "Private Label"],
     overview: [
       "Individuelle Rezepturen richten sich an Marken, die etwas benötigen, das unser Standardsortiment nicht bietet: eine bestimmte Mischung ätherischer Öle, eine pflanzliche Zugabe, eine andere Duftintensität oder eine parfümfreie Version für eine bestimmte Aussage.",
-      "Wir gehen immer von authentischer Beldi-Olivenpaste aus. Jede Änderung wird auf Stabilität und auf die Anforderungen Ihrer Sicherheitsbewertung geprüft und dann als Muster hergestellt. Sie geben Textur, Duft und Verpackung frei, bevor in größerer Menge produziert wird.",
-      "Da jedes Projekt anders ist, veröffentlichen wir für individuelle Arbeiten keine festen Spezifikationen, Preise oder Lieferzeiten. Diese werden nach dem Briefing und der Musterrunde schriftlich bestätigt.",
+      "Wir gehen immer von authentischer Beldi-Olivenpaste aus. Jede Änderung wird auf Stabilität und auf die Anforderungen Ihrer Sicherheitsbewertung geprüft und dann als Muster hergestellt, die Sie vor jeder Produktion in größerer Menge freigeben.",
+      "Da jedes Projekt anders ist, werden Spezifikationen, Preise und Lieferzeiten nach dem Briefing und der Musterrunde schriftlich bestätigt.",
     ],
-    identity: [
-      { label: "Art des Service", value: "Anpassung der Rezeptur und Private-Label-Produktion" },
+    keyPoints: ["Authentische Beldi-Olivenbasis", "Duft, Zugaben, Farbe und Verpackung nach Ihren Vorgaben", "Musterrunden vor der Produktion", "Technisches Datenblatt für Ihre Rezeptur"],
+    idealFor: ["Marken, die einen Signature-Duft benötigen", "Parfümfreie oder allergenbewusste Positionierung", "Spa-Gruppen, die eine exklusive Seife wünschen", "Händler, die eine Kollektion mit mehreren Düften aufbauen"],
+    usage: [
+      "Senden Sie Ihr Briefing: Markt, Vertriebskanal, Duft oder Zugaben, Tiegelgröße, Menge, Etikettsprachen.",
+      "Wir bestätigen die Machbarkeit und schlagen eine Basis und Optionen vor.",
+      "Sie erhalten Muster und geben Textur, Duft und Verpackung frei.",
+      "Sie bestätigen die Druckvorlage und die INCI-Deklaration für Ihr Etikett; wir produzieren, prüfen die Charge und bereiten die Exportunterlagen vor.",
+    ],
+    precautions: [
+      "Die Sicherheitsbewertung Ihres Produkts und die behördliche Notifizierung in Ihrem Markt (z. B. verantwortliche Person in der EU und CPNP) bleiben Ihre Verantwortung; wir liefern die dafür benötigten technischen Informationen.",
+      "Für manche ätherischen Öle gelten Höchstmengen; wir sagen Ihnen, wenn eine Anfrage nicht wie gewünscht umsetzbar ist.",
+    ],
+    specs: [
       { label: "Basis", value: "Authentische Beldi-Olivenseifenpaste" },
-      { label: "Mögliche Änderungen", value: "Ätherische Öle, Duftintensität, pflanzliche Zugaben, Tonerde, Verpackung und Etikettierung" },
-      { label: "Ergebnis", value: "Freigegebene Muster, danach Produktion mit Chargenunterlagen" },
-    ],
-    character: [
+      { label: "Mögliche Änderungen", value: "Ätherische Öle, Duftintensität, pflanzliche Zugaben, Tonerde, Farbe, Verpackung und Etikettierung" },
       { label: "Mindestmenge", value: "Projektbezogen kalkuliert – in der Regel 200–500 Stück" },
       { label: "Musterrunde", value: "Ja, vor jeder Produktionszusage" },
       { label: "Zeitplan", value: "Nach Musterfreigabe bestätigt" },
       { label: "Unterlagen", value: "Technisches Datenblatt mit INCI, CoA je Charge, SDB" },
     ],
-    difference:
-      "Unsere fünf Standardseifen können ab 50 Stück ohne Rezepturänderung als Private Label angeboten werden. Eine individuelle Rezeptur ist nur dann der richtige Weg, wenn die Rezeptur selbst geändert werden muss – das dauert länger und erfordert größere Mengen.",
-    traditional:
-      "Marokkanische Familien haben schwarze Seife schon immer mit heimischen Pflanzen wie Eukalyptus abgewandelt. Individuelle Rezepturen greifen diese Idee mit dokumentierten, reproduzierbaren Rezepten auf.",
-    applications: [
-      "Marken, die einen Signature-Duft benötigen, der nicht in unserem Sortiment ist",
-      "Parfümfreie oder allergenbewusste Positionierung, die eine bestimmte Rezeptur erfordert",
-      "Spa-Gruppen, die eine exklusive Behandlungsseife wünschen",
-      "Händler, die eine Kollektion mit mehreren Düften unter einer Marke aufbauen",
-    ],
-    usage: [
-      "Senden Sie Ihr Briefing: Zielmarkt, Vertriebskanal, Duft oder Zugaben, Tiegelgröße, Menge und Etikettsprachen.",
-      "Wir bestätigen die Machbarkeit und schlagen eine Basis und Optionen vor.",
-      "Sie erhalten Muster und geben Textur, Duft und Verpackung frei.",
-      "Sie bestätigen die Druckvorlage und die INCI-Deklaration für Ihr Etikett.",
-      "Wir produzieren, prüfen die Charge, verpacken und bereiten die Exportunterlagen vor.",
-    ],
-    precautions: [
-      "Die Sicherheitsbewertung Ihres Produkts und die behördliche Notifizierung in Ihrem Markt (zum Beispiel die verantwortliche Person in der EU und das CPNP) bleiben Ihre Verantwortung; wir liefern die dafür benötigten technischen Informationen.",
-      "Für manche ätherischen Öle gelten Höchstmengen oder Beschränkungen; wir sagen Ihnen, wenn eine Anfrage nicht wie gewünscht umsetzbar ist.",
-    ],
+    difference: "Unsere Standardseifen können ab 50–100 Stück ohne Rezepturänderung als Private Label angeboten werden. Eine individuelle Rezeptur ist nur dann der richtige Weg, wenn die Rezeptur selbst geändert werden muss.",
+    traditional: "Marokkanische Familien haben schwarze Seife schon immer mit heimischen Pflanzen abgewandelt. Individuelle Rezepturen greifen diese Idee mit dokumentierten, reproduzierbaren Rezepten auf.",
     bulkFormats: ["Freigegebene Rezepturen sind auch in Eimern für die Spa-Behandlung lieferbar"],
     retailFormats: ["Tiegel von 100 g bis 1 kg aus Kunststoff oder Glas, mit Ihrem Etikett; Kartons und Einlagen auf Anfrage"],
-    privateLabel:
-      "Individuelle Rezepturen werden immer unter Ihrer Marke produziert. Mengen und Zeitplan werden nach der Musterrunde bestätigt.",
+    privateLabel: "Immer unter Ihrer Marke produziert. Mengen und Zeitplan werden nach der Musterrunde bestätigt.",
     storage:
       "Angaben zu Lagerung und Haltbarkeit werden für jede freigegebene Rezeptur in ihrem technischen Datenblatt festgelegt.",
     faq: [
-      {
-        q: "Wie hoch ist die Mindestmenge für eine individuelle Rezeptur?",
-        a: "Das hängt von der Änderung und der Verpackung ab. Die meisten Projekte beginnen bei 200 bis 500 Stück; wir bestätigen die Menge nach Ihrem Briefing schriftlich.",
-      },
-      {
-        q: "Können Sie eine Seife nachbilden, die ich bereits verkaufe?",
-        a: "Wir können uns einem in Ihrem Briefing beschriebenen Ziel oder einem von Ihnen gesendeten Muster annähern, produzieren aber nur, was wir dokumentieren und reproduzieren können. Wir sagen Ihnen ehrlich, was möglich ist.",
-      },
-      {
-        q: "Wem gehört die Rezeptur?",
-        a: "Eigentum und Exklusivität werden zu Projektbeginn schriftlich vereinbart.",
-      },
+      { q: "Wie hoch ist die Mindestmenge für eine individuelle Rezeptur?", a: "Die meisten Projekte beginnen bei 200 bis 500 Stück; wir bestätigen die Menge nach Ihrem Briefing schriftlich." },
+      { q: "Können Sie eine Seife nachbilden, die ich bereits verkaufe?", a: "Wir können uns einem in Ihrem Briefing beschriebenen Ziel annähern, produzieren aber nur, was wir dokumentieren und reproduzieren können." },
+      { q: "Wem gehört die Rezeptur?", a: "Eigentum und Exklusivität werden zu Projektbeginn schriftlich vereinbart." },
     ],
   },
 ];

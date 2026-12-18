@@ -2,39 +2,35 @@ import type { Pages } from '../en/pages';
 
 const pages: Pages = {
   "home": {
-    "metaTitle": "Savon noir marocain en gros et marque blanche | Fournisseur",
-    "metaDescription": "Fournisseur de savon noir marocain (savon beldi) pour hammams, spas et marques : en gros dès 5 kg, marque blanche dès 50 pièces, documentation sur demande.",
+    "metaTitle": "Savon noir marocain en gros et en marque blanche",
+    "metaDescription": "Savon noir marocain (savon beldi) pour hammams, spas et marques. En gros dès 5 kg, marque blanche dès 50–100 unités, COA et FDS pour chaque lot.",
     "eyebrow": "L’art du hammam marocain",
-    "h1": "Le savon noir marocain authentique, au service de votre activité.",
-    "lead": "Savon beldi traditionnel pour hammams professionnels, spas, marques de cosmétiques, grossistes et collections en marque blanche — préparé, documenté et expédié depuis Marrakech.",
-    "heroImageAlt": "Pâte de savon noir beldi brillante coulant d’une cuillère en bois dans un pot, à la lumière d’une lanterne marocaine",
-    "heroCaption": "Pâte de savon beldi — huile d’olive et olives, affinée jusqu’à un gel souple.",
+    "h1": "Savon noir marocain authentique — en gros et en marque blanche",
+    "lead": "Savon beldi traditionnel pour hammams, spas, marques de cosmétiques et distributeurs — préparé, documenté et expédié depuis Marrakech.",
+    "heroImageAlt": "Gros plan sur une pâte de savon noir marocain brillante aux reflets dorés",
+    "heroCaption": "Pâte de savon noir à l’eucalyptus, photographiée dans notre entrepôt de Marrakech.",
     "trust": [
       {
-        "title": "Origine Maroc",
-        "text": "Pâte beldi traditionnelle à l’olive"
+        "title": "Minimum de commande dès 5 kg",
+        "text": "Pâte de savon en vrac"
       },
       {
-        "title": "Approvisionnement en gros",
-        "text": "Dès 5 kg"
+        "title": "COA et FDS pour chaque lot",
+        "text": "Ainsi que la fiche INCI et le certificat d’origine"
       },
       {
-        "title": "Marque blanche",
-        "text": "Dès 50 pièces"
+        "title": "Marque blanche dès 50–100 unités",
+        "text": "Votre étiquette sur nos pots"
       },
       {
-        "title": "Documentation",
-        "text": "COA, FDS, fiche INCI"
-      },
-      {
-        "title": "Livraison internationale",
-        "text": "Fret aérien et maritime"
+        "title": "Expédition dans le monde entier",
+        "text": "Messagerie express, fret aérien et maritime"
       }
     ],
     "collection": {
-      "eyebrow": "La collection",
-      "title": "Cinq savons noirs et un service sur mesure",
-      "text": "Une base traditionnelle à l’olive, cinq savons finis et un service de développement pour les marques qui souhaitent leur propre formule."
+      "eyebrow": "La gamme",
+      "title": "Huit savons noirs et un service sur mesure",
+      "text": "Une base traditionnelle à l’olive, huit savons finis — classiques, parfumés et enrichis — et un service de développement pour les marques qui souhaitent leur propre formule."
     },
     "ritual": {
       "eyebrow": "Le rituel",
@@ -43,20 +39,20 @@ const pages: Pages = {
       "imageAlt": "Praticienne appliquant du savon noir sur une cliente allongée sur une table en marbre chauffée dans un hammam",
       "steps": [
         {
-          "title": "Réchauffer",
-          "text": "Le corps se réchauffe dans la salle de vapeur pendant dix à quinze minutes, jusqu’à ce que la peau soit humide et souple."
+          "title": "Réchauffer la peau",
+          "text": "Dix à quinze minutes en salle de vapeur ou sous une douche chaude, jusqu’à ce que la peau soit humide et souple."
         },
         {
-          "title": "Laver",
-          "text": "Une fine couche de savon noir est étalée sur le corps et laissée quelques minutes dans l’air chaud et humide."
+          "title": "Laisser poser 5–10 minutes",
+          "text": "Une fine couche de savon noir sur la peau humide, laissée en place tant que l’air reste chaud et humide."
         },
         {
           "title": "Rincer",
-          "text": "Le savon est entièrement rincé à l’eau chaude, laissant une peau propre et assouplie."
+          "text": "Le savon est entièrement rincé à l’eau chaude."
         },
         {
-          "title": "Exfolier",
-          "text": "Le gant kessa s’utilise par longs gestes appuyés. C’est le gant — et non le savon — qui élimine les cellules de surface décollées."
+          "title": "Gant kessa",
+          "text": "De longs gestes appuyés avec le gant kessa — c’est le gant, et non le savon, qui exfolie."
         }
       ],
       "note": "Évitez l’exfoliation sur une peau irritée, lésée ou brûlée par le soleil, et adaptez la pression à chaque client.",
@@ -163,11 +159,11 @@ const pages: Pages = {
       "items": [
         {
           "q": "Quels savons noirs proposez-vous ?",
-          "a": "Savon beldi naturel, eucalyptus, huile d’argan, rose et fleur d’oranger, et savon noir à l’argile de rhassoul — ainsi que des formulations sur mesure en marque blanche. Voir [tous les produits](/products)."
+          "a": "Savon beldi naturel, savon noir vert classique, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila — ainsi que des formulations sur mesure en marque blanche. Voir [tous les produits](/products)."
         },
         {
           "q": "Quelle est la commande minimum ?",
-          "a": "Le savon en gros commence à 5 kg. La marque blanche commence à 50 pièces sur nos pots standard ; emballage personnalisé dès 100 pièces ; les formulations sur mesure sont chiffrées par projet."
+          "a": "Le savon en gros commence à 5 kg. La marque blanche commence à 50–100 pièces selon le pot et l’étiquette ; les formulations sur mesure sont chiffrées par projet."
         },
         {
           "q": "Quels conditionnements sont disponibles ?",
@@ -175,7 +171,11 @@ const pages: Pages = {
         },
         {
           "q": "Puis-je d’abord recevoir des échantillons ?",
-          "a": "Oui. Des échantillons de 250–500 g sont disponibles sur demande ; les conditions sont confirmées avec votre devis."
+          "a": "Oui, des échantillons sont disponibles sur demande ; leur format et les conditions sont confirmés avec votre devis."
+        },
+        {
+          "q": "Puis-je combiner plusieurs savons dans une même commande ?",
+          "a": "Oui. Vous pouvez associer tous nos savons — par exemple le naturel, le vert, l’eucalyptus, l’aker fassi et la nila — dans une même expédition. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot."
         },
         {
           "q": "Quels documents fournissez-vous ?",
@@ -190,52 +190,83 @@ const pages: Pages = {
     "finalCta": {
       "title": "Dites-nous ce dont vous avez besoin. Nous vous répondons par un devis clair.",
       "text": "Le produit, la quantité, le conditionnement et la destination suffisent pour commencer. Nous répondons depuis Marrakech, généralement sous 1–2 jours ouvrés."
+    },
+    "sourcing": {
+      "eyebrow": "De l’oliveraie à l’export",
+      "title": "Le parcours de chaque lot jusqu’à vous",
+      "text": "Des étapes courtes et traçables — chaque lot conserve son numéro, de l’atelier jusqu’à votre entrepôt.",
+      "steps": [
+        {
+          "title": "Oliveraies",
+          "text": "L’huile et la pulpe d’olives marocaines constituent la base de chaque savon."
+        },
+        {
+          "title": "Coopératives",
+          "text": "Des ateliers et coopératives partenaires fabriquent la pâte de façon traditionnelle, par une saponification lente suivie d’une maturation."
+        },
+        {
+          "title": "Contrôle à Marrakech",
+          "text": "Chaque lot est échantillonné, numéroté et comparé à notre référence pour la couleur, la texture et l’odeur."
+        },
+        {
+          "title": "Export",
+          "text": "Conditionné dans des contenants scellés avec COA, FDS et documents d’export, puis expédié par messagerie express, fret aérien ou maritime."
+        }
+      ]
+    },
+    "pricing": {
+      "eyebrow": "Tarifs en gros",
+      "title": "Tarifs en gros et conditionnement",
+      "text": "Les prix s’entendent au kilogramme et dépendent de la variante, du conditionnement et des conditions d’expédition.",
+      "headers": {
+        "quantity": "Quantité",
+        "price": "Prix au kg (USD)",
+        "packaging": "Conditionnement"
+      },
+      "packaging": [
+        "Sachets en PEHD, prêts à la vente",
+        "Boîtes de vente ou cartons",
+        "Cartons en vrac de 25–50 kg",
+        "Conditionnement en vrac sur mesure"
+      ],
+      "customQuote": "Devis personnalisé",
+      "note": "Des échantillons sont disponibles avant de vous engager sur un palier. Indiquez-nous la destination et nous établirons un devis FOB, CIF ou DDP.",
+      "packagingTitle": "Comment il est conditionné",
+      "packagingItems": [
+        "Seaux et sachets en PEHD de qualité alimentaire pour les formulateurs",
+        "Conditionnements de 1–5 kg pour les boutiques et sites marchands",
+        "Cartons de 25–50 kg pour le gros et le réassort des spas",
+        "Pots et étiquettes entièrement personnalisés pour la marque blanche"
+      ]
+    },
+    "privateLabelShowcase": {
+      "eyebrow": "Marque blanche",
+      "title": "Notre savon, votre marque",
+      "text": "Choisissez un savon et un pot ; nous le remplissons, apposons votre étiquette et l’expédions avec les documents du lot.",
+      "before": "Avant — nos pots standard",
+      "after": "Après — votre étiquette",
+      "beforeAlt": "Rangée de pots de savon noir remplis, avant étiquetage",
+      "afterAlt": "Pots de savon noir en marque blanche avec des étiquettes colorées"
+    },
+    "documents": {
+      "eyebrow": "Documents et qualité",
+      "title": "Ce qui accompagne chaque lot",
+      "text": "Chaque lot est numéroté et comparé à notre référence avant conditionnement. Ces documents sont disponibles pour chaque commande :",
+      "button": "Demander la fiche technique"
     }
   },
   "products": {
     "metaTitle": "Savon noir marocain : notre gamme de savon beldi en gros",
-    "metaDescription": "Cinq savons noirs marocains — naturel, eucalyptus, argan, rose et fleur d’oranger, rhassoul — et du sur-mesure. En gros dès 5 kg, marque blanche dès 50 pièces.",
+    "metaDescription": "Huit savons noirs marocains — naturel, vert, eucalyptus, rose, argan, rhassoul, aker fassi, nila — et des formules sur mesure. En gros dès 5 kg.",
     "eyebrow": "Produits",
     "title": "La collection de savons noirs marocains",
-    "lead": "Chaque savon part de la même pâte beldi traditionnelle à l’olive. Ils ne diffèrent que par un ajout — un parfum, une huile ou une argile — pour vous permettre de choisir selon l’usage, le positionnement et le marché.",
+    "lead": "Chaque savon part de la même pâte beldi traditionnelle à l’olive. Ils ne diffèrent que par un ajout — un parfum, une huile, une argile ou une couleur traditionnelle — pour vous permettre de choisir selon l’usage, le positionnement et le marché.",
     "compareTitle": "Comparer la gamme",
     "compareHead": [
       "Savon",
-      "Ajout",
-      "Parfum",
+      "Famille",
+      "Ingrédient clé",
       "Idéal pour"
-    ],
-    "compareRows": [
-      [
-        "Savon beldi naturel",
-        "Aucun",
-        "Olive douce",
-        "Hammam traditionnel, formulateurs, gammes sans parfum"
-      ],
-      [
-        "Savon noir à l’eucalyptus",
-        "Huile essentielle d’eucalyptus",
-        "Frais, camphré",
-        "Salles de vapeur, soins « fraîcheur » en spa"
-      ],
-      [
-        "Savon noir à l’huile d’argan",
-        "Huile d’argan",
-        "Olive, légère note de fruit sec",
-        "Vente premium, coffrets cadeaux"
-      ],
-      [
-        "Rose et fleur d’oranger",
-        "Senteur florale",
-        "Rose, fleur d’oranger",
-        "Cadeaux, boutiques, collections saisonnières"
-      ],
-      [
-        "Savon noir au rhassoul",
-        "Argile de rhassoul",
-        "Olive et minéral",
-        "Rituels à l’argile, gammes minérales"
-      ]
     ],
     "serviceTitle": "Besoin d’autre chose ?",
     "serviceText": "Notre service de formulation sur mesure adapte la base beldi à votre cahier des charges pour la marque blanche.",
@@ -510,7 +541,7 @@ const pages: Pages = {
       },
       {
         "title": "Échantillons",
-        "text": "Testez la texture et le parfum avec des échantillons de 250–500 g si nécessaire."
+        "text": "Testez d’abord la texture et le parfum avec des échantillons si nécessaire."
       },
       {
         "title": "Préparation",
@@ -521,7 +552,7 @@ const pages: Pages = {
         "text": "Messagerie express, fret aérien ou maritime, avec les documents de lot."
       }
     ],
-    "pricesTitle": "Fourchettes de prix indicatives en gros",
+    "pricesTitle": "Tarifs en gros",
     "pricesHead": [
       "Quantité",
       "Prix indicatif (USD/kg)"
@@ -733,7 +764,7 @@ const pages: Pages = {
     "metaDescription": "Une équipe à Marrakech spécialisée dans un seul produit : le savon noir marocain authentique pour hammams, spas et marques. Sourcing, contrôle et expédition.",
     "eyebrow": "À propos",
     "h1": "Une équipe marrakchie dédiée au savon noir marocain",
-    "lead": "Nous sommes spécialisés dans un produit traditionnel — le savon beldi — que nous fournissons aux hammams, spas, marques de cosmétiques, revendeurs et distributeurs à l’étranger. Ce site est exploité par Moroccan Organica.",
+    "lead": "Nous sommes spécialisés dans un produit traditionnel — le savon beldi — que nous fournissons aux hammams, spas, marques de cosmétiques, revendeurs et distributeurs à l’étranger. Moroccan Black Soap est une marque de Moroccan Organica.",
     "heroImageAlt": "Hammam traditionnel embué, aux zelliges verts, avec un bol en cuivre et du savon noir",
     "storyTitle": "Pourquoi le savon noir",
     "story": [
@@ -797,7 +828,7 @@ const pages: Pages = {
           },
           {
             "q": "Quelles formulations proposez-vous ?",
-            "a": "Savon beldi naturel, eucalyptus, huile d’argan, rose et fleur d’oranger, et argile de rhassoul — ainsi que des formulations sur mesure en marque blanche."
+            "a": "Savon beldi naturel, savon noir vert classique, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila — ainsi que des formulations sur mesure en marque blanche."
           },
           {
             "q": "Quelle est sa durée de conservation ?",
@@ -814,11 +845,11 @@ const pages: Pages = {
           },
           {
             "q": "Quel est le minimum en marque blanche ?",
-            "a": "50 pièces pour les pots prêts à personnaliser, 100 pièces pour l’emballage personnalisé ; les formulations sur mesure sont chiffrées par projet (généralement 200–500 pièces)."
+            "a": "À partir de 50–100 pièces : 50 pour les pots prêts à personnaliser, 100 pour l’emballage personnalisé ; les formulations sur mesure sont chiffrées par projet (généralement 200–500 pièces)."
           },
           {
             "q": "Puis-je combiner plusieurs savons dans une commande ?",
-            "a": "Oui. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot."
+            "a": "Oui. Combinez nos huit savons — y compris les nouveaux savons vert, aker fassi et nila — dans une même expédition. Chacun est conditionné et étiqueté séparément, avec son propre numéro de lot."
           },
           {
             "q": "Publiez-vous vos prix ?",
@@ -826,7 +857,7 @@ const pages: Pages = {
           },
           {
             "q": "Puis-je recevoir des échantillons ?",
-            "a": "Oui, des échantillons de 250–500 g sur demande. Les conditions (coût et livraison) sont confirmées avec votre devis."
+            "a": "Oui, des échantillons sont disponibles sur demande. Leur format et leurs conditions (coût et livraison) sont confirmés avec votre devis."
           }
         ]
       },
@@ -910,7 +941,7 @@ const pages: Pages = {
       "quality": "Qualité et allégations"
     },
     "guideTitle": "Savon noir marocain en gros : le guide B2B",
-    "guideText": "Notre panorama pour les spas, marques et distributeurs qui achètent du savon beldi en volume."
+    "guideText": "Notre panorama pour les spas, marques et distributeurs qui achètent du savon beldi en volume — commencez ici."
   },
   "privacy": {
     "metaTitle": "Politique de confidentialité",
