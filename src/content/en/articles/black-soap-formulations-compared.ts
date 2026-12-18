@@ -90,7 +90,7 @@ const article: ArticleContent = {
   faq: [
     { q: 'Which black soap is best for sensitive skin?', a: 'No soap can be promised for every sensitive skin. The unscented natural grade avoids fragrance ingredients, which makes it the most cautious choice. Patch-test first.' },
     { q: 'Can I mix formulations in one order?', a: 'Yes. Each soap is packed and labelled separately with its own batch number, and the quantities are combined in one shipment.' },
-    { q: 'Are other formulations available?', a: 'Our standard range is these five. Other scents or additions are possible as a custom formulation for private label, quoted per project.' },
+    { q: 'Are other formulations available?', a: 'Besides these five, our range includes [Classic Green](/products/green-black-soap), [Aker Fassi](/products/aker-fassi-black-soap) and [Nila](/products/nila-black-soap) black soap. Other scents or additions are possible as a custom formulation for private label, quoted per project.' },
   ],
   cta: {
     title: 'Compare them yourself',

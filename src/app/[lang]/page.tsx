@@ -39,7 +39,7 @@ export default async function HomePage({ params }: LangParams) {
   const p = pages.home;
   const f = facts(lang);
   const featured = FEATURED_ARTICLES.map((s) => articles.find((a) => a.slug === s)!).filter(Boolean);
-  const range = LIVE_CATALOG.map((c) => {
+  const range = LIVE_CATALOG.filter((c) => c.kind === 'product').map((c) => {
     const pc = products.find((x) => x.slug === c.slug)!;
     return { slug: c.slug, name: pc.name, tagline: pc.tagline, image: c.image, imageAlt: pc.imageAlt, color: c.color, family: c.family };
   });
@@ -107,6 +107,16 @@ export default async function HomePage({ params }: LangParams) {
         </div>
         <div className="mt-10">
           <RangeGrid items={range} lang={lang} labels={ui.families} cta={ui.cta.viewProduct} photoNote={ui.product.photoComing} />
+        </div>
+        <div className="mt-12 flex flex-col gap-4 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{ui.families.service}</p>
+            <p className="display mt-1 text-[1.6rem]">{products.find((x) => x.slug === 'custom-formulations')!.name}</p>
+            <p className="mt-1 text-[0.95rem] text-[var(--color-muted)]">{products.find((x) => x.slug === 'custom-formulations')!.tagline}</p>
+          </div>
+          <Link href={href('/products/custom-formulations', lang)} className="btn btn-dark shrink-0">
+            {ui.cta.viewProduct}
+          </Link>
         </div>
       </section>
 

@@ -91,7 +91,7 @@ const pages: Pages = {
         "title": "Für Hamams, Spas und Hersteller",
         "text": "Unetikettierte Seifenpaste nach Kilogramm, abgefüllt in lebensmittelechte Eimer und Kartons – für den Behandlungsbedarf, zum Nachfüllen und für Ihre eigene Produktion.",
         "points": [
-          "Alle fünf Seifen als lose Ware erhältlich",
+          "Alle acht Seifen als lose Ware erhältlich",
           "Eimer mit 2, 5, 10 und 25 kg; Fässer für Containermengen",
           "Chargennummer und CoA je Charge",
           "Gemischte Sendungen mehrerer Seifen möglich"
@@ -595,7 +595,7 @@ const pages: Pages = {
       {
         "name": "Fertig zum Etikettieren",
         "moq": "Ab 50 Stück",
-        "text": "Wählen Sie eine unserer fünf Seifen und einen unserer Standardtiegel. Wir füllen ab und bringen Ihr Etikett an.",
+        "text": "Wählen Sie eine unserer acht Seifen und einen unserer Standardtiegel. Wir füllen ab und bringen Ihr Etikett an.",
         "points": [
           "Schnellster Weg zum Marktstart",
           "Standardtiegel von 100 g bis 1 kg",

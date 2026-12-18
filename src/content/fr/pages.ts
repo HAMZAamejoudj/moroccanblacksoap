@@ -91,7 +91,7 @@ const pages: Pages = {
         "title": "Pour hammams, spas et formulateurs",
         "text": "Pâte de savon sans étiquette au kilo, conditionnée en seaux et cartons de qualité alimentaire pour l’usage cabine, le réassort et votre propre production.",
         "points": [
-          "Les cinq savons disponibles en vrac",
+          "Les huit savons disponibles en vrac",
           "Seaux de 2, 5, 10 et 25 kg ; fûts pour les volumes conteneur",
           "Numéro de lot et COA pour chaque lot",
           "Envois mixtes de plusieurs savons possibles"
@@ -595,7 +595,7 @@ const pages: Pages = {
       {
         "name": "Prêt à personnaliser",
         "moq": "Dès 50 pièces",
-        "text": "Choisissez l’un de nos cinq savons et l’un de nos pots standard. Nous le remplissons et apposons votre étiquette.",
+        "text": "Choisissez l’un de nos huit savons et l’un de nos pots standard. Nous le remplissons et apposons votre étiquette.",
         "points": [
           "Le moyen le plus rapide de vous lancer",
           "Pots standard de 100 g à 1 kg",

@@ -90,7 +90,7 @@ const pages = {
         "title": "For hammams, spas and formulators",
         "text": "Unlabelled soap paste by the kilogram, packed in food-grade tubs and cartons for back-bar use, refills and your own production.",
         "points": [
-          "All five soaps available in bulk",
+          "All eight soaps available in bulk",
           "Tubs of 2, 5, 10 and 25 kg; drums for container volumes",
           "Batch number and COA per lot",
           "Mixed-soap shipments possible"
@@ -594,7 +594,7 @@ const pages = {
       {
         "name": "Ready-to-brand",
         "moq": "From 50 pieces",
-        "text": "Choose one of our five soaps and one of our standard jars. We fill it and apply your label.",
+        "text": "Choose one of our eight soaps and one of our standard jars. We fill it and apply your label.",
         "points": [
           "Fastest way to launch",
           "Standard jars of 100 g to 1 kg",

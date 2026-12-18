@@ -90,7 +90,7 @@ const article: ArticleContent = {
   faq: [
     { q: "Welche schwarze Seife eignet sich am besten für empfindliche Haut?", a: "Keine Seife lässt sich für jede empfindliche Haut versprechen. Die unparfümierte natürliche Qualität verzichtet auf Duftstoffe und ist daher die vorsichtigste Wahl. Machen Sie zuerst einen Verträglichkeitstest." },
     { q: "Kann ich verschiedene Varianten in einer Bestellung kombinieren?", a: "Ja. Jede Seife wird separat verpackt und mit eigener Chargennummer gekennzeichnet; die Mengen werden in einer Sendung zusammengefasst." },
-    { q: "Gibt es weitere Varianten?", a: "Unser Standardsortiment umfasst diese fünf. Andere Düfte oder Zusätze sind als individuelle Formulierung für Private Label möglich und werden projektbezogen kalkuliert." },
+    { q: "Gibt es weitere Varianten?", a: "Neben diesen fünf umfasst unser Sortiment die [klassische grüne Seife](/products/green-black-soap), [Aker Fassi](/products/aker-fassi-black-soap) und [Nila](/products/nila-black-soap). Andere Düfte oder Zusätze sind als individuelle Formulierung für Private Label möglich und werden projektbezogen kalkuliert." },
   ],
   cta: {
     title: "Vergleichen Sie selbst",

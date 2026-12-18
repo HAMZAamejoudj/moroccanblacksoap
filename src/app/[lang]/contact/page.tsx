@@ -39,17 +39,17 @@ export default async function ContactPage({ params }: LangParams) {
           <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,3.8rem)]">{p.h1}</h1>
           <p className="lead mt-6">{p.lead}</p>
           <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.directTitle}</h2>
-          <dl className="mt-4 border-t border-[var(--color-ink)]">
+          <ul className="mt-4 border-t border-[var(--color-ink)]">
             {rows.map(({ Icon, label, value }) => (
-              <div key={label} className="flex gap-4 border-b border-[var(--color-line)] py-4">
+              <li key={label} className="flex gap-4 border-b border-[var(--color-line)] py-4">
                 <Icon aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.6} />
                 <div>
-                  <dt className="text-sm font-semibold">{label}</dt>
-                  <dd className="text-[0.98rem] text-[var(--color-muted)]">{value}</dd>
+                  <p className="text-sm font-semibold">{label}</p>
+                  <p className="text-[0.98rem] text-[var(--color-muted)]">{value}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </dl>
+          </ul>
           <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.expectTitle}</h2>
           <ol className="mt-4 space-y-3">
             {p.expect.map((t, i) => (

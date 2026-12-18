@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: Params) {
                 {g ? (
                   <Img src={g} alt={pc.galleryAlts[i] ?? pc.name} sizes="(min-width: 1024px) 27vw, 50vw" className="img-cover" />
                 ) : (
-                  <PhotoPlaceholder name={pc.galleryAlts[i] ?? pc.name} note={ui.product.photoComing} color={c.color} className="h-full w-full [&_p.display]:text-[1.1rem]" />
+                  <PhotoPlaceholder name={pc.galleryAlts[i] ?? pc.name} note={ui.product.photoComing} color={c.color} compact className="h-full w-full" />
                 )}
               </div>
             ))}

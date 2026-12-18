@@ -47,7 +47,7 @@ export default async function ProductsPage({ params }: LangParams) {
 
       <section className="container-site pt-6">
         <RangeGrid
-          items={LIVE_CATALOG.map((c) => {
+          items={LIVE_CATALOG.filter((c) => c.kind === 'product').map((c) => {
             const pc = products.find((x) => x.slug === c.slug)!;
             return { slug: c.slug, name: pc.name, tagline: pc.tagline, image: c.image, imageAlt: pc.imageAlt, color: c.color, family: c.family };
           })}

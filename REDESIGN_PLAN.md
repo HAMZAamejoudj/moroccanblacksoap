@@ -36,3 +36,26 @@ Branch `redesign-2027`, started from `redesign/black-soap-2026` (10 Dec 2026 reb
 2. Design tokens, fonts, zellige pattern, components (header, trust bar, filter chips, product cards, ritual icons, sourcing timeline, price table, private-label before/after, documents section, FAQ, CTA band, floating WhatsApp, multi-step quote form, product template with sticky mobile bar).
 3. Content: brand line, short hero H1, footer legal block, 3 new products, eucalyptus/argan spec rows, form options matching the MOQ, price table restored from the live EN homepage, documents section, blog drafts — EN first, then FR/AR/DE.
 4. Verification: lint, tsc, build, `npm run start` + curl checks, JSON-LD parse, sitemap/robots, screenshots at 375 and 1440 px in en/ar, claims grep, TODO_HAMZA.md, before/after SEO summary.
+
+## 4. What changed — SEO before / after
+
+| Check | Before (live `master`, 18 Dec 2026) | After (`redesign-2027`, verified locally with `npm run start`) |
+|---|---|---|
+| `https://www.moroccanblacksoap.com/` | 200 "Redirecting…" page, `noindex, nofollow`, no title | **308 → `/en`** (server redirect, no HTML page) |
+| Bare domain `moroccanblacksoap.com/*` | redirect to www | **308 → `https://www.…/*`** in `next.config.ts` (and set in the Vercel domain settings) |
+| `<html lang dir>` | set by client JavaScript | server-rendered `lang` on every page; `dir="rtl"` on /ar |
+| hreflang | none | en, fr, ar, de + x-default (→ en) on every page and in the sitemap |
+| Canonical | partial | self-referencing on every page |
+| Sitemap | 42 URLs, one fake `lastmod`, no alternates | 124 URLs, `xhtml:link` alternates on each, `lastmod` from real content-change dates, drafts excluded |
+| Structured data | none | Organization (logo, contactPoint with email/WhatsApp, address, sameAs), WebSite, WebPage types, BreadcrumbList, Product (no fake offers/ratings/SKU), Service, FAQPage, Blog, Article/BlogPosting, ItemList — all blocks parse |
+| Titles / descriptions | duplicates; FR/AR older text; footer sentence used as snippet | unique on all 124 pages; titles ≤ 60 characters; descriptions 140–155; footer sentence rewritten without "organic"/"certified" |
+| Organic / ECOCERT / "100%" claims | on FR/AR homepages and several pages | removed everywhere; remaining mentions are negations, document names or claims-guide examples (grep audit in the final report) |
+| Favicon / icons | low-contrast olive icon | `icon.svg` (simplified mark — the mandala logo is unreadable below 64 px), favicon.ico 16/32/48, 192/512 PNG, maskable, apple-touch 180, `manifest.webmanifest` |
+| Open Graph images | one generic image | per page: home, products, every product, bulk order, private label, benefits, journal (`public/og/`, `scripts/build-og-images.py`) |
+| Blog | "Blog" → one sales page | `/[locale]/blog` with the wholesale guide first + 10 articles; 3 outline drafts (noindex) |
+| 404 | default | localized 404 in en/fr/ar/de (status 404, correct `lang`/`dir`) |
+| Products | 6 | 9 pages per locale (+ Classic Green, Aker Fassi, Nila), generated from one data source |
+| Forms | fake success | multi-step form → `/api/quote` (server validation, honeypot, server-only key); success only on confirmed delivery |
+| Images | unoptimized | `next/image` AVIF/WebP, responsive `sizes`, `priority` only on the LCP image |
+
+Measured locally (production build, Chrome): 0 axe-core WCAG 2.1 AA violations on 7 sampled pages after one fix; no horizontal overflow at 375 px; no console errors. Lighthouse was not available in this environment — run it on the Vercel preview.
