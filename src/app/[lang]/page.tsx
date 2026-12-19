@@ -121,32 +121,47 @@ export default async function HomePage({ params }: LangParams) {
         </div>
       </section>
 
-      {/* Silent clips of the paste (no audio) */}
+      {/* Silent clips of the paste (no audio): one section per product */}
       <section className="container-site pt-24" aria-labelledby="videos-title">
         <SectionHead eyebrow={ui.videos.eyebrow} title={ui.videos.title} text={ui.videos.text} id="videos-title" />
-        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {LIVE_CATALOG.filter((c) => c.video).map((c) => {
-            const name = getProductContent(lang, c.slug)?.name ?? c.slug;
-            const caption = ui.videos.clips[c.slug as keyof typeof ui.videos.clips];
-            return (
-              <li key={c.slug}>
-                <figure>
-                  <div className="aspect-[9/16] overflow-hidden rounded-sm border border-[var(--color-line)]">
-                    <VideoClip src={c.video!.src} poster={c.video!.poster} label={`${name} — ${ui.videos.noAudio}`} />
-                  </div>
-                  <figcaption className="mt-3">
-                    <p className="display text-[1.25rem] leading-tight">{name}</p>
-                    <p className="mt-1 text-sm text-[var(--color-muted)]">{caption}</p>
-                    <Link href={href(`/products/${c.slug}`, lang)} className="link-arrow mt-2 text-sm">
-                      {ui.videos.viewProduct}
-                    </Link>
-                  </figcaption>
-                </figure>
-              </li>
-            );
-          })}
-        </ul>
       </section>
+      {LIVE_CATALOG.filter((c) => c.video).map((c, i) => {
+        const pc = getProductContent(lang, c.slug);
+        if (!pc) return null;
+        const caption = ui.videos.clips[c.slug as keyof typeof ui.videos.clips];
+        return (
+          <section
+            key={c.slug}
+            className={`${i === 0 ? 'mt-12' : ''} py-16 ${i % 2 === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-tint)]'}`}
+            aria-labelledby={`video-${c.slug}`}
+          >
+            <div className="container-site grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <div className={`lg:col-span-5 ${i % 2 === 0 ? 'lg:order-1 lg:col-start-2' : 'lg:order-2'}`}>
+                <div className="mx-auto aspect-[9/16] max-w-[22rem] overflow-hidden rounded-sm border border-[var(--color-line)]">
+                  <VideoClip src={c.video!.src} poster={c.video!.poster} label={`${pc.name} — ${ui.videos.noAudio}`} />
+                </div>
+              </div>
+              <div className={`lg:col-span-5 ${i % 2 === 0 ? 'lg:order-2' : 'lg:order-1 lg:col-start-2'}`}>
+                <p className="eyebrow">{ui.families[c.family]}</p>
+                <h3 id={`video-${c.slug}`} className="display mt-2 text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+                  {pc.name}
+                </h3>
+                <p className="lead mt-4">{pc.intro}</p>
+                <p className="mt-4 text-[var(--color-muted)]">{caption}</p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href={href(`/products/${c.slug}`, lang)} className="btn btn-secondary">
+                    {ui.videos.viewProduct}
+                  </Link>
+                  <Link href={`${href('/contact', lang)}?product=${c.slug}`} className="btn btn-primary">
+                    {ui.cta.quote}
+                    <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })}
 
       <ZelligeDivider className="mt-24" />
 
