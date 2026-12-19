@@ -26,6 +26,8 @@ export interface CatalogItem {
   articles: string[];
   /** Addition to the olive Beldi base (structured data `material`). */
   addition: string | null;
+  /** Silent clip (no audio) shown in a video section — files in public/video. */
+  video?: { src: string; poster: string };
   /** Date this product's content last changed (sitemap lastmod). */
   updated: string;
 }
@@ -63,11 +65,12 @@ export const CATALOG: CatalogItem[] = [
     status: 'live',
     family: 'scented',
     color: '#6b4a22',
-    image: '/image/product-eucalyptus.webp',
-    gallery: ['/image/texture-eucalyptus-black-soap.webp', '/image/black-soap-eucalyptus.webp'],
+    image: '/image/texture-eucalyptus-black-soap.webp',
+    gallery: ['/image/product-eucalyptus.webp', '/image/black-soap-eucalyptus.webp'],
     related: ['natural-beldi-soap', 'green-black-soap', 'rose-orange-blossom-black-soap'],
     articles: ['black-soap-formulations-compared', 'hammam-products-for-professional-spas', 'how-to-use-moroccan-black-soap-hammam'],
     addition: 'Eucalyptus essential oil',
+    video: { src: '/video/eucalyptus-black-soap.mp4', poster: '/video/eucalyptus-black-soap-poster.webp' },
     updated: '2026-12-18',
   },
   {
@@ -89,11 +92,12 @@ export const CATALOG: CatalogItem[] = [
     status: 'live',
     family: 'enriched',
     color: '#b8862e',
-    image: '/image/product-argan-oil.webp',
-    gallery: ['/image/texture-argan-oil-black-soap.webp', '/image/about-argan-jar.webp'],
+    image: '/image/texture-argan-oil-black-soap.webp',
+    gallery: ['/image/product-argan-oil.webp', '/image/about-argan-jar.webp'],
     related: ['natural-beldi-soap', 'aker-fassi-black-soap', 'rose-orange-blossom-black-soap'],
     articles: ['black-soap-formulations-compared', 'private-label-black-soap-launch-guide', 'black-soap-marketing-claims-guide'],
     addition: 'Argan oil',
+    video: { src: '/video/argan-oil-black-soap.mp4', poster: '/video/argan-oil-black-soap-poster.webp' },
     updated: '2026-12-18',
   },
   {
@@ -120,6 +124,7 @@ export const CATALOG: CatalogItem[] = [
     related: ['rose-orange-blossom-black-soap', 'argan-oil-black-soap', 'nila-black-soap'],
     articles: ['black-soap-formulations-compared', 'private-label-black-soap-launch-guide', 'black-soap-marketing-claims-guide'],
     addition: 'Aker fassi',
+    video: { src: '/video/aker-fassi-black-soap.mp4', poster: '/video/aker-fassi-black-soap-poster.webp' },
     updated: '2026-12-18',
   },
   {
@@ -133,6 +138,7 @@ export const CATALOG: CatalogItem[] = [
     related: ['aker-fassi-black-soap', 'rhassoul-black-soap', 'natural-beldi-soap'],
     articles: ['black-soap-formulations-compared', 'bulk-vs-retail-ready-black-soap', 'black-soap-marketing-claims-guide'],
     addition: 'Nila (blue)',
+    video: { src: '/video/nila-black-soap.mp4', poster: '/video/nila-black-soap-poster.webp' },
     updated: '2026-12-18',
   },
   {

@@ -202,6 +202,21 @@ const ui: UI = {
     tooShort: "Merci de préciser un peu plus (20 caractères minimum).",
     fixErrors: "Veuillez corriger les champs signalés.",
   },
+  videos: {
+    "eyebrow": "En mouvement",
+    "title": "La pâte de près",
+    "text": "Courts extraits muets de quatre savons de la gamme, pour juger la couleur et la texture. Les spécifications exactes sont confirmées dans votre devis.",
+    "viewProduct": "Voir le produit",
+    "productTitle": "Voir la pâte",
+    "productText": "Un court extrait muet de ce savon, pour juger sa couleur et sa texture.",
+    "noAudio": "Sans son",
+    "clips": {
+      "argan-oil-black-soap": "Pâte dorée ambrée retournée à la spatule en bois.",
+      "eucalyptus-black-soap": "Pâte brune aux veines dorées, repliée et soulevée à la spatule en bois.",
+      "aker-fassi-black-soap": "Pâte rouge profond remuée à la spatule.",
+      "nila-black-soap": "Pâte brillante bleu-noir foncé, dans son sac plastique."
+    }
+  },
   notFound: {
     title: "Page introuvable",
     text: "Cette page a peut-être été déplacée. Ces liens vous mènent aux principales sections du site.",

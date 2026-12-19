@@ -5,12 +5,13 @@ import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
 import JsonLd from '@/components/JsonLd';
 import RangeGrid from '@/components/RangeGrid';
+import VideoClip from '@/components/VideoClip';
 import DocumentsSection from '@/components/DocumentsSection';
 import { KessaGloveIcon } from '@/components/Icons';
 import { ZelligeDivider, ZelligePattern } from '@/components/Zellige';
 import { SectionHead } from '@/components/Section';
 import { ArticleCard } from '@/components/Cards';
-import { getContent } from '@/content';
+import { getContent, getProductContent } from '@/content';
 import { LIVE_CATALOG } from '@/content/catalog';
 import { PRICE_TABLE } from '@/content/business';
 import { href } from '@/lib/i18n';
@@ -118,6 +119,33 @@ export default async function HomePage({ params }: LangParams) {
             {ui.cta.viewProduct}
           </Link>
         </div>
+      </section>
+
+      {/* Silent clips of the paste (no audio) */}
+      <section className="container-site pt-24" aria-labelledby="videos-title">
+        <SectionHead eyebrow={ui.videos.eyebrow} title={ui.videos.title} text={ui.videos.text} id="videos-title" />
+        <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+          {LIVE_CATALOG.filter((c) => c.video).map((c) => {
+            const name = getProductContent(lang, c.slug)?.name ?? c.slug;
+            const caption = ui.videos.clips[c.slug as keyof typeof ui.videos.clips];
+            return (
+              <li key={c.slug}>
+                <figure>
+                  <div className="aspect-[9/16] overflow-hidden rounded-sm border border-[var(--color-line)]">
+                    <VideoClip src={c.video!.src} poster={c.video!.poster} label={`${name} — ${ui.videos.noAudio}`} />
+                  </div>
+                  <figcaption className="mt-3">
+                    <p className="display text-[1.25rem] leading-tight">{name}</p>
+                    <p className="mt-1 text-sm text-[var(--color-muted)]">{caption}</p>
+                    <Link href={href(`/products/${c.slug}`, lang)} className="link-arrow mt-2 text-sm">
+                      {ui.videos.viewProduct}
+                    </Link>
+                  </figcaption>
+                </figure>
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <ZelligeDivider className="mt-24" />

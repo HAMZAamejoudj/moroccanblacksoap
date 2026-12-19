@@ -6,6 +6,7 @@ import DocumentsSection from '@/components/DocumentsSection';
 import Fact from '@/components/Fact';
 import Faq from '@/components/Faq';
 import Img from '@/components/Img';
+import VideoClip from '@/components/VideoClip';
 import JsonLd from '@/components/JsonLd';
 import PhotoPlaceholder from '@/components/PhotoPlaceholder';
 import QuoteForm from '@/components/QuoteForm';
@@ -241,6 +242,24 @@ export default async function ProductPage({ params }: Params) {
           ))}
         </ol>
       </section>
+
+      {/* Silent clip of the paste */}
+      {c.video && (
+        <section className="container-site mt-20 grid items-center gap-10 lg:grid-cols-12" aria-labelledby="video-h">
+          <div className="lg:col-span-5 lg:col-start-2">
+            <div className="mx-auto aspect-[9/16] max-w-[22rem] overflow-hidden rounded-sm border border-[var(--color-line)]">
+              <VideoClip src={c.video.src} poster={c.video.poster} label={`${pc.name} — ${ui.videos.noAudio}`} />
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <h2 id="video-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+              {ui.videos.productTitle}
+            </h2>
+            <p className="lead mt-4">{ui.videos.productText}</p>
+            <p className="mt-4 text-[var(--color-muted)]">{ui.videos.clips[slug as keyof typeof ui.videos.clips]}</p>
+          </div>
+        </section>
+      )}
 
       {/* Documents with the order */}
       <section className="container-site mt-20" aria-label={ui.product.documentsWithOrder}>

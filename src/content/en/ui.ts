@@ -200,6 +200,21 @@ const ui = {
     tooShort: 'Please add a few more details (at least 20 characters).',
     fixErrors: 'Please correct the highlighted fields.',
   },
+  videos: {
+    "eyebrow": "In motion",
+    "title": "See the paste up close",
+    "text": "Short silent clips of four soaps from the range, so you can judge colour and texture. Exact specifications are confirmed in your quotation.",
+    "viewProduct": "View product",
+    "productTitle": "Watch the paste",
+    "productText": "A short silent clip of this soap, showing its colour and texture.",
+    "noAudio": "No sound",
+    "clips": {
+      "argan-oil-black-soap": "Golden-amber paste turned over with a wooden spatula.",
+      "eucalyptus-black-soap": "Brown paste with golden streaks, folded and lifted with a wooden spatula.",
+      "aker-fassi-black-soap": "Deep red paste being stirred with a spatula.",
+      "nila-black-soap": "Glossy, dark blue-black paste, shown in its plastic liner."
+    }
+  },
   notFound: {
     title: 'This page could not be found',
     text: 'The page may have moved. These links will take you to the main sections of the site.',

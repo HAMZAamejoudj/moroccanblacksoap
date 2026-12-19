@@ -200,6 +200,21 @@ const ui: UI = {
     tooShort: "Bitte ergänzen Sie einige Details (mindestens 20 Zeichen).",
     fixErrors: "Bitte korrigieren Sie die markierten Felder.",
   },
+  videos: {
+    "eyebrow": "In Bewegung",
+    "title": "Die Paste aus der Nähe",
+    "text": "Kurze stumme Clips von vier Seifen der Reihe, damit Sie Farbe und Textur beurteilen können. Die genauen Spezifikationen werden in Ihrem Angebot bestätigt.",
+    "viewProduct": "Produkt ansehen",
+    "productTitle": "Die Paste ansehen",
+    "productText": "Ein kurzer stummer Clip dieser Seife mit Farbe und Textur.",
+    "noAudio": "Ohne Ton",
+    "clips": {
+      "argan-oil-black-soap": "Goldgelbe Bernsteinpaste, mit einem Holzspatel gewendet.",
+      "eucalyptus-black-soap": "Braune Paste mit goldenen Schlieren, mit einem Holzspatel gefaltet und angehoben.",
+      "aker-fassi-black-soap": "Tiefrote Paste, mit einem Spatel gerührt.",
+      "nila-black-soap": "Glänzende, dunkel blauschwarze Paste in ihrem Kunststoffbeutel."
+    }
+  },
   notFound: {
     title: "Diese Seite wurde nicht gefunden",
     text: "Die Seite wurde möglicherweise verschoben. Über diese Links gelangen Sie zu den wichtigsten Bereichen der Website.",
