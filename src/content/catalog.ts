@@ -6,7 +6,7 @@
  * URLs are the ones already indexed on the live site — never rename a slug without a 308 redirect
  * in next.config.ts. Packaging sizes are variants of one product, never separate pages.
  */
-export type Family = 'classic' | 'scented' | 'enriched' | 'service';
+export type Family = 'classic' | 'scented' | 'enriched' | 'sabounia' | 'botanical' | 'service';
 
 export interface CatalogItem {
   slug: string;
@@ -41,21 +41,8 @@ export const CATALOG: CatalogItem[] = [
     color: '#4a3524',
     image: '/image/product-natural-beldi.webp',
     gallery: ['/image/home-beldi-soap-jar.webp', '/image/home-olive-ingredients.webp'],
-    related: ['green-black-soap', 'eucalyptus-black-soap', 'rhassoul-black-soap'],
+    related: ['eucalyptus-black-soap', 'rhassoul-black-soap'],
     articles: ['what-is-moroccan-black-soap', 'how-to-use-moroccan-black-soap-hammam', 'beldi-soap-vs-african-black-soap'],
-    addition: null,
-    updated: '2026-12-18',
-  },
-  {
-    slug: 'green-black-soap',
-    kind: 'product',
-    status: 'live',
-    family: 'classic',
-    color: '#5b6b34',
-    image: null, // TODO(HAMZA): photo of the green black soap (jar + texture close-up), 2000 px+
-    gallery: [null, null], // TODO(HAMZA): texture close-up and lifestyle photo of the green black soap
-    related: ['natural-beldi-soap', 'eucalyptus-black-soap', 'rhassoul-black-soap'],
-    articles: ['black-soap-formulations-compared', 'hammam-products-for-professional-spas', 'how-to-use-moroccan-black-soap-hammam'],
     addition: null,
     updated: '2026-12-18',
   },
@@ -67,7 +54,7 @@ export const CATALOG: CatalogItem[] = [
     color: '#6b4a22',
     image: '/image/texture-eucalyptus-black-soap.webp',
     gallery: ['/image/product-eucalyptus.webp', '/image/black-soap-eucalyptus.webp'],
-    related: ['natural-beldi-soap', 'green-black-soap', 'rose-orange-blossom-black-soap'],
+    related: ['natural-beldi-soap', 'rose-orange-blossom-black-soap'],
     articles: ['black-soap-formulations-compared', 'hammam-products-for-professional-spas', 'how-to-use-moroccan-black-soap-hammam'],
     addition: 'Eucalyptus essential oil',
     video: { src: '/video/eucalyptus-black-soap.mp4', poster: '/video/eucalyptus-black-soap-poster.webp' },
@@ -108,7 +95,7 @@ export const CATALOG: CatalogItem[] = [
     color: '#6e4f3a',
     image: '/image/product-rhassoul.webp',
     gallery: [null, '/image/about-kessa.webp'], // TODO(HAMZA): texture close-up of the rhassoul black soap
-    related: ['natural-beldi-soap', 'green-black-soap', 'nila-black-soap'],
+    related: ['natural-beldi-soap', 'nila-black-soap'],
     articles: ['hammam-products-for-professional-spas', 'black-soap-formulations-compared', 'how-to-use-moroccan-black-soap-hammam'],
     addition: 'Rhassoul (ghassoul) clay',
     updated: '2026-12-18',
@@ -140,6 +127,45 @@ export const CATALOG: CatalogItem[] = [
     addition: 'Nila (blue)',
     video: { src: '/video/nila-black-soap.mp4', poster: '/video/nila-black-soap-poster.webp' },
     updated: '2026-12-18',
+  },
+  {
+    slug: 'aker-fassi-sabounia',
+    kind: 'product',
+    status: 'live',
+    family: 'sabounia',
+    color: '#8b1f1b',
+    image: '/image/product-aker-fassi-sabounia.webp',
+    gallery: [null, null], // TODO(HAMZA): close-up of the aker fassi sabounia paste and a lifestyle photo
+    related: ['aker-fassi-black-soap', 'nila-sabounia', 'rose-orange-blossom-black-soap'],
+    articles: ['black-soap-formulations-compared', 'private-label-black-soap-launch-guide', 'black-soap-marketing-claims-guide'],
+    addition: 'Aker fassi',
+    updated: '2026-12-19',
+  },
+  {
+    slug: 'nila-sabounia',
+    kind: 'product',
+    status: 'live',
+    family: 'sabounia',
+    color: '#1f3f9a',
+    image: '/image/product-nila-sabounia.webp',
+    gallery: [null, null], // TODO(HAMZA): close-up of the nila sabounia paste and a lifestyle photo
+    related: ['nila-black-soap', 'aker-fassi-sabounia', 'natural-beldi-soap'],
+    articles: ['black-soap-formulations-compared', 'private-label-black-soap-launch-guide', 'black-soap-marketing-claims-guide'],
+    addition: 'Nila (blue)',
+    updated: '2026-12-19',
+  },
+  {
+    slug: 'dried-rose-buds',
+    kind: 'product',
+    status: 'live',
+    family: 'botanical',
+    color: '#8a4b86',
+    image: '/image/product-dried-rose-buds.webp',
+    gallery: [null, null], // TODO(HAMZA): close-up of a few buds and a lifestyle photo (hammam, gift box…)
+    related: ['rose-orange-blossom-black-soap', 'aker-fassi-sabounia', 'natural-beldi-soap'],
+    articles: ['hammam-products-for-professional-spas', 'bulk-vs-retail-ready-black-soap', 'black-soap-quality-documentation-guide'],
+    addition: null,
+    updated: '2026-12-19',
   },
   {
     slug: 'custom-formulations',
@@ -198,15 +224,15 @@ export const ARTICLE_IMAGES: Record<string, string> = {
 
 /** Content dates for static pages (sitemap lastmod reflects real content changes, not build time). */
 export const PAGE_UPDATED: Record<string, string> = {
-  '/': '2026-12-18',
-  '/products': '2026-12-18',
+  '/': '2026-12-19',
+  '/products': '2026-12-19',
   '/bulk-order': '2026-12-18',
   '/private-label': '2026-12-18',
   '/benefits': '2026-12-18',
   '/moroccan-black-soap-wholesale': '2026-12-10',
   '/blog': '2026-12-18',
   '/about': '2026-12-18',
-  '/faq': '2026-12-18',
+  '/faq': '2026-12-19',
   '/contact': '2026-12-18',
   '/privacy-policy': '2026-12-18',
   '/terms': '2026-12-18',

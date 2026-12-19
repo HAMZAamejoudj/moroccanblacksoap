@@ -11,7 +11,6 @@ import JsonLd from '@/components/JsonLd';
 import PhotoPlaceholder from '@/components/PhotoPlaceholder';
 import QuoteForm from '@/components/QuoteForm';
 import { ArticleCard, ProductCard } from '@/components/Cards';
-import { Inline } from '@/components/RichText';
 import { getContent, getProductContent } from '@/content';
 import { COMPANY } from '@/content/business';
 import { CATALOG, LIVE_CATALOG, getCatalogItem } from '@/content/catalog';
@@ -40,14 +39,14 @@ export async function generateMetadata({ params }: Params) {
   return c.status === 'draft' ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
-function Dashes({ items, lang }: { items: string[]; lang: Locale }) {
+function Dashes({ items, lang, fallback }: { items: string[]; lang: Locale; fallback: string }) {
   return (
     <ul className="space-y-2.5">
-      {items.map((it) => (
-        <li key={it} className="flex gap-3">
+      {items.map((it, i) => (
+        <li key={i} className="flex gap-3">
           <span aria-hidden className="mt-[0.75em] h-px w-3 shrink-0 bg-[var(--color-accent)]" />
           <span>
-            <Inline text={it} lang={lang} />
+            <Fact value={it} lang={lang} fallback={fallback} />
           </span>
         </li>
       ))}
@@ -178,11 +177,11 @@ export default async function ProductPage({ params }: Params) {
             <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-[var(--color-ink)]/20 pt-5 text-[0.9rem]">
               <div>
                 <dt className="font-semibold">{ui.labels.moq}</dt>
-                <dd className="text-[var(--color-muted)]">{isService ? pc.specs[2]?.value : f.bulkMoq}</dd>
+                <dd className="text-[var(--color-muted)]"><Fact value={isService ? (pc.specs[2]?.value ?? '') : (pc.quickFacts?.moq ?? f.bulkMoq)} lang={lang} fallback={ui.todoPublic} /></dd>
               </div>
               <div>
                 <dt className="font-semibold">{ui.nav.privateLabel}</dt>
-                <dd className="text-[var(--color-muted)]">{pages.home.trust[2].title}</dd>
+                <dd className="text-[var(--color-muted)]">{pc.quickFacts?.privateLabel ?? pages.home.trust[2].title}</dd>
               </div>
             </dl>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -207,7 +206,7 @@ export default async function ProductPage({ params }: Params) {
           </h2>
           <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.idealFor}</h3>
           <div className="mt-4">
-            <Dashes items={pc.idealFor} lang={lang} />
+            <Dashes items={pc.idealFor} lang={lang} fallback={ui.todoPublic} />
           </div>
         </div>
         <div className="lg:col-span-8">
@@ -229,6 +228,7 @@ export default async function ProductPage({ params }: Params) {
       </section>
 
       {/* How to use */}
+      {pc.usage.length > 0 && (
       <section className="container-site mt-20" aria-labelledby="usage-h">
         <h2 id="usage-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
           {ui.product.howToUse}
@@ -242,6 +242,7 @@ export default async function ProductPage({ params }: Params) {
           ))}
         </ol>
       </section>
+      )}
 
       {/* Silent clip of the paste */}
       {c.video && (
@@ -288,11 +289,11 @@ export default async function ProductPage({ params }: Params) {
             <div className="grid gap-6 sm:grid-cols-2">
               <div>
                 <h3 className="mb-3 font-semibold">{ui.product.bulkFormats}</h3>
-                <Dashes items={pc.bulkFormats} lang={lang} />
+                <Dashes items={pc.bulkFormats} lang={lang} fallback={ui.todoPublic} />
               </div>
               <div>
                 <h3 className="mb-3 font-semibold">{ui.product.retailFormats}</h3>
-                <Dashes items={pc.retailFormats} lang={lang} />
+                <Dashes items={pc.retailFormats} lang={lang} fallback={ui.todoPublic} />
               </div>
               <div className="sm:col-span-2">
                 <h3 className="mb-2 font-semibold">{ui.product.privateLabel}</h3>
@@ -304,7 +305,7 @@ export default async function ProductPage({ params }: Params) {
             </div>
           </Accordion>
           <Accordion title={ui.product.precautions}>
-            <Dashes items={pc.precautions} lang={lang} />
+            <Dashes items={pc.precautions} lang={lang} fallback={ui.todoPublic} />
           </Accordion>
           <Accordion title={ui.product.storage}>
             <p className="max-w-2xl">{pc.storage}</p>

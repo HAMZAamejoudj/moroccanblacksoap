@@ -29,8 +29,8 @@ const pages: Pages = {
     ],
     "collection": {
       "eyebrow": "Das Sortiment",
-      "title": "Acht schwarze Seifen und ein Rezepturservice",
-      "text": "Eine traditionelle Basis aus Oliven, acht fertige Seifen – klassisch, mit Duft und angereichert – und ein Entwicklungsservice für Marken, die eine eigene Rezeptur benötigen."
+      "title": "Unser Sortiment und ein Rezepturservice",
+      "text": "Eine traditionelle Basis aus Oliven, fertige schwarze Seifen – klassisch, mit Duft und angereichert –, Sabounia-Tiegel, getrocknete Rosenknospen und ein Entwicklungsservice für Marken, die eine eigene Rezeptur benötigen."
     },
     "ritual": {
       "eyebrow": "Das Ritual",
@@ -91,7 +91,7 @@ const pages: Pages = {
         "title": "Für Hamams, Spas und Hersteller",
         "text": "Unetikettierte Seifenpaste nach Kilogramm, abgefüllt in lebensmittelechte Eimer und Kartons – für den Behandlungsbedarf, zum Nachfüllen und für Ihre eigene Produktion.",
         "points": [
-          "Alle acht Seifen als lose Ware erhältlich",
+          "Alle unsere schwarzen Seifen als lose Ware erhältlich",
           "Eimer mit 2, 5, 10 und 25 kg; Fässer für Containermengen",
           "Chargennummer und CoA je Charge",
           "Gemischte Sendungen mehrerer Seifen möglich"
@@ -159,7 +159,7 @@ const pages: Pages = {
       "items": [
         {
           "q": "Welche schwarzen Seifen liefern Sie?",
-          "a": "Natur-Beldi, Klassisch Grün, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila – dazu individuelle Rezepturen für Private Label. Siehe [alle Produkte](/products)."
+          "a": "Natur-Beldi, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila, Aker-Fassi- und Nila-Sabounia im Tiegel sowie getrocknete Rosenknospen – dazu individuelle Rezepturen für Private Label. Siehe [alle Produkte](/products)."
         },
         {
           "q": "Wie hoch ist die Mindestbestellmenge?",
@@ -175,7 +175,7 @@ const pages: Pages = {
         },
         {
           "q": "Kann ich mehrere Seifen in einer Bestellung kombinieren?",
-          "a": "Ja. Sie können alle unsere Seifen – zum Beispiel Natur, Grün, Eukalyptus, Aker Fassi und Nila – in einer Sendung kombinieren. Jede Seife wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
+          "a": "Ja. Sie können alle unsere Seifen – zum Beispiel Natur, Eukalyptus, Aker Fassi und Nila – in einer Sendung kombinieren. Jede Seife wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
         },
         {
           "q": "Welche Unterlagen stellen Sie bereit?",
@@ -257,7 +257,7 @@ const pages: Pages = {
   },
   "products": {
     "metaTitle": "Marokkanische schwarze Seife: Sortiment für den Großhandel",
-    "metaDescription": "Acht marokkanische schwarze Seifen – Natur, Grün, Eukalyptus, Rose, Argan, Rhassoul, Aker Fassi, Nila – plus eigene Rezepturen. Großhandel ab 5 kg.",
+    "metaDescription": "Marokkanische schwarze Seifen – Natur, Eukalyptus, Rose, Argan, Rhassoul, Aker Fassi, Nila – plus Sabounia und Rosenknospen. Großhandel ab 5 kg.",
     "eyebrow": "Produkte",
     "title": "Die Kollektion marokkanischer schwarzer Seife",
     "lead": "Jede Seife basiert auf derselben traditionellen Beldi-Paste aus Oliven. Sie unterscheiden sich durch eine einzige Zugabe – einen Duft, ein Öl, eine Tonerde oder eine traditionelle Farbe –, sodass Sie nach Einsatzzweck, Positionierung und Markt wählen können.",
@@ -595,7 +595,7 @@ const pages: Pages = {
       {
         "name": "Fertig zum Etikettieren",
         "moq": "Ab 50 Stück",
-        "text": "Wählen Sie eine unserer acht Seifen und einen unserer Standardtiegel. Wir füllen ab und bringen Ihr Etikett an.",
+        "text": "Wählen Sie eine unserer Seifen und einen unserer Standardtiegel. Wir füllen ab und bringen Ihr Etikett an.",
         "points": [
           "Schnellster Weg zum Marktstart",
           "Standardtiegel von 100 g bis 1 kg",
@@ -828,7 +828,7 @@ const pages: Pages = {
           },
           {
             "q": "Welche Rezepturen bieten Sie an?",
-            "a": "Natur-Beldi, Klassisch Grün, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila – dazu individuelle Rezepturen für Private Label."
+            "a": "Natur-Beldi, Eukalyptus, Rose und Orangenblüte, Arganöl, Rhassoul (Ghassoul), Aker Fassi und Nila, Aker-Fassi- und Nila-Sabounia im Tiegel sowie getrocknete Rosenknospen – dazu individuelle Rezepturen für Private Label."
           },
           {
             "q": "Wie lange ist sie haltbar?",
@@ -849,7 +849,7 @@ const pages: Pages = {
           },
           {
             "q": "Kann ich verschiedene Seifen in einer Bestellung kombinieren?",
-            "a": "Ja. Kombinieren Sie alle unsere acht Seifen – einschließlich der neuen grünen Seife sowie Aker Fassi und Nila – in einer Sendung. Jede wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
+            "a": "Ja. Kombinieren Sie alle unsere Seifen – einschließlich Aker Fassi und Nila – in einer Sendung. Jede wird separat verpackt und mit ihrer eigenen Chargennummer etikettiert."
           },
           {
             "q": "Veröffentlichen Sie Preise?",

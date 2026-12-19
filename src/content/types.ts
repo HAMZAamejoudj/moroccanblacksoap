@@ -55,6 +55,8 @@ export interface ArticleContent {
 export interface ProductContent {
   slug: string;
   name: string;
+  /** Optional quick facts beside the gallery (override the site-wide black-soap MOQ / private-label line). */
+  quickFacts?: { moq: string; privateLabel: string };
   /** Card line, max ~90 characters. */
   tagline: string;
   /** Short pitch beside the gallery, 2–3 sentences. */

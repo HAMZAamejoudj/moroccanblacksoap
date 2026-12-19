@@ -54,7 +54,7 @@ Branch `redesign-2027`, started from `redesign/black-soap-2026` (10 Dec 2026 reb
 | Open Graph images | one generic image | per page: home, products, every product, bulk order, private label, benefits, journal (`public/og/`, `scripts/build-og-images.py`) |
 | Blog | "Blog" → one sales page | `/[locale]/blog` with the wholesale guide first + 10 articles; 3 outline drafts (noindex) |
 | 404 | default | localized 404 in en/fr/ar/de (status 404, correct `lang`/`dir`) |
-| Products | 6 | 9 pages per locale (+ Classic Green, Aker Fassi, Nila), generated from one data source |
+| Products | 6 | 10 pages per locale (+ Aker Fassi, Nila; 19 Dec: Classic Green removed, Aker Fassi Sabounia, Nila Sabounia and Dried Rose Buds added), generated from one data source |
 | Forms | fake success | multi-step form → `/api/quote` (server validation, honeypot, server-only key); success only on confirmed delivery |
 | Images | unoptimized | `next/image` AVIF/WebP, responsive `sizes`, `priority` only on the LCP image |
 

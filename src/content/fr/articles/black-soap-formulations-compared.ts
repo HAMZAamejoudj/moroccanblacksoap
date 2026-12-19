@@ -90,7 +90,7 @@ const article: ArticleContent = {
   faq: [
     { q: 'Quel savon noir convient le mieux aux peaux sensibles ?', a: "Aucun savon ne peut être garanti pour toutes les peaux sensibles. La qualité nature non parfumée évite les ingrédients parfumants, ce qui en fait le choix le plus prudent. Faites d'abord un test sur une petite zone." },
     { q: 'Puis-je mélanger plusieurs formulations dans une commande ?', a: 'Oui. Chaque savon est conditionné et étiqueté séparément avec son propre numéro de lot, et les quantités sont regroupées dans une même expédition.' },
-    { q: "D'autres formulations sont-elles disponibles ?", a: "Outre ces cinq savons, notre gamme comprend le [savon noir vert classique](/products/green-black-soap), le [savon noir à l’aker fassi](/products/aker-fassi-black-soap) et le [savon noir à la nila](/products/nila-black-soap). D'autres parfums ou ajouts sont possibles en formulation sur mesure pour la marque blanche, sur devis par projet." },
+    { q: "D'autres formulations sont-elles disponibles ?", a: "Outre ces cinq savons, notre gamme comprend le [savon noir à l’aker fassi](/products/aker-fassi-black-soap) et le [savon noir à la nila](/products/nila-black-soap). D'autres parfums ou ajouts sont possibles en formulation sur mesure pour la marque blanche, sur devis par projet." },
   ],
   cta: {
     title: 'Comparez-les vous-même',

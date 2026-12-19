@@ -14,7 +14,7 @@ const article: ArticleContent = {
   "date": "2026-12-18",
   "relatedProducts": [
     "natural-beldi-soap",
-    "green-black-soap"
+    "eucalyptus-black-soap"
   ],
   "relatedArticles": [
     "what-is-moroccan-black-soap",

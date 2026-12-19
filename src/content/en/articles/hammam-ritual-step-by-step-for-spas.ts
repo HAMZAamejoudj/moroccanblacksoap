@@ -61,7 +61,7 @@ const article: ArticleContent = {
     },
     {
       "t": "p",
-      "text": "TODO(HAMZA): write — natural vs green vs eucalyptus vs rhassoul positions on the menu."
+      "text": "TODO(HAMZA): write — natural vs eucalyptus vs rhassoul positions on the menu."
     },
     {
       "t": "h2",

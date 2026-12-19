@@ -23,7 +23,7 @@ Generated from the code on 18 Dec 2026 (branch `redesign-2027`). Search the code
 | `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:37` | write — room temperature/humidity in your own practice, consultation, contraindications. |
 | `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:46` | write — warm, apply black soap 5–10 min, rinse, kessa, optional rhassoul, rinse, oil. |
 | `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:55` | write — portioning from bulk tubs, clean spatulas, single-use bowls, glove hygiene. |
-| `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:64` | write — natural vs green vs eucalyptus vs rhassoul positions on the menu. |
+| `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:64` | write — natural vs eucalyptus vs rhassoul positions on the menu. |
 | `src/content/en/articles/hammam-ritual-step-by-step-for-spas.ts:73` | write — hydration, moisturiser, sun, frequency guidance. |
 | `src/content/en/articles/how-to-recognise-authentic-moroccan-black-soap.ts:3` | write the body. |
 | `src/content/en/articles/how-to-recognise-authentic-moroccan-black-soap.ts:27` | this article is an outline. Write each section with facts you can confirm, then set status to \ |
@@ -41,7 +41,6 @@ Generated from the code on 18 Dec 2026 (branch `redesign-2027`). Search the code
 | `src/content/en/products.ts:4` | (see file) |
 | `src/content/en/products.ts:11` | INCI declaration from the technical data sheet |
 | `src/content/en/products.ts:12` | shelf life / period after opening from the technical data sheet |
-| `src/content/en/products.ts:122` | herb or eucalyptus extract, green olives, or a cosmetic colourant? |
 | `src/content/en/products.ts:186` | eucalyptus essential oil percentage |
 | `src/content/en/products.ts:187` | list of fragrance allergens (to be listed on the label per EU rules |
 | `src/content/en/products.ts:237` | rose and orange blossom source — floral water, essential oil or fragrance? |
@@ -83,8 +82,6 @@ Other decisions:
 |---|---|
 | `src/app/[lang]/page.tsx:29` | new hero photo, 2400 px wide (the hero currently uses your 1024 px eucalyptus texture photo |
 | `src/components/PhotoPlaceholder.tsx:29` | photo</span> : null} |
-| `src/content/catalog.ts:53` | photo of the green black soap (jar + texture close-up), 2000 px+ |
-| `src/content/catalog.ts:54` | texture close-up and lifestyle photo of the green black soap |
 | `src/content/catalog.ts:80` | texture close-up of the rose & orange blossom soap |
 | `src/content/catalog.ts:106` | texture close-up of the rhassoul black soap |
 | `src/content/catalog.ts:119` | jar/packshot photo and lifestyle photo of the aker fassi black soap |
@@ -94,7 +91,6 @@ Other decisions:
 | `src/content/en/products.ts:458` | your photo was described as |
 
 Placeholders show as a pattern tile labelled "Photo coming soon". Wanted: 2000 px+ (hero 2400 px), natural light, your real jars and paste:
-- Classic Green Black Soap: jar, texture, lifestyle.
 - Aker Fassi Black Soap: jar/packshot, lifestyle (your texture photo is used as the main image).
 - Nila Black Soap: jar/packshot, lifestyle (same).
 - Rose & orange blossom: texture close-up.
@@ -131,3 +127,20 @@ These topics overlap with finished articles already on the branch (*How to use M
    - the old bare-domain URLs move to "Page with redirect";
    - no hreflang errors in the International Targeting report (legacy) or URL Inspection.
 5. Bing Webmaster Tools: import the site from Search Console and submit the same sitemap.
+
+## 6. Added 19 December — Sabounia jars and rose buds (Classic Green removed)
+
+The **Classic Green Black Soap** page was removed on your request. Three products were added in all four languages, using the photos you sent. Everything the photos do not show is a `TODO(HAMZA)` (visitors see "On request — confirmed in your quotation" instead).
+
+| Product | URL | What I need from you |
+|---|---|---|
+| Aker Fassi Sabounia | `/products/aker-fassi-sabounia` | composition and INCI, scent, texture, jar sizes, heavy-metal test, MOQ, shelf life, bulk formats; a close-up and a lifestyle photo |
+| Nila Sabounia | `/products/nila-sabounia` | nila source (plant powder or mineral pigment), composition and INCI, scent, texture, jar sizes, tinting of towels/skin, MOQ, shelf life; a close-up and a lifestyle photo |
+| Dried Rose Buds (Lward) | `/products/dried-rose-buds` | rose species/variety, origin, harvest year, size/grade, moisture, the uses you want to show, packaging sizes, MOQ, shelf life; a close-up and a lifestyle photo |
+
+Questions to confirm:
+- The jar labels read "MoroccanOrganica — Production & export". The site's brand line is "Moroccan Black Soap — by Moroccan Organica". Is the label final? The photos look like design mock-ups: if so, replace them with real jar photos before launch.
+- Are the two Sabounias made on the same olive base as the black soaps, or a different formula? I did not state a base.
+- Rose buds: food, cosmetic or decoration use? It changes which documents and wording apply.
+
+The exact placeholder lines are searchable in `src/content/*/products.ts` (search `TODO(HAMZA)` in the `aker-fassi-sabounia`, `nila-sabounia` and `dried-rose-buds` entries).

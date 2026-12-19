@@ -75,11 +75,19 @@
   "h": 552,
   "w": 1280
  },
+ "/image/product-aker-fassi-sabounia.webp": {
+  "h": 1024,
+  "w": 1024
+ },
  "/image/product-argan-oil.webp": {
   "h": 1024,
   "w": 1024
  },
  "/image/product-custom-formulations.webp": {
+  "h": 1024,
+  "w": 1024
+ },
+ "/image/product-dried-rose-buds.webp": {
   "h": 1024,
   "w": 1024
  },
@@ -90,6 +98,10 @@
  "/image/product-natural-beldi.webp": {
   "h": 1024,
   "w": 1024
+ },
+ "/image/product-nila-sabounia.webp": {
+  "h": 1200,
+  "w": 1200
  },
  "/image/product-rhassoul.webp": {
   "h": 1024,

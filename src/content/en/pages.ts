@@ -28,8 +28,8 @@ const pages = {
     ],
     "collection": {
       "eyebrow": "The range",
-      "title": "Eight black soaps and a custom service",
-      "text": "One traditional olive base, eight finished soaps — classic, scented and enriched — and a development service for brands that need their own formula."
+      "title": "Our range and a custom service",
+      "text": "One traditional olive base, finished black soaps — classic, scented and enriched — plus sabounia jars, dried rose buds and a development service for brands that need their own formula."
     },
     "ritual": {
       "eyebrow": "The ritual",
@@ -90,7 +90,7 @@ const pages = {
         "title": "For hammams, spas and formulators",
         "text": "Unlabelled soap paste by the kilogram, packed in food-grade tubs and cartons for back-bar use, refills and your own production.",
         "points": [
-          "All eight soaps available in bulk",
+          "All our black soaps available in bulk",
           "Tubs of 2, 5, 10 and 25 kg; drums for container volumes",
           "Batch number and COA per lot",
           "Mixed-soap shipments possible"
@@ -158,7 +158,7 @@ const pages = {
       "items": [
         {
           "q": "Which black soaps do you supply?",
-          "a": "Natural Beldi, Classic Green, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila black soap — plus custom formulations for private label. See [all products](/products)."
+          "a": "Natural Beldi, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila black soap, Aker Fassi and Nila Sabounia jars and dried rose buds — plus custom formulations for private label. See [all products](/products)."
         },
         {
           "q": "What is the minimum order?",
@@ -174,7 +174,7 @@ const pages = {
         },
         {
           "q": "Can I mix several soaps in one order?",
-          "a": "Yes. You can combine any of our soaps — for example natural, green, eucalyptus, aker fassi and nila — in one shipment. Each soap is packed and labelled separately with its own batch number."
+          "a": "Yes. You can combine any of our soaps — for example natural, eucalyptus, aker fassi and nila — in one shipment. Each soap is packed and labelled separately with its own batch number."
         },
         {
           "q": "Which documents do you provide?",
@@ -256,7 +256,7 @@ const pages = {
   },
   "products": {
     "metaTitle": "Moroccan Black Soap Products | Wholesale Beldi Soap Range",
-    "metaDescription": "Eight Moroccan black soaps — natural, green, eucalyptus, rose, argan, rhassoul, aker fassi and nila — plus custom formulas. Bulk from 5 kg, private label.",
+    "metaDescription": "Moroccan black soaps — natural, eucalyptus, rose, argan, rhassoul, aker fassi, nila — plus sabounia and rose buds. Bulk from 5 kg, private label.",
     "eyebrow": "Products",
     "title": "The Moroccan black soap collection",
     "lead": "Every soap starts from the same traditional olive Beldi paste. They differ by one addition — a scent, an oil, a clay or a traditional colour — so you can choose by use, positioning and market.",
@@ -594,7 +594,7 @@ const pages = {
       {
         "name": "Ready-to-brand",
         "moq": "From 50 pieces",
-        "text": "Choose one of our eight soaps and one of our standard jars. We fill it and apply your label.",
+        "text": "Choose one of our soaps and one of our standard jars. We fill it and apply your label.",
         "points": [
           "Fastest way to launch",
           "Standard jars of 100 g to 1 kg",
@@ -827,7 +827,7 @@ const pages = {
           },
           {
             "q": "Which formulations do you offer?",
-            "a": "Natural Beldi, Classic Green, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila — plus custom formulations for private label."
+            "a": "Natural Beldi, eucalyptus, rose and orange blossom, argan oil, rhassoul clay, aker fassi and nila, Sabounia jars and dried rose buds — plus custom formulations for private label."
           },
           {
             "q": "What is the shelf life?",
@@ -848,7 +848,7 @@ const pages = {
           },
           {
             "q": "Can I mix soaps in one order?",
-            "a": "Yes. Combine any of our eight soaps — including the new green, aker fassi and nila soaps — in one shipment. Each is packed and labelled separately with its own batch number."
+            "a": "Yes. Combine any of our soaps — including aker fassi and nila — in one shipment. Each is packed and labelled separately with its own batch number."
           },
           {
             "q": "Do you publish prices?",

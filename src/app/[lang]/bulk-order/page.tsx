@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import Fact from '@/components/Fact';
 import Img from '@/components/Img';
 import JsonLd from '@/components/JsonLd';
 import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
@@ -103,7 +104,7 @@ export default async function BulkPage({ params }: LangParams) {
                 <Link href={href(`/products/${c.slug}`, lang)} className="font-semibold underline decoration-[var(--color-line)] underline-offset-4 hover:decoration-current">
                   {pc.name}
                 </Link>
-                <p className="mt-2 text-[0.9rem] text-[var(--color-muted)]">{pc.bulkFormats[0]}</p>
+                <p className="mt-2 text-[0.9rem] text-[var(--color-muted)]"><Fact value={pc.bulkFormats[0]} lang={lang} fallback={ui.todoPublic} /></p>
               </li>
             );
           })}

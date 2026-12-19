@@ -29,8 +29,8 @@ const pages: Pages = {
     ],
     "collection": {
       "eyebrow": "La gamme",
-      "title": "Huit savons noirs et un service sur mesure",
-      "text": "Une base traditionnelle à l’olive, huit savons finis — classiques, parfumés et enrichis — et un service de développement pour les marques qui souhaitent leur propre formule."
+      "title": "Notre gamme et un service sur mesure",
+      "text": "Une base traditionnelle à l’olive, des savons noirs finis — classiques, parfumés et enrichis —, des pots de sabounia, des boutons de rose séchés et un service de développement pour les marques qui souhaitent leur propre formule."
     },
     "ritual": {
       "eyebrow": "Le rituel",
@@ -91,7 +91,7 @@ const pages: Pages = {
         "title": "Pour hammams, spas et formulateurs",
         "text": "Pâte de savon sans étiquette au kilo, conditionnée en seaux et cartons de qualité alimentaire pour l’usage cabine, le réassort et votre propre production.",
         "points": [
-          "Les huit savons disponibles en vrac",
+          "Tous nos savons noirs disponibles en vrac",
           "Seaux de 2, 5, 10 et 25 kg ; fûts pour les volumes conteneur",
           "Numéro de lot et COA pour chaque lot",
           "Envois mixtes de plusieurs savons possibles"
@@ -159,7 +159,7 @@ const pages: Pages = {
       "items": [
         {
           "q": "Quels savons noirs proposez-vous ?",
-          "a": "Savon beldi naturel, savon noir vert classique, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila — ainsi que des formulations sur mesure en marque blanche. Voir [tous les produits](/products)."
+          "a": "Savon beldi naturel, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila, les pots Aker Fassi et Nila Sabounia et les boutons de rose séchés — ainsi que des formulations sur mesure en marque blanche. Voir [tous les produits](/products)."
         },
         {
           "q": "Quelle est la commande minimum ?",
@@ -175,7 +175,7 @@ const pages: Pages = {
         },
         {
           "q": "Puis-je combiner plusieurs savons dans une même commande ?",
-          "a": "Oui. Vous pouvez associer tous nos savons — par exemple le naturel, le vert, l’eucalyptus, l’aker fassi et la nila — dans une même expédition. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot."
+          "a": "Oui. Vous pouvez associer tous nos savons — par exemple le naturel, l’eucalyptus, l’aker fassi et la nila — dans une même expédition. Chaque savon est conditionné et étiqueté séparément, avec son propre numéro de lot."
         },
         {
           "q": "Quels documents fournissez-vous ?",
@@ -257,7 +257,7 @@ const pages: Pages = {
   },
   "products": {
     "metaTitle": "Savon noir marocain : notre gamme de savon beldi en gros",
-    "metaDescription": "Huit savons noirs marocains — naturel, vert, eucalyptus, rose, argan, rhassoul, aker fassi, nila — et des formules sur mesure. En gros dès 5 kg.",
+    "metaDescription": "Savons noirs marocains — naturel, eucalyptus, rose, argan, rhassoul, aker fassi, nila — et sabounias, boutons de rose. En gros dès 5 kg, marque blanche.",
     "eyebrow": "Produits",
     "title": "La collection de savons noirs marocains",
     "lead": "Chaque savon part de la même pâte beldi traditionnelle à l’olive. Ils ne diffèrent que par un ajout — un parfum, une huile, une argile ou une couleur traditionnelle — pour vous permettre de choisir selon l’usage, le positionnement et le marché.",
@@ -595,7 +595,7 @@ const pages: Pages = {
       {
         "name": "Prêt à personnaliser",
         "moq": "Dès 50 pièces",
-        "text": "Choisissez l’un de nos huit savons et l’un de nos pots standard. Nous le remplissons et apposons votre étiquette.",
+        "text": "Choisissez l’un de nos savons et l’un de nos pots standard. Nous le remplissons et apposons votre étiquette.",
         "points": [
           "Le moyen le plus rapide de vous lancer",
           "Pots standard de 100 g à 1 kg",
@@ -828,7 +828,7 @@ const pages: Pages = {
           },
           {
             "q": "Quelles formulations proposez-vous ?",
-            "a": "Savon beldi naturel, savon noir vert classique, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila — ainsi que des formulations sur mesure en marque blanche."
+            "a": "Savon beldi naturel, eucalyptus, rose et fleur d’oranger, huile d’argan, argile de rhassoul, aker fassi et nila, les pots Aker Fassi et Nila Sabounia et les boutons de rose séchés — ainsi que des formulations sur mesure en marque blanche."
           },
           {
             "q": "Quelle est sa durée de conservation ?",
@@ -849,7 +849,7 @@ const pages: Pages = {
           },
           {
             "q": "Puis-je combiner plusieurs savons dans une commande ?",
-            "a": "Oui. Combinez nos huit savons — y compris les nouveaux savons vert, aker fassi et nila — dans une même expédition. Chacun est conditionné et étiqueté séparément, avec son propre numéro de lot."
+            "a": "Oui. Combinez nos savons — y compris l’aker fassi et la nila — dans une même expédition. Chacun est conditionné et étiqueté séparément, avec son propre numéro de lot."
           },
           {
             "q": "Publiez-vous vos prix ?",

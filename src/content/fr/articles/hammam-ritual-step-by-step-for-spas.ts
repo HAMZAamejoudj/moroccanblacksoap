@@ -61,7 +61,7 @@ const article: ArticleContent = {
     },
     {
       "t": "p",
-      "text": "TODO(HAMZA): à rédiger — place du naturel, du vert, de l’eucalyptus et du rhassoul sur la carte."
+      "text": "TODO(HAMZA): à rédiger — place du naturel, de l’eucalyptus et du rhassoul sur la carte."
     },
     {
       "t": "h2",

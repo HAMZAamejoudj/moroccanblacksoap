@@ -61,7 +61,7 @@ const article: ArticleContent = {
     },
     {
       "t": "p",
-      "text": "TODO(HAMZA): schreiben – Natur, Grün, Eukalyptus und Rhassoul: ihre Positionen auf der Behandlungskarte."
+      "text": "TODO(HAMZA): schreiben – Natur, Eukalyptus und Rhassoul: ihre Positionen auf der Behandlungskarte."
     },
     {
       "t": "h2",

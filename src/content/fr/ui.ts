@@ -13,6 +13,8 @@ const ui: UI = {
     scented: "Parfumés",
     enriched: "Enrichis",
     service: "Service",
+    sabounia: "Sabounia",
+    botanical: "Plantes séchées",
   },
   nav: {
     products: "Produits",

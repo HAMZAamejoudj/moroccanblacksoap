@@ -11,11 +11,11 @@ export type RangeItem = {
   image: string | null;
   imageAlt: string;
   color: string;
-  family: 'classic' | 'scented' | 'enriched' | 'service';
+  family: 'classic' | 'scented' | 'enriched' | 'sabounia' | 'botanical' | 'service';
 };
 
 /**
- * Range grid with filter chips (Classic / Scented / Enriched). All cards are in the HTML; the filter only
+ * Range grid with filter chips (Classic / Scented / Enriched / Sabounia / Botanicals). All cards are in the HTML; the filter only
  * hides cards on the client, so crawlers and no-JS visitors see the whole range.
  */
 export default function RangeGrid({
@@ -28,13 +28,13 @@ export default function RangeGrid({
 }: {
   items: RangeItem[];
   lang: Locale;
-  labels: { all: string; classic: string; scented: string; enriched: string; service: string };
+  labels: { all: string; classic: string; scented: string; enriched: string; sabounia: string; botanical: string; service: string };
   cta: string;
   photoNote: string;
   priorityCount?: number;
 }) {
-  const [active, setActive] = useState<'all' | 'classic' | 'scented' | 'enriched'>('all');
-  const chips = (['all', 'classic', 'scented', 'enriched'] as const).map((k) => ({
+  const [active, setActive] = useState<'all' | 'classic' | 'scented' | 'enriched' | 'sabounia' | 'botanical'>('all');
+  const chips = (['all', 'classic', 'scented', 'enriched', 'sabounia', 'botanical'] as const).map((k) => ({
     k,
     label: labels[k],
     count: k === 'all' ? items.length : items.filter((i) => i.family === k).length,
