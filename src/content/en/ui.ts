@@ -190,7 +190,7 @@ const ui = {
     submit: 'Send request',
     sending: 'Sending…',
     successTitle: 'Thank you — your request has been sent.',
-    successText: 'Our team in Marrakesh will reply by email or WhatsApp, usually within 1–2 business days.',
+    successText: 'Our team in Marrakesh will reply by email or WhatsApp, usually within 24 hours.',
     errorTitle: 'Your request could not be sent.',
     errorText: 'Please try again, or contact us directly by email or WhatsApp — nothing was lost on your side.',
     unavailableTitle: 'Online sending is not active yet.',

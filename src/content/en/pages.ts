@@ -921,7 +921,7 @@ const pages = {
     "hoursLabel": "Opening hours",
     "expectTitle": "What happens next",
     "expect": [
-      "We read your request and reply within 1–2 business days.",
+      "We read your request and reply within 24 hours.",
       "If anything is unclear, we ask before quoting.",
       "You receive a written quotation with price, Incoterm, timing and documents."
     ]
