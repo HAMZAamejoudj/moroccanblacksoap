@@ -61,7 +61,7 @@ function Accordion({ title, children, open = false }: { title: string; children:
         {title}
         <Plus aria-hidden className="summary-icon size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.75} />
       </summary>
-      <div className="pb-6 text-[1rem] text-[#2f382d]">{children}</div>
+      <div className="pb-6 text-[1rem] text-[#d6d0c5]">{children}</div>
     </details>
   );
 }
@@ -154,7 +154,7 @@ export default async function ProductPage({ params }: Params) {
           <div className="rounded-sm bg-[var(--color-tint)] p-7 md:p-9 lg:sticky lg:top-24">
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip">
-                <span aria-hidden className="size-2.5 rounded-full ring-1 ring-black/10" style={{ background: c.color }} />
+                <span aria-hidden className="size-2.5 rounded-full ring-1 ring-white/25" style={{ background: c.color }} />
                 {ui.product.variant}: {ui.families[c.family]}
               </span>
               {pc.tags.map((t) => (
@@ -164,8 +164,8 @@ export default async function ProductPage({ params }: Params) {
               ))}
             </div>
             <h1 className="display mt-5 text-[clamp(2.2rem,1.6rem+2.2vw,3.4rem)]">{pc.name}</h1>
-            <p className="mt-4 text-[1.05rem] text-[#3a4236]">{pc.intro}</p>
-            <h2 className="mt-7 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.keyPoints}</h2>
+            <p className="mt-4 text-[1.05rem] text-[#d6d0c5]">{pc.intro}</p>
+            <h2 className="mt-7 text-[0.95rem] font-medium text-[var(--color-muted)]">{ui.product.keyPoints}</h2>
             <ul className="mt-3 space-y-2">
               {pc.keyPoints.map((k) => (
                 <li key={k} className="flex gap-2.5 text-[0.98rem]">
@@ -174,7 +174,7 @@ export default async function ProductPage({ params }: Params) {
                 </li>
               ))}
             </ul>
-            <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-[var(--color-ink)]/20 pt-5 text-[0.9rem]">
+            <dl className="mt-7 grid grid-cols-2 gap-4 border-t border-[var(--color-line-strong)]/20 pt-5 text-[0.9rem]">
               <div>
                 <dt className="font-semibold">{ui.labels.moq}</dt>
                 <dd className="text-[var(--color-muted)]"><Fact value={isService ? (pc.specs[2]?.value ?? '') : (pc.quickFacts?.moq ?? f.bulkMoq)} lang={lang} fallback={ui.todoPublic} /></dd>
@@ -201,10 +201,10 @@ export default async function ProductPage({ params }: Params) {
       {/* Specifications */}
       <section className="container-site mt-20 grid gap-10 lg:grid-cols-12" aria-labelledby="specs-h">
         <div className="lg:col-span-4">
-          <h2 id="specs-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+          <h2 id="specs-h" className="display text-[clamp(2rem,1.4rem+2vw,3.1rem)]">
             {ui.product.specs}
           </h2>
-          <h3 className="mt-10 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{ui.product.idealFor}</h3>
+          <h3 className="mt-10 text-[0.95rem] font-medium text-[var(--color-muted)]">{ui.product.idealFor}</h3>
           <div className="mt-4">
             <Dashes items={pc.idealFor} lang={lang} fallback={ui.todoPublic} />
           </div>
@@ -230,12 +230,12 @@ export default async function ProductPage({ params }: Params) {
       {/* How to use */}
       {pc.usage.length > 0 && (
       <section className="container-site mt-20" aria-labelledby="usage-h">
-        <h2 id="usage-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+        <h2 id="usage-h" className="display text-[clamp(2rem,1.4rem+2vw,3.1rem)]">
           {ui.product.howToUse}
         </h2>
         <ol className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {pc.usage.map((s, i) => (
-            <li key={s} className="border-t border-[var(--color-ink)] pt-5">
+            <li key={s} className="border-t border-[var(--color-line-strong)] pt-5">
               <span className="display text-[1.8rem] text-[var(--color-accent)]">0{i + 1}</span>
               <p className="mt-2 text-[0.98rem]">{s}</p>
             </li>
@@ -253,7 +253,7 @@ export default async function ProductPage({ params }: Params) {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <h2 id="video-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+            <h2 id="video-h" className="display text-[clamp(2rem,1.4rem+2vw,3.1rem)]">
               {ui.videos.productTitle}
             </h2>
             <p className="lead mt-4">{ui.videos.productText}</p>
@@ -270,7 +270,7 @@ export default async function ProductPage({ params }: Params) {
 
       {/* Details in accordions */}
       <section className="container-site mt-20 grid gap-10 lg:grid-cols-12">
-        <h2 className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] lg:col-span-4">{ui.product.aboutSoap}</h2>
+        <h2 className="display text-[clamp(2rem,1.4rem+2vw,3.1rem)] lg:col-span-4">{ui.product.aboutSoap}</h2>
         <div className="border-t border-[var(--color-line)] lg:col-span-8">
           <Accordion title={pc.name} open>
             <div className="max-w-2xl space-y-4">
@@ -314,7 +314,7 @@ export default async function ProductPage({ params }: Params) {
       </section>
 
       <section className="container-site mt-20 grid gap-10 lg:grid-cols-12" aria-labelledby="pfaq-h">
-        <h2 id="pfaq-h" className="display text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)] lg:col-span-4">
+        <h2 id="pfaq-h" className="display text-[clamp(2rem,1.4rem+2vw,3.1rem)] lg:col-span-4">
           {ui.labels.faqTitle}
         </h2>
         <div className="lg:col-span-8">

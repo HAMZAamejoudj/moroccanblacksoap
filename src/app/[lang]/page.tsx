@@ -3,12 +3,13 @@ import { ArrowRight, ClipboardCheck, Droplets, Globe2, Layers, PackageCheck, Shi
 import Img from '@/components/Img';
 import Faq from '@/components/Faq';
 import CtaBand from '@/components/CtaBand';
+import CinematicHero from '@/components/CinematicHero';
 import JsonLd from '@/components/JsonLd';
 import RangeGrid from '@/components/RangeGrid';
 import VideoClip from '@/components/VideoClip';
 import DocumentsSection from '@/components/DocumentsSection';
 import { KessaGloveIcon } from '@/components/Icons';
-import { ZelligeDivider, ZelligePattern } from '@/components/Zellige';
+import { ZelligeDivider } from '@/components/Zellige';
 import { SectionHead } from '@/components/Section';
 import { ArticleCard } from '@/components/Cards';
 import { getContent, getProductContent } from '@/content';
@@ -29,6 +30,8 @@ export async function generateMetadata({ params }: LangParams) {
 
 // TODO(HAMZA): new hero photo, 2400 px wide (the hero currently uses your 1024 px eucalyptus texture photo)
 const HERO_IMAGE = '/image/texture-eucalyptus-black-soap.webp';
+/** Landscape silent loop for the hero. Add public/video/hero.mp4, then set this to '/video/hero.mp4'. */
+const HERO_VIDEO: string | null = null;
 const TRUST_ICONS = [Layers, PackageCheck, Tag, Globe2];
 const RITUAL_ICONS = [Thermometer, Timer, Droplets, KessaGloveIcon];
 const SOURCING_ICONS = [Sprout, Users, ClipboardCheck, Ship];
@@ -49,39 +52,25 @@ export default async function HomePage({ params }: LangParams) {
     <>
       <JsonLd data={graph(webPageSchema({ lang, path: '/', name: p.metaTitle, description: p.metaDescription }))} />
 
-      {/* Hero — short H1, sub-heading, one sharp genuine photograph with a light gradient */}
-      <section className="relative overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 end-0 hidden w-1/2 text-[var(--color-accent)] lg:block">
-          <ZelligePattern opacity={0.08} size={64} />
+      {/* Hero: headline on black, the paste dissolving in from the side */}
+      <CinematicHero image={HERO_IMAGE} video={HERO_VIDEO} alt={p.heroImageAlt} caption={p.heroCaption} tall>
+        <p className="eyebrow">{p.eyebrow}</p>
+        <h1 className="display mt-5 text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{p.h1}</h1>
+        <p className="lead mt-6 max-w-xl">{p.lead}</p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link href={href('/contact', lang)} className="btn btn-primary">
+            {ui.cta.quote}
+            <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
+          </Link>
+          <Link href={href('/products', lang)} className="btn btn-secondary">
+            {ui.cta.exploreCollection}
+          </Link>
         </div>
-        <div className="container-site relative grid items-center gap-10 pt-10 pb-14 md:pt-14 lg:grid-cols-12 lg:gap-14 lg:pb-20">
-          <div className="lg:col-span-6">
-            <p className="display text-[1.4rem] italic text-[var(--color-accent)]">{p.eyebrow}</p>
-            <h1 className="display mt-4 text-[clamp(2.4rem,1.6rem+2.6vw,4rem)]">{p.h1}</h1>
-            <p className="lead mt-6 max-w-xl">{p.lead}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link href={href('/contact', lang)} className="btn btn-primary">
-                {ui.cta.quote}
-                <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
-              </Link>
-              <Link href={href('/products', lang)} className="btn btn-secondary">
-                {ui.cta.exploreCollection}
-              </Link>
-            </div>
-          </div>
-          <figure className="relative lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm lg:aspect-[5/4]">
-              <Img src={HERO_IMAGE} alt={p.heroImageAlt} priority sizes="(min-width: 1024px) 50vw, 100vw" className="img-cover" />
-              <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgb(31_42_31/0.45)] to-transparent" />
-              <figcaption className="absolute start-4 end-4 bottom-4 text-sm text-white/90">{p.heroCaption}</figcaption>
-            </div>
-          </figure>
-        </div>
-      </section>
+      </CinematicHero>
 
       {/* Trust bar */}
       <section aria-label={p.trust.map((t) => t.title).join(' · ')} className="border-y border-[var(--color-line)] bg-[var(--color-surface)]">
-        <ul className="container-site grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-[var(--color-line)] rtl:md:divide-x-reverse">
+        <ul className="container-site grid grid-cols-2 md:grid-cols-4 md:divide-x md:divide-[var(--color-line)]">
           {p.trust.map((t, i) => {
             const Icon = TRUST_ICONS[i];
             return (
@@ -111,7 +100,7 @@ export default async function HomePage({ params }: LangParams) {
         </div>
         <div className="mt-12 flex flex-col gap-4 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{ui.families.service}</p>
+            <p className="text-sm font-medium text-[var(--color-accent)]">{ui.families.service}</p>
             <p className="display mt-1 text-[1.6rem]">{products.find((x) => x.slug === 'custom-formulations')!.name}</p>
             <p className="mt-1 text-[0.95rem] text-[var(--color-muted)]">{products.find((x) => x.slug === 'custom-formulations')!.tagline}</p>
           </div>
@@ -143,7 +132,7 @@ export default async function HomePage({ params }: LangParams) {
               </div>
               <div className={`lg:col-span-5 ${i % 2 === 0 ? 'lg:order-2' : 'lg:order-1 lg:col-start-2'}`}>
                 <p className="eyebrow">{ui.families[c.family]}</p>
-                <h3 id={`video-${c.slug}`} className="display mt-2 text-[clamp(1.9rem,1.4rem+1.6vw,2.6rem)]">
+                <h3 id={`video-${c.slug}`} className="display mt-2 text-[clamp(2rem,1.4rem+2vw,3.1rem)]">
                   {pc.name}
                 </h3>
                 <p className="lead mt-4">{pc.intro}</p>
@@ -183,7 +172,7 @@ export default async function HomePage({ params }: LangParams) {
           {p.ritual.steps.map((s, i) => {
             const Icon = RITUAL_ICONS[i];
             return (
-              <li key={s.title} className="reveal relative border-t border-[var(--color-ink)] pt-6">
+              <li key={s.title} className="reveal relative border-t border-[var(--color-line-strong)] pt-6">
                 <div className="flex items-center gap-3">
                   <span className="flex size-12 items-center justify-center rounded-full border border-[var(--color-brass)] bg-[var(--color-surface)] text-[var(--color-ink)]">
                     <Icon className="size-6" strokeWidth={1.5} aria-hidden />
@@ -208,7 +197,7 @@ export default async function HomePage({ params }: LangParams) {
             const Icon = SOURCING_ICONS[i];
             return (
               <li key={s.title} className="reveal relative">
-                <span className="relative flex size-12 items-center justify-center rounded-full bg-[var(--color-night)] text-[var(--color-brass)]">
+                <span className="relative flex size-12 items-center justify-center rounded-full border border-[var(--color-line-strong)] bg-[var(--color-bg)] text-[var(--color-brass)]">
                   <Icon aria-hidden className="size-5" strokeWidth={1.5} />
                 </span>
                 <p className="mt-5 text-[1.08rem] font-semibold">{s.title}</p>
@@ -284,9 +273,9 @@ export default async function HomePage({ params }: LangParams) {
           </div>
           <p className="mt-4 text-sm text-[var(--color-muted)]">{p.pricing.note}</p>
         </div>
-        <aside className="self-end rounded-sm bg-[var(--color-night)] p-8 text-[var(--color-bg)] lg:col-span-5">
-          <h3 className="display text-[1.8rem] !text-[var(--color-bg)]">{p.pricing.packagingTitle}</h3>
-          <ul className="mt-5 space-y-3 text-[0.98rem] text-[#e2dccd]">
+        <aside className="self-end rounded-sm border border-[var(--color-line)] bg-[var(--color-tint)] p-8 text-[var(--color-ink)] lg:col-span-5">
+          <h3 className="display text-[1.8rem] !text-[var(--color-ink)]">{p.pricing.packagingTitle}</h3>
+          <ul className="mt-5 space-y-3 text-[0.98rem] text-[#d6d0c5]">
             {p.pricing.packagingItems.map((t) => (
               <li key={t} className="flex gap-3">
                 <span aria-hidden className="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-[var(--color-brass)]" />
@@ -312,7 +301,7 @@ export default async function HomePage({ params }: LangParams) {
               <div className="aspect-[4/3] overflow-hidden rounded-sm">
                 <Img src={x.img} alt={x.alt} sizes="(min-width: 768px) 45vw, 100vw" className="img-cover" />
               </div>
-              <figcaption className={`chip absolute start-4 top-4 ${i === 1 ? '!border-[var(--color-brass)] !bg-[var(--color-brass)]' : ''}`}>{x.label}</figcaption>
+              <figcaption className={`chip absolute start-4 top-4 ${i === 1 ? '!border-[var(--color-brass)] !bg-[var(--color-brass)] !text-[var(--color-on-brass)]' : ''}`}>{x.label}</figcaption>
             </figure>
           ))}
         </div>
@@ -331,10 +320,9 @@ export default async function HomePage({ params }: LangParams) {
       <section className="container-site pt-24" aria-labelledby="applications-title">
         <SectionHead eyebrow={p.applications.eyebrow} title={p.applications.title} id="applications-title" />
         <ul className="mt-12 grid border-t border-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
-          {p.applications.items.map((a, i) => (
+          {p.applications.items.map((a) => (
             <li key={a.title} className="border-b border-[var(--color-line)] py-8 sm:pe-10">
-              <p className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</p>
-              <h3 className="mt-2 text-[1.15rem] font-semibold">{a.title}</h3>
+              <h3 className="text-[1.25rem] font-semibold">{a.title}</h3>
               <p className="mt-2 text-[0.95rem] text-[var(--color-muted)]">{a.text}</p>
             </li>
           ))}
@@ -371,7 +359,7 @@ export default async function HomePage({ params }: LangParams) {
       {/* FAQ */}
       <section className="container-site grid gap-12 pt-24 lg:grid-cols-12" aria-labelledby="home-faq-title">
         <div className="lg:col-span-4">
-          <h2 id="home-faq-title" className="display text-[clamp(2rem,1.4rem+2vw,3rem)]">
+          <h2 id="home-faq-title" className="display text-[clamp(2.1rem,1.4rem+2.4vw,3.5rem)]">
             {p.faq.title}
           </h2>
           <Link href={href('/faq', lang)} className="link-arrow mt-5">

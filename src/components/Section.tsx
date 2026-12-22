@@ -16,7 +16,7 @@ export function SectionHead({
   return (
     <div className={align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
-      <Tag id={id} className={`display ${Tag === 'h1' ? 'text-[clamp(2.4rem,1.6rem+3vw,4rem)]' : 'text-[clamp(2rem,1.4rem+2vw,3rem)]'}`}>
+      <Tag id={id} className={`display ${Tag === 'h1' ? 'text-[clamp(2.4rem,1.6rem+3vw,4rem)]' : 'text-[clamp(2.1rem,1.4rem+2.4vw,3.5rem)]'}`}>
         {title}
       </Tag>
       {text ? <p className="lead mt-5">{text}</p> : null}
@@ -40,7 +40,7 @@ export function PageHero({
       {children}
       <div className="mt-8 max-w-3xl">
         <p className="eyebrow mb-5">{eyebrow}</p>
-        <h1 className="display text-[clamp(2.4rem,1.5rem+3.2vw,4.25rem)]">{title}</h1>
+        <h1 className="display text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{title}</h1>
         <p className="lead mt-6 max-w-2xl">{lead}</p>
       </div>
     </div>

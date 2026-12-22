@@ -59,3 +59,12 @@ Branch `redesign-2027`, started from `redesign/black-soap-2026` (10 Dec 2026 reb
 | Images | unoptimized | `next/image` AVIF/WebP, responsive `sizes`, `priority` only on the LCP image |
 
 Measured locally (production build, Chrome): 0 axe-core WCAG 2.1 AA violations on 7 sampled pages after one fix; no horizontal overflow at 375 px; no console errors. Lighthouse was not available in this environment — run it on the Vercel preview.
+
+## 22 December 2026 — black and gold design (branch `redesign-emd`)
+
+- Same content, URLs, prices and SEO fields; only the visual layer changed.
+- Tokens in `src/styles/globals.css`: black #0c0c0d, warm white #f3ede2, gold #d2ab5f.
+- Type: Hanken Grotesk for everything (open licence, `src/fonts`), IBM Plex Sans Arabic on `/ar`.
+- `src/components/CinematicHero.tsx`: full-width opening used by Home, Benefits, Private Label, Bulk Order and About.
+- Hero video: put a landscape loop at `public/video/hero.mp4`, then set `HERO_VIDEO = '/video/hero.mp4'` in `src/app/[lang]/page.tsx`.
+- Fixed: the mobile menu opened with no visible content.

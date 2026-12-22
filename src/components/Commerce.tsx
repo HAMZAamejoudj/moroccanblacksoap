@@ -7,7 +7,7 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
   return (
     <ol className={`grid gap-8 sm:grid-cols-2 ${steps.length > 5 ? 'lg:grid-cols-6' : 'lg:grid-cols-5'}`}>
       {steps.map((s, i) => (
-        <li key={s.title} className="relative border-t border-[var(--color-ink)] pt-5">
+        <li key={s.title} className="relative border-t border-[var(--color-line-strong)] pt-5">
           <span aria-hidden className="absolute -top-[5px] start-0 size-2.5 rounded-full bg-[var(--color-accent)]" />
           <span className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</span>
           <p className="mt-2 font-semibold">{s.title}</p>
@@ -20,11 +20,11 @@ export function ProcessTimeline({ steps }: { steps: { title: string; text: strin
 
 export function DefinitionRows({ rows, lang }: { rows: { label: string; value: string }[]; lang: Locale }) {
   return (
-    <dl className="border-t border-[var(--color-ink)]">
+    <dl className="border-t border-[var(--color-line-strong)]">
       {rows.map((r) => (
         <div key={r.label} className="grid gap-1 border-b border-[var(--color-line)] py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
           <dt className="text-sm font-semibold">{r.label}</dt>
-          <dd className="text-[0.98rem] text-[#3b3f34]">
+          <dd className="text-[0.98rem] text-[#d6d0c5]">
             <Inline text={r.value} lang={lang} />
           </dd>
         </div>

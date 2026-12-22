@@ -163,7 +163,7 @@ export default function QuoteForm({
   const label = 'mb-1.5 block text-sm font-semibold text-[var(--color-ink)]';
   const err = (k: string) =>
     errors[k] ? (
-      <p id={`${id}-${k}-err`} className="mt-1.5 text-sm text-[#9b2c1f]">
+      <p id={`${id}-${k}-err`} className="mt-1.5 text-sm text-[var(--color-error)]">
         {errors[k]}
       </p>
     ) : null;
@@ -174,7 +174,7 @@ export default function QuoteForm({
   });
   const choice = (selected: boolean) =>
     `flex cursor-pointer items-center gap-2.5 rounded-md border px-4 py-3 text-[0.95rem] transition-colors ${
-      selected ? 'border-[var(--color-night)] bg-[var(--color-night)] text-[var(--color-bg)]' : 'border-[var(--color-line)] bg-white hover:border-[var(--color-ink)]'
+      selected ? 'border-[var(--color-brass)] bg-[var(--color-brass)] text-[var(--color-on-brass)]' : 'border-[var(--color-line)] bg-[var(--color-bg)] hover:border-[var(--color-ink)]'
     }`;
 
   return (
@@ -197,7 +197,7 @@ export default function QuoteForm({
         {form.steps[step]}
       </h3>
       {Object.keys(errors).length ? (
-        <p role="alert" className="mb-4 text-sm font-semibold text-[#9b2c1f]">
+        <p role="alert" className="mb-4 text-sm font-semibold text-[var(--color-error)]">
           {form.fixErrors}
         </p>
       ) : null}
@@ -267,7 +267,7 @@ export default function QuoteForm({
             <div className="flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem]">
               {[docs.coa, docs.sds, docs.spec, docs.origin].map((d) => (
                 <label key={d} className="inline-flex items-center gap-2">
-                  <input type="checkbox" checked={v.documents.includes(d)} onChange={() => toggle('documents', d)} className="size-4 accent-[var(--color-night)]" />
+                  <input type="checkbox" checked={v.documents.includes(d)} onChange={() => toggle('documents', d)} className="size-4 accent-[var(--color-brass)]" />
                   <span>{d}</span>
                 </label>
               ))}
@@ -316,7 +316,7 @@ export default function QuoteForm({
                 onChange={(e) => set('consent', e.target.checked)}
                 aria-invalid={errors.consent ? 'true' : undefined}
                 aria-describedby={errors.consent ? `${id}-consent-err` : undefined}
-                className="mt-1 size-4 shrink-0 accent-[var(--color-night)]"
+                className="mt-1 size-4 shrink-0 accent-[var(--color-brass)]"
               />
               <span>{form.consent}</span>
             </label>
@@ -326,7 +326,7 @@ export default function QuoteForm({
       ) : null}
 
       {status === 'error' || status === 'unavailable' ? (
-        <div role="alert" className="mt-6 rounded-md border border-[#e4c9b8] bg-[#fbf1ea] p-5">
+        <div role="alert" className="mt-6 rounded-md border border-[var(--color-line-strong)] bg-[var(--color-tint)] p-5">
           <p className="font-semibold">{status === 'error' ? form.errorTitle : form.unavailableTitle}</p>
           <p className="mt-1 text-[0.95rem] text-[var(--color-muted)]">{status === 'error' ? form.errorText : form.unavailableText}</p>
           <div className="mt-4 flex flex-wrap gap-3">

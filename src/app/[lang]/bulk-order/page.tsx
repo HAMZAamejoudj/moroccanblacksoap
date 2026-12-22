@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Fact from '@/components/Fact';
 import Img from '@/components/Img';
+import CinematicHero from '@/components/CinematicHero';
 import JsonLd from '@/components/JsonLd';
 import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
 import { getContent } from '@/content';
@@ -11,6 +12,13 @@ import { href } from '@/lib/i18n';
 import { facts, langStaticParams, resolveLang, type LangParams } from '@/lib/page';
 import { pageMetadata } from '@/lib/seo';
 import { ORG_ID, graph, webPageSchema } from '@/lib/schema';
+
+const HERO_ALT = {
+  en: 'Moroccan black soap in jars and a professional tub, with olives, argan nuts and a kessa glove',
+  fr: 'Savon noir marocain en pots et en seau professionnel, avec olives, noix d’argan et gant kessa',
+  ar: 'صابون أسود مغربي في برطمانات ودلو مهني مع زيتون وحبات أركان وقفاز الكيس',
+  de: 'Marokkanische schwarze Seife in Tiegeln und Profi-Eimer mit Oliven, Arganfrüchten und Kessa-Handschuh',
+} as const;
 
 export const generateStaticParams = langStaticParams;
 
@@ -39,23 +47,17 @@ export default async function BulkPage({ params }: LangParams) {
   return (
     <>
       <JsonLd data={graph(webPageSchema({ lang, path: '/bulk-order', name: p.metaTitle, description: p.metaDescription }), service)} />
-      <section className="container-site grid gap-12 pt-10 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.bulkOrder, path: '/bulk-order' }]} />
-          <p className="eyebrow mt-10">{p.eyebrow}</p>
-          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
-          <p className="lead mt-6 max-w-2xl">{p.lead}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href="#quote" className="btn btn-primary">{ui.cta.wholesaleQuote}</a>
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--color-night)]">
-              {ui.labels.moq}: {f.bulkMoq}
-            </p>
-          </div>
+      <CinematicHero image="/image/about-bulk-sizes.webp" alt={HERO_ALT[lang]} top={<Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.bulkOrder, path: '/bulk-order' }]} />}>
+        <p className="eyebrow">{p.eyebrow}</p>
+        <h1 className="display mt-5 text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{p.h1}</h1>
+        <p className="lead mt-6 max-w-xl">{p.lead}</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a href="#quote" className="btn btn-primary">{ui.cta.wholesaleQuote}</a>
+          <p className="font-semibold">
+            {ui.labels.moq}: {f.bulkMoq}
+          </p>
         </div>
-        <div className="aspect-[4/5] max-h-[34rem] overflow-hidden rounded-sm lg:col-span-5">
-          <Img src="/image/export-pallet-bulk-soap.webp" alt={p.heroImageAlt} priority sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
-        </div>
-      </section>
+      </CinematicHero>
 
       <section className="container-site pt-24" aria-labelledby="who-h">
         <h2 id="who-h" className={H2}>{p.whoTitle}</h2>
@@ -90,7 +92,7 @@ export default async function BulkPage({ params }: LangParams) {
           </div>
         </div>
         <div className="aspect-[4/3] self-center overflow-hidden rounded-sm lg:col-span-5">
-          <Img src="/image/about-bulk-sizes.webp" alt="" sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
+          <Img src="/image/export-pallet-bulk-soap.webp" alt={p.heroImageAlt} sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
         </div>
       </section>
 

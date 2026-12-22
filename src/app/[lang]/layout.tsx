@@ -9,7 +9,7 @@ import { LOCALE_META, isLocale } from '@/lib/i18n';
 import { langStaticParams } from '@/lib/page';
 import { SITE_URL } from '@/lib/site';
 import { graph, organizationSchema, websiteSchema } from '@/lib/schema';
-import { cormorant, inter, plexArabic } from '@/lib/fonts';
+import { hanken, plexArabic } from '@/lib/fonts';
 import '../../styles/globals.css';
 
 
@@ -17,7 +17,7 @@ export const dynamicParams = false;
 export const generateStaticParams = langStaticParams;
 
 export const viewport: Viewport = {
-  themeColor: '#1f2a1f',
+  themeColor: '#0c0c0d',
   width: 'device-width',
   initialScale: 1,
 };
@@ -36,11 +36,11 @@ export default async function LangLayout({ children, params }: { children: React
   const meta = LOCALE_META[lang];
 
   return (
-    <html lang={meta.htmlLang} dir={meta.dir} className={`${inter.variable} ${cormorant.variable}${lang === 'ar' ? ` ${plexArabic.variable}` : ''}`}>
+    <html lang={meta.htmlLang} dir={meta.dir} className={`${hanken.variable}${lang === 'ar' ? ` ${plexArabic.variable}` : ''}`}>
       <body className="min-h-screen antialiased">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--color-night)] focus:px-5 focus:py-3 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-[var(--color-brass)] focus:px-5 focus:py-3 focus:text-[var(--color-on-brass)]"
         >
           {content.ui.skipToContent}
         </a>

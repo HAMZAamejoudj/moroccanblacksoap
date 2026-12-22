@@ -55,7 +55,7 @@ export default async function BlogPage({ params }: LangParams) {
           </div>
           <div className="lg:col-span-5">
             <p className="eyebrow">{ui.labels.featured} · {p.categories.sourcing}</p>
-            <h2 className="display mt-4 text-[clamp(2rem,1.4rem+2vw,3rem)]">
+            <h2 className="display mt-4 text-[clamp(2.1rem,1.4rem+2.4vw,3.5rem)]">
               <Link href={href('/moroccan-black-soap-wholesale', lang)} className="after:absolute after:inset-0">{p.guideTitle}</Link>
             </h2>
             <p className="mt-4 text-[var(--color-muted)]">{p.guideText}</p>

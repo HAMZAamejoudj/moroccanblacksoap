@@ -39,7 +39,7 @@ export default function MobileMenu({
         {open ? <X aria-hidden className="size-5" strokeWidth={1.6} /> : <Menu aria-hidden className="size-5" strokeWidth={1.6} />}
       </button>
       {open ? (
-        <div id="mobile-menu" className="fixed inset-x-0 top-[4.5rem] bottom-0 z-40 overflow-y-auto border-t border-[var(--color-line)] bg-[var(--color-bg)]">
+        <div id="mobile-menu" className="fixed inset-x-0 top-[4.5rem] z-40 h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-[var(--color-line)] bg-[var(--color-bg)]">
           <nav className="container-site flex flex-col py-6" aria-label={labels.menu}>
             {items.map((it) => (
               <Link

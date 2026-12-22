@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import CtaBand from '@/components/CtaBand';
 import Faq from '@/components/Faq';
 import Img from '@/components/Img';
+import CinematicHero from '@/components/CinematicHero';
 import JsonLd from '@/components/JsonLd';
 import { ArticleCard, ProductCard } from '@/components/Cards';
 import { Inline } from '@/components/RichText';
@@ -60,22 +61,16 @@ export default async function BenefitsPage({ params }: LangParams) {
   return (
     <>
       <JsonLd data={graph(webPageSchema({ lang, path: '/benefits', name: p.metaTitle, description: p.metaDescription }), article)} />
-      <header className="container-site grid gap-10 pt-10 pb-12 lg:grid-cols-12 lg:items-end">
-        <div className="lg:col-span-7">
-          <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.benefits, path: '/benefits' }]} />
-          <p className="eyebrow mt-10">{p.eyebrow}</p>
-          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
-          <p className="lead mt-6 max-w-2xl">{p.lead}</p>
-          <p className="mt-6 text-sm text-[var(--color-muted)]">
-            {EDITORIAL.author === 'Moroccan Black Soap editorial team' ? ui.siteName : EDITORIAL.author} · {p.reviewed}
-          </p>
-        </div>
-        <div className="aspect-[4/3] overflow-hidden rounded-sm lg:col-span-5">
-          <Img src="/image/home-hammam-arm.webp" alt={p.heroImageAlt} priority sizes="(min-width: 1024px) 40vw, 100vw" className="img-cover" />
-        </div>
-      </header>
+      <CinematicHero image="/image/home-hammam-arm.webp" alt={p.heroImageAlt} top={<Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.benefits, path: '/benefits' }]} />}>
+        <p className="eyebrow">{p.eyebrow}</p>
+        <h1 className="display mt-5 text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{p.h1}</h1>
+        <p className="lead mt-6 max-w-2xl">{p.lead}</p>
+        <p className="mt-6 text-sm text-[var(--color-muted)]">
+          {EDITORIAL.author === 'Moroccan Black Soap editorial team' ? ui.siteName : EDITORIAL.author} · {p.reviewed}
+        </p>
+      </CinematicHero>
 
-      <div className="container-site grid gap-12 border-t border-[var(--color-line)] pt-12 lg:grid-cols-12">
+      <div className="container-site grid gap-12 pt-16 lg:grid-cols-12">
         <nav aria-labelledby="toc-h" className="lg:col-span-3">
           <div className="lg:sticky lg:top-28">
             <p id="toc-h" className="eyebrow mb-4">{ui.labels.onThisPage}</p>
@@ -150,7 +145,7 @@ export default async function BenefitsPage({ params }: LangParams) {
                   {p.evidence.rows.map((r) => (
                     <tr key={r[0]}>
                       <th scope="row">{r[0]}</th>
-                      <td className="text-[var(--color-night)]">{r[1]}</td>
+                      <td className="text-[var(--color-ink)]">{r[1]}</td>
                       <td>{r[2]}</td>
                     </tr>
                   ))}

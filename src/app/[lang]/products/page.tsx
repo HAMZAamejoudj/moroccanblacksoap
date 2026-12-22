@@ -60,7 +60,7 @@ export default async function ProductsPage({ params }: LangParams) {
       </section>
 
       <section className="container-site pt-28" aria-labelledby="compare-title">
-        <h2 id="compare-title" className="display text-[clamp(2rem,1.4rem+2vw,3rem)]">{p.compareTitle}</h2>
+        <h2 id="compare-title" className="display text-[clamp(2.1rem,1.4rem+2.4vw,3.5rem)]">{p.compareTitle}</h2>
         <div className="mt-10 overflow-x-auto" role="region" aria-labelledby="compare-title" tabIndex={0}>
           <table className="table-soap min-w-[40rem]">
             <thead>
@@ -97,7 +97,7 @@ export default async function ProductsPage({ params }: LangParams) {
       <section className="container-site grid gap-12 pt-24 lg:grid-cols-2" aria-labelledby="supply-title">
         <div>
           <h2 id="supply-title" className="display text-[clamp(1.8rem,1.3rem+1.6vw,2.6rem)]">{p.supplyTitle}</h2>
-          <dl className="mt-8 border-t border-[var(--color-ink)]">
+          <dl className="mt-8 border-t border-[var(--color-line-strong)]">
             {[
               [ui.nav.bulkOrder, `${f.bulkMoqLong} ${f.tubs}.`],
               [ui.nav.privateLabel, f.plMoqLong],
@@ -106,7 +106,7 @@ export default async function ProductsPage({ params }: LangParams) {
               [ui.labels.documents, f.docs],
             ].map(([k, v]) => (
               <div key={k} className="grid gap-2 border-b border-[var(--color-line)] py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{k}</dt>
+                <dt className="text-sm font-medium text-[var(--color-accent)]">{k}</dt>
                 <dd className="text-[0.98rem]">{v}</dd>
               </div>
             ))}

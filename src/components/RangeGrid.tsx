@@ -50,15 +50,15 @@ export default function RangeGrid({
             onClick={() => setActive(c.k)}
             className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
               active === c.k
-                ? 'border-[var(--color-night)] bg-[var(--color-night)] text-[var(--color-bg)]'
+                ? 'border-[var(--color-brass)] bg-[var(--color-brass)] text-[var(--color-on-brass)]'
                 : 'border-[var(--color-line)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-ink)]'
             }`}
           >
-            {c.label} <span className="ms-1 opacity-60">{c.count}</span>
+            {c.label} <span className="ms-1 opacity-75">{c.count}</span>
           </button>
         ))}
       </div>
-      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 sm:gap-x-8 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-6">
         {items.map((it, i) => (
           <div key={it.slug} hidden={active !== 'all' && it.family !== active} className="reveal">
             <ProductCard

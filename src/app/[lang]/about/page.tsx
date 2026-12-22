@@ -1,6 +1,7 @@
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CtaBand from '@/components/CtaBand';
 import Img from '@/components/Img';
+import CinematicHero from '@/components/CinematicHero';
 import JsonLd from '@/components/JsonLd';
 import { getContent } from '@/content';
 import { COMPANY } from '@/content/business';
@@ -27,17 +28,11 @@ export default async function AboutPage({ params }: LangParams) {
   return (
     <>
       <JsonLd data={graph(webPageSchema({ lang, path: '/about', name: p.metaTitle, description: p.metaDescription, type: 'AboutPage' }))} />
-      <section className="container-site pt-10">
-        <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.about, path: '/about' }]} />
-        <div className="mt-10 max-w-4xl">
-          <p className="eyebrow">{p.eyebrow}</p>
-          <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
-          <p className="lead mt-6 max-w-2xl">{p.lead}</p>
-        </div>
-        <div className="mt-12 aspect-[21/9] overflow-hidden rounded-sm">
-          <Img src="/image/about-hammam-scene.webp" alt={p.heroImageAlt} priority sizes="100vw" className="img-cover" />
-        </div>
-      </section>
+      <CinematicHero image="/image/about-hammam-scene.webp" alt={p.heroImageAlt} top={<Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.about, path: '/about' }]} />}>
+        <p className="eyebrow">{p.eyebrow}</p>
+        <h1 className="display mt-5 text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{p.h1}</h1>
+        <p className="lead mt-6 max-w-xl">{p.lead}</p>
+      </CinematicHero>
 
       <section className="container-site grid gap-12 pt-24 lg:grid-cols-12">
         <h2 className={`${H2} lg:col-span-4`}>{p.storyTitle}</h2>
@@ -62,7 +57,7 @@ export default async function AboutPage({ params }: LangParams) {
         <h2 id="qc-h" className={H2}>{p.qualityTitle}</h2>
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {p.quality.map((q, i) => (
-            <li key={q} className="border-t border-[var(--color-ink)] pt-5">
+            <li key={q} className="border-t border-[var(--color-line-strong)] pt-5">
               <span className="display text-[2.2rem] leading-none text-[var(--color-accent)]">0{i + 1}</span>
               <p className="mt-3 text-[0.95rem]">{q}</p>
             </li>

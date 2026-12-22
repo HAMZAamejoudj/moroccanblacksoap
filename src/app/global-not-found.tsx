@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { headers } from 'next/headers';
-import { cormorant, inter, plexArabic } from '@/lib/fonts';
+import { hanken, plexArabic } from '@/lib/fonts';
 import { LOCALE_META, asLocale } from '@/lib/i18n';
 import { getContent } from '@/content';
 import { ZelligePattern } from '@/components/Zellige';
@@ -22,7 +22,7 @@ export default async function GlobalNotFound() {
     { href: `/${lang}/contact`, label: ui.nav.contact },
   ];
   return (
-    <html lang={meta.htmlLang} dir={meta.dir} className={`${inter.variable} ${cormorant.variable}${lang === 'ar' ? ` ${plexArabic.variable}` : ''}`}>
+    <html lang={meta.htmlLang} dir={meta.dir} className={`${hanken.variable}${lang === 'ar' ? ` ${plexArabic.variable}` : ''}`}>
       <body className="min-h-screen">
         <div aria-hidden className="pointer-events-none fixed inset-0 text-[var(--color-accent)]">
           <ZelligePattern opacity={0.06} size={72} />

@@ -27,7 +27,7 @@ export default function DocumentsSection({
   return (
     <div>
       {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
-      <h2 className={`display ${compact ? 'text-[1.75rem]' : 'text-[clamp(2rem,1.4rem+2vw,3rem)]'}`}>{title}</h2>
+      <h2 className={`display ${compact ? 'text-[1.75rem]' : 'text-[clamp(2.1rem,1.4rem+2.4vw,3.5rem)]'}`}>{title}</h2>
       {text ? <p className="mt-4 max-w-2xl text-[var(--color-muted)]">{text}</p> : null}
       <ul className={`mt-8 grid gap-px overflow-hidden rounded-sm border border-[var(--color-line)] bg-[var(--color-line)] ${compact ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-4'}`}>
         {(['coa', 'sds', 'spec', 'origin'] as const).map((k) => {

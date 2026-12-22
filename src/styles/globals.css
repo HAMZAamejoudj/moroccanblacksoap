@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 /*
- * Moroccan Black Soap — 2027 design tokens.
- * Premium hammam brand + dependable B2B supplier: olive-black, warm sand, terracotta clay, soft brass.
- * Contrast (WCAG AA) checked: ink/bg 12.9, muted/bg 5.7, accent/bg 5.5, ink on brass 6.3, sand on night 12.9.
+ * Moroccan Black Soap — black and gold design tokens.
+ * Near-black grounds let the paste photographs carry the colour; gold is kept for actions and small marks.
  */
 @theme {
-  --color-bg: #f4eee3;
-  --color-surface: #fffcf6;
-  --color-tint: #ebe1cf;
-  --color-ink: #1f2a1f;
-  --color-muted: #5a5f52;
-  --color-line: #ddd2bf;
-  --color-accent: #9e4329;
-  --color-accent-soft: #e08a6b;
-  --color-brass: #c9a35f;
-  --color-brass-deep: #b08b47;
-  --color-night: #1f2a1f;
-  --color-night-soft: #2b382b;
+  --color-bg: #0c0c0d;
+  --color-surface: #151416;
+  --color-tint: #1c1a1b;
+  --color-ink: #f3ede2;
+  --color-muted: #b5aea2;
+  --color-line: #302d2c;
+  --color-line-strong: #6e675c;
+  --color-accent: #d2ab5f;
+  --color-brass: #d2ab5f;
+  --color-brass-hover: #e3c17c;
+  --color-on-brass: #12100b;
+  --color-night: #070708;
+  --color-night-soft: #242122;
+  --color-error: #ff9d8a;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), "Noto Sans Arabic", Tahoma, sans-serif;
 
   --container-site: 84rem;
@@ -28,7 +29,7 @@
 }
 
 @layer base {
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+  html { color-scheme: dark; background: var(--color-bg); -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
   body {
     background: var(--color-bg);
     color: var(--color-ink);
@@ -39,7 +40,7 @@
   }
   [lang="ar"] body { font-family: var(--font-arabic); line-height: 1.85; }
   h1, h2, h3, h4 { color: var(--color-ink); text-wrap: balance; }
-  ::selection { background: #e7d3ae; }
+  ::selection { background: #d2ab5f; color: #12100b; }
   :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 2px; }
   img { max-width: 100%; height: auto; }
 }
@@ -48,11 +49,10 @@
   .container-site { width: 100%; max-width: var(--container-site); margin-inline: auto; padding-inline: 1.25rem; }
   @media (min-width: 768px) { .container-site { padding-inline: 2.5rem; } }
 
-  .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; line-height: 1.05; }
-  .display em { font-style: italic; color: var(--color-accent); }
+  .display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.032em; line-height: 1.06; }
+  .display em { font-style: normal; color: var(--color-accent); }
   [lang="ar"] .display { font-family: var(--font-arabic); font-weight: 400; letter-spacing: 0; line-height: 1.35; }
-  .eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); }
-  [lang="ar"] .eyebrow { letter-spacing: 0; font-size: 0.875rem; }
+  .eyebrow { font-size: 0.98rem; font-weight: 500; line-height: 1.4; color: var(--color-accent); }
   .lead { font-size: 1.1875rem; line-height: 1.6; color: var(--color-muted); }
 
   .btn {
@@ -61,16 +61,18 @@
     font-weight: 600; font-size: 0.95rem; line-height: 1.2; text-align: center;
     transition: background-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
   }
-  .btn-primary { background: var(--color-brass); color: var(--color-ink); }
-  .btn-primary:hover { background: #d8b675; }
-  .btn-dark { background: var(--color-night); color: var(--color-bg); }
-  .btn-dark:hover { background: var(--color-night-soft); }
-  .btn-secondary { border: 1px solid var(--color-ink); color: var(--color-ink); }
+  .btn-primary { background: var(--color-brass); color: var(--color-on-brass); }
+  .btn-primary:hover { background: var(--color-brass-hover); }
+  .btn-dark { border: 1px solid var(--color-brass); color: var(--color-brass); }
+  .btn-dark:hover { background: var(--color-brass); color: var(--color-on-brass); }
+  .btn-secondary { border: 1px solid var(--color-line-strong); color: var(--color-ink); }
   .btn-secondary:hover { background: var(--color-ink); color: var(--color-bg); }
-  .btn-light { background: var(--color-brass); color: var(--color-ink); }
-  .btn-light:hover { background: #d8b675; }
-  .btn-ghost-light { border: 1px solid rgb(244 238 227 / 0.45); color: var(--color-bg); }
+  .btn-light { background: var(--color-brass); color: var(--color-on-brass); }
+  .btn-light:hover { background: var(--color-brass-hover); }
+  .btn-ghost-light { border: 1px solid rgb(243 237 226 / 0.45); color: var(--color-ink); }
   .btn-ghost-light:hover { background: rgb(244 238 227 / 0.1); }
+
+  [lang="ar"] .prose-soap h2 { letter-spacing: 0; }
 
   .link-arrow {
     display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--color-ink);
@@ -84,15 +86,15 @@
     padding: 0.3rem 0.8rem; font-size: 0.8rem; font-weight: 600; color: var(--color-ink);
   }
 
-  .prose-soap { max-width: 42rem; font-size: 1.0625rem; color: #2f382d; }
+  .prose-soap { max-width: 42rem; font-size: 1.0625rem; color: #d6d0c5; }
   .prose-soap > * + * { margin-top: 1.15em; }
   .prose-soap h2 {
-    font-family: var(--font-display); font-weight: 500;
+    font-family: var(--font-display); font-weight: 500; letter-spacing: -0.025em;
     font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.3rem); line-height: 1.12; margin-top: 2.2em; color: var(--color-ink);
   }
   [lang="ar"] .prose-soap h2 { font-family: var(--font-arabic); }
   .prose-soap h3 { font-weight: 700; font-size: 1.12rem; margin-top: 1.8em; color: var(--color-ink); }
-  .prose-soap a { color: var(--color-accent); text-decoration: underline; text-decoration-color: rgb(158 67 41 / 0.35); text-underline-offset: 0.25em; }
+  .prose-soap a { color: var(--color-accent); text-decoration: underline; text-decoration-color: rgb(210 171 95 / 0.45); text-underline-offset: 0.25em; }
   .prose-soap a:hover { text-decoration-color: currentColor; }
   .prose-soap ul, .prose-soap ol { padding-inline-start: 1.25rem; }
   .prose-soap ul { list-style: disc; }
@@ -104,18 +106,17 @@
   .table-soap { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
   .table-soap th, .table-soap td { text-align: start; vertical-align: top; padding: 0.85rem 1rem; border-bottom: 1px solid var(--color-line); }
   .table-soap thead th {
-    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); font-weight: 700;
-    border-bottom-color: var(--color-ink);
+    font-size: 0.88rem; color: var(--color-muted); font-weight: 500;
+    border-bottom-color: var(--color-line-strong);
   }
-  [lang="ar"] .table-soap thead th { letter-spacing: 0; font-size: 0.85rem; }
   .table-soap tbody th { font-weight: 600; color: var(--color-ink); }
 
   .field {
-    width: 100%; background: #fff; border: 1px solid var(--color-line); border-radius: 0.5rem;
+    width: 100%; background: var(--color-bg); border: 1px solid var(--color-line-strong); border-radius: 0.5rem;
     padding: 0.8rem 0.95rem; font-size: 1rem; color: var(--color-ink); transition: border-color 0.2s;
   }
-  .field:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(158 67 41 / 0.15); }
-  .field[aria-invalid="true"] { border-color: #9b2c1f; }
+  .field:focus { outline: none; border-color: var(--color-accent); box-shadow: 0 0 0 3px rgb(210 171 95 / 0.2); }
+  .field[aria-invalid="true"] { border-color: var(--color-error); }
 
   /* TODO(HAMZA) chips — visible only on preview builds (NEXT_PUBLIC_SHOW_TODOS=1) */
   .todo-chip { background: #fff1c2; color: #6b4b00; border: 1px dashed #c89b1f; border-radius: 4px; padding: 0 0.3rem; font-size: 0.85em; }
@@ -140,3 +141,6 @@ details[open] .summary-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Decorative hero loop: hidden for visitors who ask for less motion (the poster photo stays). */
+@media (prefers-reduced-motion: reduce) { .hero-loop { display: none; } }

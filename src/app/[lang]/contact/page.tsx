@@ -38,8 +38,8 @@ export default async function ContactPage({ params }: LangParams) {
           <p className="eyebrow mt-10">{p.eyebrow}</p>
           <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,3.8rem)]">{p.h1}</h1>
           <p className="lead mt-6">{p.lead}</p>
-          <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.directTitle}</h2>
-          <ul className="mt-4 border-t border-[var(--color-ink)]">
+          <h2 className="mt-12 text-[0.95rem] font-medium text-[var(--color-muted)]">{p.directTitle}</h2>
+          <ul className="mt-4 border-t border-[var(--color-line-strong)]">
             {rows.map(({ Icon, label, value }) => (
               <li key={label} className="flex gap-4 border-b border-[var(--color-line)] py-4">
                 <Icon aria-hidden className="mt-1 size-4 shrink-0 text-[var(--color-accent)]" strokeWidth={1.6} />
@@ -50,7 +50,7 @@ export default async function ContactPage({ params }: LangParams) {
               </li>
             ))}
           </ul>
-          <h2 className="mt-12 text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-muted)]">{p.expectTitle}</h2>
+          <h2 className="mt-12 text-[0.95rem] font-medium text-[var(--color-muted)]">{p.expectTitle}</h2>
           <ol className="mt-4 space-y-3">
             {p.expect.map((t, i) => (
               <li key={t} className="grid grid-cols-[2rem_1fr] text-[0.98rem]">
@@ -60,7 +60,7 @@ export default async function ContactPage({ params }: LangParams) {
             ))}
           </ol>
         </div>
-        <section id="quote" aria-labelledby="form-h" className="scroll-mt-24 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-10 lg:col-span-7">
+        <section id="quote" aria-labelledby="form-h" className="self-start scroll-mt-24 rounded-sm border border-[var(--color-line)] bg-[var(--color-surface)] p-6 md:p-10 lg:col-span-7">
           <h2 id="form-h" className="display text-[2rem]">{ui.form.title}</h2>
           <p className="mb-6 mt-2 text-sm text-[var(--color-muted)]">{f.quoteReply}.</p>
           <QuoteForm form={ui.form} docs={ui.docs} lang={lang} source="/contact" products={LIVE_CATALOG.map((c) => ({ slug: c.slug, name: products.find((x) => x.slug === c.slug)!.name }))} defaultType="bulk" />

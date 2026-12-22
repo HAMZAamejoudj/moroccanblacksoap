@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import Img from '@/components/Img';
+import CinematicHero from '@/components/CinematicHero';
 import JsonLd from '@/components/JsonLd';
 import { DefinitionRows, DocumentsList, ProcessTimeline, QuoteSection } from '@/components/Commerce';
 import { ProductCard } from '@/components/Cards';
@@ -40,25 +41,15 @@ export default async function PrivateLabelPage({ params }: LangParams) {
     <>
       <JsonLd data={graph(webPageSchema({ lang, path: '/private-label', name: p.metaTitle, description: p.metaDescription }), service)} />
 
-      <section className="container-site pt-10">
-        <Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.privateLabel, path: '/private-label' }]} />
-        <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <p className="eyebrow">{p.eyebrow}</p>
-            <h1 className="display mt-5 text-[clamp(2.3rem,1.5rem+3vw,4rem)]">{p.h1}</h1>
-            <p className="lead mt-6">{p.lead}</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#quote" className="btn btn-primary">{ui.cta.startPrivateLabel}</a>
-              <Link href={href('/contact', lang)} className="btn btn-secondary">{ui.cta.samples}</Link>
-            </div>
-          </div>
-          <div className="relative lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden rounded-sm">
-              <Img src="/image/private-label-jars-alt-cropped.webp" alt={p.heroImageAlt} priority sizes="(min-width: 1024px) 48vw, 100vw" className="img-cover" />
-            </div>
-          </div>
+      <CinematicHero image="/image/private-label-jars-alt-cropped.webp" alt={p.heroImageAlt} top={<Breadcrumbs lang={lang} items={[{ name: ui.labels.breadcrumbHome, path: '/' }, { name: ui.nav.privateLabel, path: '/private-label' }]} />}>
+        <p className="eyebrow">{p.eyebrow}</p>
+        <h1 className="display mt-5 text-[clamp(2.5rem,1.5rem+3.4vw,4.75rem)]">{p.h1}</h1>
+        <p className="lead mt-6 max-w-xl">{p.lead}</p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href="#quote" className="btn btn-primary">{ui.cta.startPrivateLabel}</a>
+          <Link href={href('/contact', lang)} className="btn btn-secondary">{ui.cta.samples}</Link>
         </div>
-      </section>
+      </CinematicHero>
 
       {/* Three supply levels — each with its own MOQ */}
       <section className="container-site pt-24" aria-labelledby="levels-h">
@@ -68,7 +59,7 @@ export default async function PrivateLabelPage({ params }: LangParams) {
             <article key={lv.name} className={`flex flex-col p-8 md:p-10 ${i === 0 ? 'bg-[var(--color-surface)]' : 'bg-[var(--color-bg)]'}`}>
               <p className="text-sm font-semibold text-[var(--color-accent)]">0{i + 1}</p>
               <h3 className="display mt-3 text-[1.9rem]">{lv.name}</h3>
-              <p className="mt-3 text-sm font-bold uppercase tracking-[0.12em] text-[var(--color-night)]">{lv.moq}</p>
+              <p className="mt-3 text-sm font-semibold text-[var(--color-ink)]">{lv.moq}</p>
               <p className="mt-4 text-[var(--color-muted)]">{lv.text}</p>
               <ul className="mt-6 space-y-2 text-[0.95rem]">
                 {lv.points.map((pt) => (

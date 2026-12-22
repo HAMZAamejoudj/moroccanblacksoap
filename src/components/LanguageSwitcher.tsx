@@ -41,7 +41,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
         {LOCALE_META[lang].short}
       </button>
       {open ? (
-        <ul className="absolute end-0 top-12 z-50 min-w-44 overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] py-1 shadow-lg shadow-black/5">
+        <ul className="absolute end-0 top-12 z-50 min-w-44 overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] py-1 shadow-lg shadow-black/50">
           {LOCALES.map((l) => (
             <li key={l}>
               <Link
@@ -51,7 +51,7 @@ export default function LanguageSwitcher({ lang, label }: { lang: Locale; label:
                 aria-current={l === lang ? 'true' : undefined}
                 onClick={() => setOpen(false)}
                 className={`flex items-center justify-between gap-4 px-4 py-2.5 text-sm hover:bg-[var(--color-bg)] ${
-                  l === lang ? 'font-bold text-[var(--color-night)]' : 'text-[var(--color-ink)]'
+                  l === lang ? 'font-bold text-[var(--color-ink)]' : 'text-[var(--color-ink)]'
                 }`}
               >
                 <span>{LOCALE_META[l].label}</span>

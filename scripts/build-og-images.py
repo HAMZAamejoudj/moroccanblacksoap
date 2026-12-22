@@ -2,18 +2,21 @@
 Requires Pillow + fonttools/brotli (fonts are converted from src/fonts to /tmp/fonts)."""
 import os, sys, re, json
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from fontTools.ttLib import TTFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'public', 'og'); os.makedirs(OUT, exist_ok=True)
+os.makedirs('/tmp/fonts', exist_ok=True)
+_f = TTFont(os.path.join(ROOT, 'src/fonts/hanken-grotesk-latin-wght-normal.woff2')); _f.flavor = None; _f.save('/tmp/fonts/hanken.ttf')
 W, H = 1200, 630
-INK = (31, 42, 31); SAND = (244, 238, 227); BRASS = (201, 163, 95); MUTED = (200, 195, 180)
+INK = (12, 12, 13); SAND = (243, 237, 226); BRASS = (210, 171, 95); MUTED = (181, 174, 162)
 
 def font(path, size, wght):
     f = ImageFont.truetype(path, size)
     try: f.set_variation_by_axes([wght])
     except Exception: pass
     return f
-SERIF = lambda s: font('/tmp/fonts/corm.ttf', s, 500)
-SANS = lambda s, w=500: font('/tmp/fonts/inter.ttf', s, w)
+SERIF = lambda s: font('/tmp/fonts/hanken.ttf', s, 500)
+SANS = lambda s, w=500: font('/tmp/fonts/hanken.ttf', s, w)
 
 def wrap(draw, text, f, width):
     words, lines, cur = text.split(), [], ''
@@ -39,15 +42,15 @@ def make(name, title, kicker, photo, color=None):
         im.paste(ph.crop((x0, y0, x0+pw, y0+H)), (W-pw, 0))
     else:
         d0 = ImageDraw.Draw(im)
-        d0.rectangle((W-520, 0, W, H), fill=(43, 56, 43))
+        d0.rectangle((W-520, 0, W, H), fill=(28, 26, 27))
         for yy in range(-40, H+60, 90):
-            for xx in range(W-520, W+60, 90): star(d0, xx, yy, 22, (70, 84, 66), 2)
+            for xx in range(W-520, W+60, 90): star(d0, xx, yy, 22, (60, 55, 50), 2)
         if color: d0.ellipse((W-300, H//2-60, W-180, H//2+60), fill=color, outline=BRASS, width=4)
     d = ImageDraw.Draw(im)
     star(d, 92, 92, 18, BRASS, 3); d.ellipse((85, 85, 99, 99), fill=BRASS)
     d.text((130, 78), 'MOROCCAN BLACK SOAP', font=SANS(22, 650), fill=SAND)
     d.text((72, 190), kicker.upper(), font=SANS(20, 600), fill=BRASS)
-    f = SERIF(66); y = 230
+    f = SERIF(60); y = 230
     for line in wrap(d, title, f, 560)[:4]:
         d.text((70, y), line, font=f, fill=SAND); y += 74
     d.text((72, H-78), 'Wholesale · Private label · Shipped from Marrakesh', font=SANS(20, 450), fill=MUTED)
@@ -58,9 +61,9 @@ def make(name, title, kicker, photo, color=None):
 cat = open(os.path.join(ROOT, 'src/content/catalog.ts'), encoding='utf-8').read()
 items = re.findall(r"slug: '([^']+)',\s*kind: '(\w+)',\s*status: '\w+',\s*family: '\w+',\s*color: '([^']+)',\s*image: (null|'[^']+')", cat)
 prod = open(os.path.join(ROOT, 'src/content/en/products.ts'), encoding='utf-8').read()
-names = dict(re.findall(r"slug: '([^']+)',\s*name: '([^']+)'", prod))
+names = dict(re.findall(r"slug: ['\"]([^'\"]+)['\"],\s*name: ['\"]([^'\"]+)['\"]", prod))
 make('home', 'Authentic Moroccan Black Soap — Wholesale & Private Label', 'Beldi soap supplier', '/image/texture-eucalyptus-black-soap.webp')
-make('products', 'The Moroccan black soap range', 'Eight soaps + custom formulas', '/image/about-range.webp')
+make('products', 'The Moroccan black soap range', 'Black soaps, sabounia, rose buds', '/image/about-range.webp')
 make('bulk-order', 'Bulk Moroccan black soap from 5 kg', 'Bulk order', '/image/export-pallet-bulk-soap.webp')
 make('private-label', 'Private label black soap from 50–100 units', 'Private label', '/image/private-label-jars-alt-cropped.webp')
 make('benefits', 'Benefits, uses and the hammam ritual', 'Guide', '/image/home-hammam-arm.webp')

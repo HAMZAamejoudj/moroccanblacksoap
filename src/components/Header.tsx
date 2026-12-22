@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { href, type Locale } from '@/lib/i18n';
-import { LOGO } from '@/lib/site';
+import { LOGO_LIGHT } from '@/lib/site';
 import type { UI } from '@/content/en/ui';
 import { COMPANY } from '@/content/business';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -28,7 +28,7 @@ export default function Header({ lang, ui }: { lang: Locale; ui: UI }) {
       <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
         <Link href={href('/', lang)} className="flex shrink-0 items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={LOGO} alt={COMPANY.brandLine} width={64} height={53} className="h-[3.1rem] w-auto" />
+          <img src={LOGO_LIGHT} alt={COMPANY.brandLine} width={64} height={53} className="h-[3.6rem] w-auto" />
         </Link>
         <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-7 xl:flex">
           {items.map((it) => (

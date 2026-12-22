@@ -51,13 +51,13 @@ export function ProductCard({
       </div>
       <div className="flex flex-1 flex-col pt-4">
         <h3 className="flex items-start gap-2 text-[1rem] font-semibold leading-snug text-[var(--color-ink)] sm:text-[1.1rem]">
-          {color ? <span aria-hidden className="mt-[0.4em] size-2.5 shrink-0 rounded-full ring-1 ring-black/10" style={{ background: color }} /> : null}
+          {color ? <span aria-hidden className="mt-[0.4em] size-2.5 shrink-0 rounded-full ring-1 ring-white/25" style={{ background: color }} /> : null}
           <Link href={href(`/products/${slug}`, lang)} className="after:absolute after:inset-0">
             {name}
           </Link>
         </h3>
         <p className="mt-2 text-[0.88rem] text-[var(--color-muted)] sm:text-[0.95rem]">{tagline}</p>
-        {meta ? <p className="mt-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">{meta}</p> : null}
+        {meta ? <p className="mt-3 text-sm font-medium text-[var(--color-accent)]">{meta}</p> : null}
         <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-ink)] underline decoration-[var(--color-brass)] underline-offset-4">
           {cta}
           <ArrowUpRight aria-hidden className="size-4 rtl:-scale-x-100" strokeWidth={1.75} />
@@ -98,7 +98,7 @@ export function ArticleCard({
           className="img-cover transition-transform duration-700 ease-[var(--ease-soft)] group-hover:scale-[1.03]"
         />
       </div>
-      <p className="mt-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
+      <p className="mt-5 flex items-center gap-3 text-sm font-medium text-[var(--color-accent)]">
         <span>{category}</span>
         <span aria-hidden className="h-px w-5 bg-[var(--color-line)]" />
         <span className="font-semibold normal-case tracking-normal text-[var(--color-muted)]">{minutes}</span>
@@ -109,7 +109,7 @@ export function ArticleCard({
         </Link>
       </h3>
       <p className="mt-3 text-[0.95rem] text-[var(--color-muted)]">{excerpt}</p>
-      <span className="mt-4 text-sm font-semibold text-[var(--color-night)] underline decoration-[var(--color-line)] underline-offset-4">
+      <span className="mt-4 text-sm font-semibold text-[var(--color-ink)] underline decoration-[var(--color-line)] underline-offset-4">
         {cta}
       </span>
     </article>
