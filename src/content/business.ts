@@ -17,12 +17,12 @@ export const COMPANY = {
   operator: 'Moroccan Organica', // product labels, email domain and social profiles
   legalName: 'TODO(HAMZA): legal company name',
   registration: 'TODO(HAMZA): ICE / RC registration number',
-  email: 'inquiry@moroccanorganica.com',
-  phoneE164: '+212638168637',
-  phoneDisplay: '+212 638 168 637',
-  whatsapp: 'https://wa.me/212638168637',
+  email: 'contact@moroccanblacksoap.com',
+  phoneE164: '+212726864565',
+  phoneDisplay: '+212 726 864 565',
+  whatsapp: 'https://wa.me/212726864565',
   address: {
-    street: 'Lot 377 N°3/6, Sidi Ghanem Industrial Zone',
+    street: 'Industrial Zone',
     city: 'Marrakesh',
     country: 'MA',
     countryName: 'Morocco',

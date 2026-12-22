@@ -165,7 +165,7 @@ export default async function HomePage({ params }: LangParams) {
             </Link>
           </div>
           <div className="aspect-[16/10] overflow-hidden rounded-sm lg:col-span-7">
-            <Img src="/image/home-hammam-treatment.webp" alt={p.ritual.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="img-cover" />
+            <Img src="/image/home-kessa-glove.webp" alt={p.ritual.imageAlt} sizes="(min-width: 1024px) 50vw, 100vw" className="img-cover" />
           </div>
         </div>
         <ol className="container-site mt-16 grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-8">

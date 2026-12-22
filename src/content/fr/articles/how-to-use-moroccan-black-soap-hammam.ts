@@ -9,7 +9,7 @@ const article: ArticleContent = {
     "Comment utiliser le savon noir marocain et le gant kessa, étape par étape : au hammam, en spa ou chez vous, avec temps de pose, soins et précautions.",
   excerpt:
     "Chauffer, nettoyer, rincer, exfolier, nourrir : les cinq temps du hammam marocain, le rôle du savon noir et du gant kessa, et comment adapter le rituel.",
-  image: '/image/home-hammam-treatment.webp',
+  image: '/image/home-kessa-glove.webp',
   imageAlt: "Praticienne appliquant du savon noir sur le dos d'une cliente allongée sur une table chauffante de hammam",
   date: '2026-12-10',
   relatedProducts: ['natural-beldi-soap', 'eucalyptus-black-soap', 'rhassoul-black-soap'],

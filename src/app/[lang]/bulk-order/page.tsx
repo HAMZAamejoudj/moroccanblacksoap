@@ -92,7 +92,7 @@ export default async function BulkPage({ params }: LangParams) {
           </div>
         </div>
         <div className="aspect-[4/3] self-center overflow-hidden rounded-sm lg:col-span-5">
-          <Img src="/image/export-pallet-bulk-soap.webp" alt={p.heroImageAlt} sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
+          <Img src="/image/about-bulk-sizes.webp" alt={p.heroImageAlt} sizes="(min-width: 1024px) 38vw, 100vw" className="img-cover" />
         </div>
       </section>
 

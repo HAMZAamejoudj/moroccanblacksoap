@@ -9,7 +9,7 @@ const article: ArticleContent = {
     "طريقة استعمال الصابون المغربي خطوة بخطوة في طقس الحمام مع قفاز الكيس — في الحمام أو السبا أو المنزل — مع المدة والعناية بعده والاحتياطات اللازمة.",
   excerpt:
     "تدفئة، تنظيف، شطف، تقشير، عناية: المراحل الخمس للحمام المغربي، ودور كل من الصابون الأسود وقفاز الكيس، وكيف تكيّف الطقس.",
-  image: '/image/home-hammam-treatment.webp',
+  image: '/image/home-kessa-glove.webp',
   imageAlt: "معالِجة تفرد الصابون الأسود على ظهر زبونة مستلقية على بلاطة حمام ساخنة",
   date: '2026-12-10',
   relatedProducts: ['natural-beldi-soap', 'eucalyptus-black-soap', 'rhassoul-black-soap'],

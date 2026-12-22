@@ -9,7 +9,7 @@ const article: ArticleContent = {
     "Schritt für Schritt: das marokkanische Hamam-Ritual mit schwarzer Seife und Kessa-Handschuh – im Hamam, Spa oder zu Hause, mit Zeiten und Pflegetipps.",
   excerpt:
     "Aufwärmen, reinigen, abspülen, peelen, pflegen: die fünf Phasen des marokkanischen Hamams, was schwarze Seife und Kessa-Handschuh jeweils leisten und wie Sie das Ritual anpassen.",
-  image: "/image/home-hammam-treatment.webp",
+  image: "/image/home-kessa-glove.webp",
   imageAlt: "Therapeutin trägt schwarze Seife auf den Rücken einer Kundin auf, die auf einer beheizten Hamam-Liege liegt",
   date: "2026-12-10",
   relatedProducts: ["natural-beldi-soap", "eucalyptus-black-soap", "rhassoul-black-soap"],

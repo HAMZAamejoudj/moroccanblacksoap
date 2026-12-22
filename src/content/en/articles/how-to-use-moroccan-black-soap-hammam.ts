@@ -9,7 +9,7 @@ const article: ArticleContent = {
     'Step-by-step guide to the Moroccan hammam ritual with black soap and a kessa glove — at the hammam, in a spa or at home — with timings and aftercare.',
   excerpt:
     'Warm, cleanse, rinse, exfoliate, care: the five stages of the Moroccan hammam, what black soap and the kessa glove each do, and how to adapt the ritual.',
-  image: '/image/home-hammam-treatment.webp',
+  image: '/image/home-kessa-glove.webp',
   imageAlt: 'Therapist spreading black soap on the back of a client lying on a heated hammam slab',
   date: '2026-12-10',
   relatedProducts: ['natural-beldi-soap', 'eucalyptus-black-soap', 'rhassoul-black-soap'],

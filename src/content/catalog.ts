@@ -208,7 +208,7 @@ export const ARTICLE_SLUGS = [
 
 export const ARTICLE_IMAGES: Record<string, string> = {
   'what-is-moroccan-black-soap': '/image/home-olive-ingredients.webp',
-  'how-to-use-moroccan-black-soap-hammam': '/image/home-hammam-treatment.webp',
+  'how-to-use-moroccan-black-soap-hammam': '/image/home-kessa-glove.webp',
   'black-soap-marketing-claims-guide': '/image/about-labeling-line.webp',
   'beldi-soap-vs-african-black-soap': '/image/home-beldi-soap-jar.webp',
   'black-soap-formulations-compared': '/image/about-range.webp',
